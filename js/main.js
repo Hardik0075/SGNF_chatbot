@@ -290,7 +290,7 @@ function submitContactForm(data) {
     
     // Fire WhatsApp and Email intents
     try {
-        const phoneForWa = (typeof SITE_CONFIG !== 'undefined' && SITE_CONFIG.whatsapp) ? SITE_CONFIG.whatsapp.number : '919772585880';
+        const phoneForWa = (typeof SITE_CONFIG !== 'undefined' && SITE_CONFIG.whatsapp) ? SITE_CONFIG.whatsapp.number : '918290038052';
         const emailTo = (typeof SITE_CONFIG !== 'undefined' && SITE_CONFIG.contact) ? SITE_CONFIG.contact.email : 'sgnd1997@gmail.com';
         const waText = encodeURIComponent(`New Contact Inquiry\nName: ${data.name}\nEmail: ${data.email}\nPhone: ${data.phone || ''}\nSubject: ${data.subject}\nMessage: ${data.message}`);
         window.open(`https://wa.me/${phoneForWa}?text=${waText}`, '_blank');

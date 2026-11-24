@@ -142,7 +142,7 @@ function initializeLoadingScreen() {
 function getWhatsAppUrlForPackage(pkgName) {
     const num = (typeof SITE_CONFIG !== 'undefined' && SITE_CONFIG.whatsapp && SITE_CONFIG.whatsapp.number)
         ? SITE_CONFIG.whatsapp.number
-        : '919772585880';
+        : '918290038052';
     const text = encodeURIComponent(`Hello! I want to order the "${pkgName}" from Shri Govindam Nursery.`);
     return `https://wa.me/${num}?text=${text}`;
 }
@@ -255,7 +255,7 @@ function attachInquiryHandler() {
         try {
             const num = (typeof SITE_CONFIG !== 'undefined' && SITE_CONFIG.whatsapp && SITE_CONFIG.whatsapp.number)
                 ? SITE_CONFIG.whatsapp.number
-                : '919772585880';
+                : '918290038052';
             const text = encodeURIComponent(`Package Inquiry\nName: ${data.name}\nPhone: ${data.phone}\nPackage: ${data.package || 'Custom'}\nMessage: ${data.message || ''}`);
             window.open(`https://wa.me/${num}?text=${text}`, '_blank');
         } catch (err) { }

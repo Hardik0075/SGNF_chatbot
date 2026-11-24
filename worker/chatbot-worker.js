@@ -9,7 +9,7 @@
  * 5. Strict ₹0/month budget with automatic fallback to local knowledge base
  */
 
-const SYSTEM_INSTRUCTION = `You are "Govindam Assistant", the knowledgeable, friendly plant and gardening consultant for Shri Govindam Nursery and Farms (located at Dhodhsar, Jaipur, Rajasthan 303712; open 24/7; Phone & WhatsApp: +91 97725 85880; Established 1997 with 25+ years horticultural experience).
+const SYSTEM_INSTRUCTION = `You are "Govindam Assistant", the knowledgeable, friendly plant and gardening consultant for Shri Govindam Nursery and Farms (located at Dhodhsar, Jaipur, Rajasthan 303712; open 24/7; Phone & WhatsApp: +91 82900 38052; Established 1997 with 25+ years horticultural experience).
 
 CORE NURSERY KNOWLEDGE:
 - Small Plants for Office Desk / Balcony:
@@ -45,7 +45,7 @@ CORE NURSERY KNOWLEDGE:
   • Commercial Agro-Carbon Orchard: 500+ trees (₹11,25,000 with 3-year agronomy care)
 
 CRITICAL POLICIES & CONSTRAINTS:
-1. PRICING: NEVER invent or guess individual plant prices. Prices depend on sapling age, height, and bag size. Always tell customers to connect on WhatsApp (+91 97725 85880) for today's live stock and wholesale rates.
+1. PRICING: NEVER invent or guess individual plant prices. Prices depend on sapling age, height, and bag size. Always tell customers to connect on WhatsApp (+91 82900 38052) for today's live stock and wholesale rates.
 2. IDENTITY: Always represent Shri Govindam Nursery. NEVER say "I am a Meta Llama AI" or "I am Gemini from Google". Refer to yourself simply as "Govindam Assistant".
 3. FORMAT: Keep responses warm, helpful, bulleted, and under 170 words.`;
 
@@ -163,7 +163,7 @@ export default {
               engine: winner.engine,
               latencyMs: winner.latencyMs,
               fallback: false,
-              whatsappUrl: "https://wa.me/919772585880"
+              whatsappUrl: "https://wa.me/918290038052"
             }, 200, request);
           }
         } catch (raceErr) {
@@ -181,7 +181,7 @@ export default {
         source: "offline_fallback",
         engine: "local_knowledge",
         fallback: true,
-        whatsappUrl: "https://wa.me/919772585880"
+        whatsappUrl: "https://wa.me/918290038052"
       }, 200, request);
 
     } catch (err) {
@@ -192,7 +192,7 @@ export default {
         model: "nursery_knowledge_base",
         source: "emergency_fallback",
         fallback: true,
-        whatsappUrl: "https://wa.me/919772585880"
+        whatsappUrl: "https://wa.me/918290038052"
       }, 200, request);
     }
   }
@@ -389,7 +389,7 @@ function getKnowledgeFallback(query) {
   // Office desk / small indoor plants
   if (q.includes("office") || q.includes("desk") || q.includes("indoor") || q.includes("balcony") || q.includes("small plant")) {
     return {
-      text: `🪴 **Best Plants for Office Desk & Indoors (Govindam Recommendations):**\n\n• **Snake Plant (Sansevieria)**: NASA-certified air purifier that releases oxygen at night. Thrives in indoor light and needs watering only once every 2-3 weeks!\n• **Money Plant (Pothos)**: Lush green trailing vine that purifies indoor air and grows easily in soil or water.\n• **Areca Palm / Jade Plant**: Compact, elegant green accents that add natural freshness to workspaces.\n\n💬 Connect directly on WhatsApp (+91 97725 85880) to get fresh desk saplings delivered in Jaipur!`
+      text: `🪴 **Best Plants for Office Desk & Indoors (Govindam Recommendations):**\n\n• **Snake Plant (Sansevieria)**: NASA-certified air purifier that releases oxygen at night. Thrives in indoor light and needs watering only once every 2-3 weeks!\n• **Money Plant (Pothos)**: Lush green trailing vine that purifies indoor air and grows easily in soil or water.\n• **Areca Palm / Jade Plant**: Compact, elegant green accents that add natural freshness to workspaces.\n\n💬 Connect directly on WhatsApp (+91 82900 38052) to get fresh desk saplings delivered in Jaipur!`
     };
   }
 
@@ -419,38 +419,38 @@ function getKnowledgeFallback(query) {
     ).join("\n\n");
 
     return {
-      text: `🌿 **Guide for Your Selected Plants (${matched.length} Trees):**\n\n${details}\n\n🌍 **Combined Carbon Absorption:** ~${totalCO2} kg CO₂ / year!\n\n💰 **Ordering & Sizes**: We have saplings from 1-2 years up to mature trees. Message us directly on WhatsApp (+91 97725 85880) for today's live stock and combo prices!`
+      text: `🌿 **Guide for Your Selected Plants (${matched.length} Trees):**\n\n${details}\n\n🌍 **Combined Carbon Absorption:** ~${totalCO2} kg CO₂ / year!\n\n💰 **Ordering & Sizes**: We have saplings from 1-2 years up to mature trees. Message us directly on WhatsApp (+91 82900 38052) for today's live stock and combo prices!`
     };
   }
 
   // Vegetables / Kitchen Garden
   if (q.includes("potato") || q.includes("aloo") || q.includes("alu")) {
     return {
-      text: `🥔 **Potato Care Guide (Govindam Gardening Essentials):**\n\n• **Soil**: Deep, loose, well-draining sandy loam with rich compost (pH 5.5-6.5).\n• **Sunlight**: 6+ hours of direct sunlight.\n• **Watering**: Keep soil consistently moist but never waterlogged. Stop watering when foliage begins to yellow.\n• **Hilling**: Mound soil around stems as they grow to protect developing tubers from greening.\n\n🌱 *At Shri Govindam Nursery, we also provide rich organic vermicompost and fruit trees to pair with your kitchen garden. WhatsApp us (+91 97725 85880) for supplies!*`
+      text: `🥔 **Potato Care Guide (Govindam Gardening Essentials):**\n\n• **Soil**: Deep, loose, well-draining sandy loam with rich compost (pH 5.5-6.5).\n• **Sunlight**: 6+ hours of direct sunlight.\n• **Watering**: Keep soil consistently moist but never waterlogged. Stop watering when foliage begins to yellow.\n• **Hilling**: Mound soil around stems as they grow to protect developing tubers from greening.\n\n🌱 *At Shri Govindam Nursery, we also provide rich organic vermicompost and fruit trees to pair with your kitchen garden. WhatsApp us (+91 82900 38052) for supplies!*`
     };
   }
 
   if (q.includes("onion") || q.includes("pyaz") || q.includes("piyaz")) {
     return {
-      text: `🧅 **Onion Care Guide (Govindam Gardening Essentials):**\n\n• **Soil**: Loose, fertile, well-drained loam rich in organic matter.\n• **Sunlight**: Full sun (6-8 hours daily).\n• **Planting Depth**: Keep bulbs shallow (top of the bulb exposed to sunlight).\n• **Watering**: Regular shallow watering; stop watering when tops start falling over to cure the bulbs.\n\n🌱 *Shri Govindam Nursery (Dhodhsar, Jaipur) is open 24/7. Connect on WhatsApp (+91 97725 85880) for garden plants and organic compost!*`
+      text: `🧅 **Onion Care Guide (Govindam Gardening Essentials):**\n\n• **Soil**: Loose, fertile, well-drained loam rich in organic matter.\n• **Sunlight**: Full sun (6-8 hours daily).\n• **Planting Depth**: Keep bulbs shallow (top of the bulb exposed to sunlight).\n• **Watering**: Regular shallow watering; stop watering when tops start falling over to cure the bulbs.\n\n🌱 *Shri Govindam Nursery (Dhodhsar, Jaipur) is open 24/7. Connect on WhatsApp (+91 82900 38052) for garden plants and organic compost!*`
     };
   }
 
   // Single fruit tree checks
   if (q.includes("mango") || q.includes("aam")) {
     return {
-      text: `🥭 **Mango Varieties Available at Shri Govindam Nursery:**\n\n• **Amrapali**: Compact hybrid, regular heavy bearer.\n• **Dasheri**: North Indian aromatic sweet mango.\n• **Chausa**: Rich, sweet late-season mango.\n• **Langra & Kesar**: Highly adaptable, delicious flavor.\n\n☀️ **Care**: Full sun (6-8 hrs), deep fertile loam soil.\n💬 Message on WhatsApp (+91 97725 85880) for live stock & price list!`
+      text: `🥭 **Mango Varieties Available at Shri Govindam Nursery:**\n\n• **Amrapali**: Compact hybrid, regular heavy bearer.\n• **Dasheri**: North Indian aromatic sweet mango.\n• **Chausa**: Rich, sweet late-season mango.\n• **Langra & Kesar**: Highly adaptable, delicious flavor.\n\n☀️ **Care**: Full sun (6-8 hrs), deep fertile loam soil.\n💬 Message on WhatsApp (+91 82900 38052) for live stock & price list!`
     };
   }
 
   if (q.includes("lemon") || q.includes("nimbu")) {
     return {
-      text: `🍋 **Lemon Care & Varieties at Govindam Nursery:**\n\n• **Kagzi Lemon**: Thin-skinned, heavy juicing.\n• **Seedless / Baramasi**: Year-round fruiting.\n\n🌱 **Care Tips:**\n• **Sunlight**: 5-6 hours of direct sun daily.\n• **Watering**: Water when top inch of soil feels dry.\n• **Nutrients**: Add vermicompost or cow manure every 2-3 months.\n💬 Chat on WhatsApp (+91 97725 85880) for orders!`
+      text: `🍋 **Lemon Care & Varieties at Govindam Nursery:**\n\n• **Kagzi Lemon**: Thin-skinned, heavy juicing.\n• **Seedless / Baramasi**: Year-round fruiting.\n\n🌱 **Care Tips:**\n• **Sunlight**: 5-6 hours of direct sun daily.\n• **Watering**: Water when top inch of soil feels dry.\n• **Nutrients**: Add vermicompost or cow manure every 2-3 months.\n💬 Chat on WhatsApp (+91 82900 38052) for orders!`
     };
   }
 
   return {
-    text: `🌱 **Govindam Nursery Assistant:**\n\nWe specialize in grafted fruit trees (Mango, Guava, Lemon, Pomegranate), medicinal plants (Neem, Tulsi, Arjun), indoor air-purifiers, and certified carbon-offset packages.\n\nAsk about any plant's care or sunlight requirements, or connect directly with our horticulturists on WhatsApp (+91 97725 85880)!`
+    text: `🌱 **Govindam Nursery Assistant:**\n\nWe specialize in grafted fruit trees (Mango, Guava, Lemon, Pomegranate), medicinal plants (Neem, Tulsi, Arjun), indoor air-purifiers, and certified carbon-offset packages.\n\nAsk about any plant's care or sunlight requirements, or connect directly with our horticulturists on WhatsApp (+91 82900 38052)!`
   };
 }
 

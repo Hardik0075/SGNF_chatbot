@@ -8,9 +8,9 @@
     "tagline": "Bringing Green to Life - One Tree at a Time!",
     "website": "https://shrigovindamnurseryandfarms.netlify.app/",
     "contact": {
-      "phone": "+91 97725 85880",
-      "whatsapp": "+91 97725 85880",
-      "whatsappUrl": "https://wa.me/919772585880",
+      "phone": "+91 82900 38052",
+      "whatsapp": "+91 82900 38052",
+      "whatsappUrl": "https://wa.me/918290038052",
       "email": "sgnd1997@gmail.com",
       "hours": "Daily 24 x 7"
     },
@@ -270,11 +270,11 @@
     },
     {
       "question": "Do you provide plant home delivery in Jaipur?",
-      "answer": "Yes, we provide home delivery for selected plants across Jaipur. For bulk or large tree transportation, please contact us on WhatsApp (+91 97725 85880) for arrangements."
+      "answer": "Yes, we provide home delivery for selected plants across Jaipur. For bulk or large tree transportation, please contact us on WhatsApp (+91 82900 38052) for arrangements."
     },
     {
       "question": "How do I check exact plant prices and current stock?",
-      "answer": "Individual plant prices depend on sapling age, height, and bag size. Please message our nursery team on WhatsApp (+91 97725 85880) with your plant list for verified current prices and availability."
+      "answer": "Individual plant prices depend on sapling age, height, and bag size. Please message our nursery team on WhatsApp (+91 82900 38052) with your plant list for verified current prices and availability."
     },
     {
       "question": "What is the Carbon Offset Certificate?",
@@ -286,7 +286,7 @@
     }
   ],
   "botRules": {
-    "pricingPolicy": "Never guess or invent prices for individual plants. Direct the customer to WhatsApp (+91 97725 85880) for real-time rates and bulk discounts.",
+    "pricingPolicy": "Never guess or invent prices for individual plants. Direct the customer to WhatsApp (+91 82900 38052) for real-time rates and bulk discounts.",
     "availabilityPolicy": "Never guarantee real-time stock without WhatsApp confirmation.",
     "deliveryPolicy": "Home delivery is available in Jaipur for selected plants; commercial delivery is coordinated via WhatsApp."
   }

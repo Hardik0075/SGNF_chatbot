@@ -49,14 +49,14 @@ class GovindamChatbot {
             return SITE_CONFIG.whatsapp.getChatUrl(customText);
         }
         const text = encodeURIComponent(customText || "Hello! I am inquiring about plants from Shri Govindam Nursery.");
-        return `https://wa.me/919772585880?text=${text}`;
+        return `https://wa.me/918290038052?text=${text}`;
     }
 
     getContactPhone() {
         if (typeof SITE_CONFIG !== 'undefined' && SITE_CONFIG.whatsapp && SITE_CONFIG.whatsapp.displayNumber) {
             return SITE_CONFIG.whatsapp.displayNumber;
         }
-        return "+91 97725 85880";
+        return "+91 82900 38052";
     }
 
     init() {

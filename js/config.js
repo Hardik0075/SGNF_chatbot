@@ -12,8 +12,8 @@ const SITE_CONFIG = {
 
     // WhatsApp Configuration (Change number here to update everywhere)
     whatsapp: {
-        number: "919772585880", // Format: Country code + number without '+' or spaces
-        displayNumber: "+91 97725 85880",
+        number: "918290038052", // Format: Country code + number without '+' or spaces
+        displayNumber: "+91 82900 38052",
         defaultMessage: "Hello! I am interested in plants from Shri Govindam Nursery.",
         getChatUrl: function (customMessage) {
             const msg = encodeURIComponent(customMessage || this.defaultMessage);
@@ -23,8 +23,8 @@ const SITE_CONFIG = {
 
     // Direct Contact Details
     contact: {
-        phone: "+91 97725 85880",
-        phoneRaw: "+919772585880",
+        phone: "+91 82900 38052",
+        phoneRaw: "+918290038052",
         email: "sgnd1997@gmail.com",
         address: "Dhodhsar, Jaipur, Rajasthan 303712, India",
         timings: {
@@ -36,7 +36,7 @@ const SITE_CONFIG = {
 
     // Social Media Links
     social: {
-        whatsapp: "https://wa.me/919772585880",
+        whatsapp: "https://wa.me/918290038052",
         instagram: "https://www.instagram.com/shrigovindamnursery?igsh=Mzg2dTV4amVjdTMx",
         twitter: "https://x.com/DhodhsarSh75198?t=9Ieh8o9FsUQofdTCNlZCNA&s=09",
         facebook: "https://www.facebook.com/share/1BEGhCb4tR/"
