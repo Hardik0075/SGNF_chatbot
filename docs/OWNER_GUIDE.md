@@ -33,7 +33,9 @@ This guide covers everyday updates: products, combos, prices, stock, photos, the
 Open **https://shrigovindamnurseryandfarms.netlify.app/admin/**, click **Login**, and sign in with **Google, Microsoft or email + password**. Login is handled by **DecapBridge** (decapbridge.com). Saves still go to GitHub as commits and Netlify rebuilds the site.
 
 ### English / हिंदी
-The strip at the top of the admin has **EN | हिंदी**. Click one and the whole admin reloads in that language: menus, field names, hints, buttons (Publish = प्रकाशित करें) and messages. Your choice is remembered on that device. Content is not changed by switching; it only changes the admin's language. Website text itself is still typed in English (and Hindi names like *Nimbu* in English letters, so search finds them).
+The admin's top bar has **EN | हिंदी**. Click one and the whole admin changes to that language straight away: menus, field names, hints, buttons (Publish = प्रकाशित करें) and messages. You stay logged in and anything you have typed stays. Your choice is remembered on that device.
+
+**On a phone or tablet** the editor shows the form first; tap **Preview** at the bottom to see the website view and **Back to form** to return. The section menu becomes a row you can swipe sideways. Content is not changed by switching; it only changes the admin's language. Website text itself is still typed in English (and Hindi names like *Nimbu* in English letters, so search finds them).
 
 The same strip has **View website** and **Help / सहायता**.
 
@@ -183,11 +185,24 @@ Generated folders (`products/`, `category/`, `js/generated/`) are rebuilt on eve
 
 ---
 
-## 5. After going live: Google Search Console
+## 5. Getting found on Google (Search Console)
+What the site already does for search engines (automatic on every deploy):
+- **`sitemap.xml`** lists every page, category and product, with the date each one last really changed (from the GitHub history) and the gallery photos for Google Images. A new product appears in it as soon as it is published.
+- **`robots.txt`** points search engines to the sitemap and keeps `/admin` and internal folders out. The cart, 404 and sample-certificate pages carry a "noindex" tag so they don't show in results.
+- Every page has its own title (about 60 characters, what Google shows), description, canonical address and WhatsApp/Facebook preview.
+- **Structured data** (what Google reads for rich results): the nursery as a local business (address, map pin, hours, phone, since 1997), the site name (with "Shree"/"Shri" spellings), FAQs, breadcrumbs, category lists and **products with prices**.
+  - A product **without a price** has no product data on purpose: Google counts product data without a price as an error, and we never invent prices. **Fill in prices** and those products become eligible for price-rich results automatically.
+
+**One-time steps for you:**
 1. Open https://search.google.com/search-console (the site is already verified with `google03218a1387c7cef8.html`).
-2. **Sitemaps** → submit `sitemap.xml`.
-3. **URL inspection** → request indexing for the home page, `/shop.html` and your main category pages.
-4. Check the **Performance** report monthly to see which searches bring visitors.
+2. **Sitemaps** → enter `sitemap.xml` → **Submit**. (Google re-reads it by itself after that.)
+3. **URL inspection** → paste the home page address → **Request indexing**. Repeat for `/shop.html`, `/combos.html`, `/carbon.html` and your 3–4 most important category pages. (A few a day is enough; Google finds the rest through the sitemap.)
+4. **Bing / Microsoft Edge search:** sign in at https://www.bing.com/webmasters with the same Google account and choose **Import from Google Search Console**. It copies the site and sitemap in one click.
+5. **Google Business Profile:** make sure the website field is the site address (with `?utm_source=gbp`, see the Marketing Playbook). The profile and the site confirm each other, which helps "nursery near me" results.
+
+**Every month:** Search Console → **Pages** (anything "Not indexed" that should be?) and **Enhancements** (FAQ, Breadcrumbs, Products: should show no errors) → **Performance** to see which searches bring visitors.
+
+**If you get your own domain later** (e.g. shrigovindamnursery.in): change `siteUrl` in Business settings, add the domain in Netlify, add it as a new property in Search Console and submit the sitemap again. Netlify redirects the old address automatically.
 
 ## 6. Visitor analytics (free, optional)
 **What it is:** GoatCounter is a free visitor counter, like a simple Google Analytics. It shows how many people visit each page, where they came from (Google, Instagram, a QR code…), and which plants got the most WhatsApp clicks. It stores nothing about who the person is: no cookies, no names, no numbers. The **code** is just the name you choose when you sign up (for example `shrigovindam` becomes `shrigovindam.goatcounter.com`), and that's what you paste into the website settings.

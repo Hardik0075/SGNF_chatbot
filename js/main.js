@@ -8,6 +8,7 @@ document.addEventListener('DOMContentLoaded', function () {
     initializeSearch();
     initializeCarousels();
     initializeTabs();
+    initializeHashDetails();
     initializeAnnouncement();
     initializeContactForm();
     initializeLightbox();
@@ -212,7 +213,11 @@ function initializeTabs() {
             });
         });
         const fromHash = tabs.find(t => t.dataset.hash && ('#' + t.dataset.hash) === location.hash);
-        if (fromHash) select(fromHash);
+        if (fromHash) {
+            select(fromHash);
+            // The browser cannot scroll to a panel that was hidden at load, so do it here.
+            if (fromHash !== tabs[0]) requestAnimationFrame(() => root.scrollIntoView({ block: 'start' }));
+        }
         root.sgSelectTab = (hash) => { const t = tabs.find(x => x.dataset.hash === hash); if (t) select(t); };
         if (root.hasAttribute('data-tabs-hash')) {
             window.addEventListener('hashchange', () => {
@@ -220,6 +225,24 @@ function initializeTabs() {
                 if (t) { select(t); root.scrollIntoView({ block: 'start' }); }
             });
         }
+    });
+}
+
+// A link to an anchor inside a closed <details> (e.g. carbon.html#method) opens it.
+function initializeHashDetails() {
+    const open = () => {
+        let id = '';
+        try { id = decodeURIComponent(location.hash.slice(1)); } catch (e) { return; }
+        const el = id && document.getElementById(id);
+        let d = el ? el.closest('details') : null;
+        while (d) { d.open = true; d = d.parentElement ? d.parentElement.closest('details') : null; }
+    };
+    open();
+    window.addEventListener('hashchange', open);
+    // Clicking a link to the anchor that is already in the address bar fires no hashchange.
+    document.addEventListener('click', (e) => {
+        const a = e.target.closest && e.target.closest('a[href^="#"]');
+        if (a && a.getAttribute('href') === location.hash) open();
     });
 }
 

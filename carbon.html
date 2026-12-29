@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <title>Carbon Footprint Calculator India &amp; Tree Plantation to Offset CO₂ | Jaipur | Shri Govindam Nursery</title>
-    <meta name="description" content="Calculate your home or office carbon footprint in India, see how many trees offset it, and plan a tree or CSR plantation in Jaipur with Shri Govindam Nursery. Plantation certificate on request.">
+    <title>Carbon Footprint Calculator &amp; Tree Plantation in Jaipur</title>
+    <meta name="description" content="Free carbon footprint calculator for Indian homes and offices: see how many trees offset your CO₂, then plan a tree or CSR plantation in Jaipur.">
     <meta name="keywords" content="carbon footprint calculator India, offset carbon footprint, plant trees to offset CO2 Jaipur, CSR tree plantation Jaipur, corporate tree plantation Rajasthan">
     <link rel="canonical" href="https://shrigovindamnurseryandfarms.netlify.app/carbon.html">
     <meta property="og:type" content="website">
@@ -124,14 +124,21 @@
             </div>
         </section>
 
-        <!-- Footprint calculator -->
-        <section class="section" id="footprint" aria-labelledby="fpTitle">
+        <!-- Calculators: footprint + trees, as two tabs -->
+        <section class="section calc-section" id="calculators" data-tabs data-tabs-hash aria-labelledby="calcTitle">
             <div class="container">
                 <div class="section-head center">
-                    <p class="eyebrow">Step 1</p>
-                    <h2 id="fpTitle">Carbon footprint calculator</h2>
-                    <p>Enter what you use in a typical month. Leave anything you don't use at 0. Your numbers stay on this device.</p>
+                    <p class="eyebrow">Free calculators</p>
+                    <h2 id="calcTitle">Calculate your CO₂</h2>
                 </div>
+                <div class="calc-tabs">
+                    <div class="segmented segmented-lg" role="tablist" aria-label="Choose a calculator">
+                        <button type="button" role="tab" id="tabFootprint" aria-controls="footprint" aria-selected="true" data-hash="footprint"><i class="fas fa-shoe-prints" aria-hidden="true"></i> My carbon footprint</button>
+                        <button type="button" role="tab" id="tabTrees" aria-controls="trees" aria-selected="false" tabindex="-1" data-hash="trees"><i class="fas fa-tree" aria-hidden="true"></i> CO₂ my trees absorb</button>
+                    </div>
+                </div>
+                <div class="tabs-panel" role="tabpanel" id="footprint" aria-labelledby="tabFootprint">
+                <p class="calc-intro" id="fpTitle">Enter what you use in a typical month. Leave anything you don't use at 0. Your numbers stay on this device.</p>
                 <div class="fp-layout">
                     <form class="fp-form card" id="fpForm" novalidate>
                         <div class="segmented fp-mode" role="radiogroup" aria-label="Calculate for">
@@ -233,17 +240,10 @@
                         <p class="muted small-note fp-disclaimer">This is an estimate using standard emission factors (see <a href="#method">how we calculate</a>). Young saplings absorb less; trees reach these levels as they mature.</p>
                     </aside>
                 </div>
-            </div>
-        </section>
-
-        <!-- Tree CO2 calculator -->
-        <section class="section section-alt" id="trees" aria-labelledby="treesTitle">
-            <div class="container">
-                <div class="section-head center">
-                    <p class="eyebrow">Step 2</p>
-                    <h2 id="treesTitle">How much CO₂ will your trees absorb?</h2>
-                    <p>Already know what you want to plant? Pick species and numbers to see the yearly estimate and the total over 10 and 20 years.</p>
                 </div>
+
+                <div class="tabs-panel" role="tabpanel" id="trees" aria-labelledby="tabTrees" hidden>
+                <p class="calc-intro" id="treesTitle">Already know what you want to plant? Pick species and numbers to see the yearly estimate and the total over 10 and 20 years.</p>
                 <div class="tc-layout">
                     <div class="card tc-card">
                         <ul class="tc-rows" id="tcRows"></ul>
@@ -266,6 +266,7 @@
 <!-- @end co2-species -->
                     </div>
                 </details>
+                </div>
             </div>
         </section>
 
@@ -273,7 +274,7 @@
         <section class="section" id="plantation" aria-labelledby="plantTitle">
             <div class="container">
                 <div class="section-head center">
-                    <p class="eyebrow">Step 3</p>
+                    <p class="eyebrow">Plant with us</p>
                     <h2 id="plantTitle">Choose how you want to plant</h2>
                     <p>From one memorial tree to a 1,000-tree CSR drive, we supply healthy saplings and can plant them for you around Jaipur.</p>
                 </div>
@@ -317,15 +318,10 @@
 </article>
 <!-- @end co2-options -->
                 </div>
-            </div>
-        </section>
-
-        <!-- What you receive -->
-        <section class="section section-tint" aria-labelledby="receiveTitle">
-            <div class="container receive-grid">
+                <div class="receive-grid receive-card">
                 <div>
                     <p class="eyebrow">What you receive</p>
-                    <h2 id="receiveTitle">A plantation certificate you can share</h2>
+                    <h3 class="receive-title" id="receiveTitle">A plantation certificate you can share</h3>
                     <ul class="tick-list">
                         <li><i class="fas fa-check" aria-hidden="true"></i> Species and number of trees planted</li>
                         <li><i class="fas fa-check" aria-hidden="true"></i> Planting date and location</li>
@@ -347,21 +343,6 @@
                     <span class="cert-foot">Shri Govindam Nursery and Farms · Sample</span>
                 </a>
             </div>
-        </section>
-
-        <!-- Method -->
-        <section class="section" id="method" aria-labelledby="methodTitle">
-            <div class="container narrow">
-                <div class="section-head">
-                    <p class="eyebrow">Transparent numbers</p>
-                    <h2 id="methodTitle">How we calculate</h2>
-                    <p>Footprint = what you use × a published emission factor. Trees needed = yearly footprint ÷ CO₂ absorbed per mature tree. These are the factors we use:</p>
-                </div>
-                <!-- @include co2-sources -->
-<div class="table-scroll"><table class="spec-table factor-table"><tbody><tr><th scope="row">Grid electricity</th><td>0.72 kg CO₂ per kWh (unit)</td></tr><tr><th scope="row">Petrol car</th><td>0.17 kg per km</td></tr><tr><th scope="row">Diesel car</th><td>0.19 kg per km</td></tr><tr><th scope="row">CNG car</th><td>0.13 kg per km</td></tr><tr><th scope="row">Two-wheeler</th><td>0.05 kg per km</td></tr><tr><th scope="row">LPG (14.2 kg domestic cylinder)</th><td>42.3 kg per cylinder</td></tr><tr><th scope="row">LPG (19 kg commercial cylinder)</th><td>56.6 kg per cylinder</td></tr><tr><th scope="row">Diesel (generator)</th><td>2.68 kg per litre</td></tr><tr><th scope="row">Domestic flight (one way)</th><td>160 kg per trip</td></tr><tr><th scope="row">International flight (one way)</th><td>600 kg per trip</td></tr><tr><th scope="row">One mature tree</th><td>about 22 kg absorbed per year</td></tr></tbody></table></div>
-<p class="muted small-note">A commonly used estimate is about 22 kg of CO₂ per mature tree per year. Young saplings absorb much less; most species reach this level after about 10 years with good care.</p>
-<h3 class="sources-title">Sources</h3><ul class="sources-list"><li><a href="https://cea.nic.in/cdm-co2-baseline-database/?lang=en" target="_blank" rel="noopener">Central Electricity Authority (CEA), CO₂ Baseline Database for the Indian Power Sector</a></li><li><a href="https://www.gov.uk/government/collections/government-conversion-factors-for-company-reporting" target="_blank" rel="noopener">UK Government GHG conversion factors (vehicles and flights)</a></li><li><a href="https://www.ipcc-nggip.iges.or.jp/public/2006gl/" target="_blank" rel="noopener">IPCC 2006 Guidelines for National Greenhouse Gas Inventories (fuel combustion: LPG, diesel)</a></li></ul>
-<!-- @end co2-sources -->
             </div>
         </section>
 
@@ -380,6 +361,17 @@
 <details class="faq-item"><summary>Which trees are best for Jaipur and Rajasthan?</summary><p>Hardy native trees such as neem, peepal, arjun, karanj, amaltas and jamun do well in Jaipur&#39;s climate and need less water once established. For farms, fruit trees like amla, pomegranate and guava are good choices.</p></details>
 <!-- @end co2-faq-list -->
                 </div>
+                <details class="method-more" id="method">
+                    <summary><span><i class="fas fa-calculator" aria-hidden="true"></i> How we calculate: emission factors and sources</span></summary>
+                    <div class="method-body">
+                        <p>Footprint = what you use × a published emission factor. Trees needed = yearly footprint ÷ CO₂ absorbed per mature tree. These are the factors we use:</p>
+                        <!-- @include co2-sources -->
+<div class="table-scroll"><table class="spec-table factor-table"><tbody><tr><th scope="row">Grid electricity</th><td>0.72 kg CO₂ per kWh (unit)</td></tr><tr><th scope="row">Petrol car</th><td>0.17 kg per km</td></tr><tr><th scope="row">Diesel car</th><td>0.19 kg per km</td></tr><tr><th scope="row">CNG car</th><td>0.13 kg per km</td></tr><tr><th scope="row">Two-wheeler</th><td>0.05 kg per km</td></tr><tr><th scope="row">LPG (14.2 kg domestic cylinder)</th><td>42.3 kg per cylinder</td></tr><tr><th scope="row">LPG (19 kg commercial cylinder)</th><td>56.6 kg per cylinder</td></tr><tr><th scope="row">Diesel (generator)</th><td>2.68 kg per litre</td></tr><tr><th scope="row">Domestic flight (one way)</th><td>160 kg per trip</td></tr><tr><th scope="row">International flight (one way)</th><td>600 kg per trip</td></tr><tr><th scope="row">One mature tree</th><td>about 22 kg absorbed per year</td></tr></tbody></table></div>
+<p class="muted small-note">A commonly used estimate is about 22 kg of CO₂ per mature tree per year. Young saplings absorb much less; most species reach this level after about 10 years with good care.</p>
+<h3 class="sources-title">Sources</h3><ul class="sources-list"><li><a href="https://cea.nic.in/cdm-co2-baseline-database/?lang=en" target="_blank" rel="noopener">Central Electricity Authority (CEA), CO₂ Baseline Database for the Indian Power Sector</a></li><li><a href="https://www.gov.uk/government/collections/government-conversion-factors-for-company-reporting" target="_blank" rel="noopener">UK Government GHG conversion factors (vehicles and flights)</a></li><li><a href="https://www.ipcc-nggip.iges.or.jp/public/2006gl/" target="_blank" rel="noopener">IPCC 2006 Guidelines for National Greenhouse Gas Inventories (fuel combustion: LPG, diesel)</a></li></ul>
+<!-- @end co2-sources -->
+                    </div>
+                </details>
             </div>
         </section>
     </main>

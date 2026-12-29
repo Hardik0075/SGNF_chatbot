@@ -14,24 +14,104 @@ html[lang="hi"] label, html[lang="hi"] p { line-height: 1.6; }
 [class*="LoginButton"]:hover { background-color: var(--sg-green-dark) !important; }
 
 
-/* Our top strip */
+/* Our toolbar (EN | हिंदी, View website, Help).
+   It is moved into Decap's header (.in-header) by admin/index.html; before login it floats. */
 .sg-bar {
-    position: fixed; left: 12px; bottom: 12px; z-index: 2147483000;
-    display: flex; align-items: center; gap: 6px; padding: 6px; border-radius: 999px;
-    background: rgba(255,255,255,.96); border: 1px solid #e2ddd0; box-shadow: 0 8px 28px rgba(20,40,30,.16);
+    position: fixed; right: 12px; top: 12px; z-index: 2147483000;
+    display: flex; align-items: center; gap: 4px; padding: 5px; border-radius: 999px;
+    background: rgba(255,255,255,.96); border: 1px solid #e2ddd0; box-shadow: 0 6px 20px rgba(20,40,30,.14);
     font: 600 13px/1 'Poppins', 'Noto Sans Devanagari', system-ui, sans-serif;
 }
+.sg-bar.in-header { position: static; box-shadow: none; background: #f6f4ee; border-color: #ebe6da; margin-right: 8px; flex-shrink: 0; }
 .sg-lang { display: inline-flex; background: #eef3ee; border-radius: 999px; padding: 3px; }
-.sg-lang button { border: 0; background: transparent; padding: 8px 12px; border-radius: 999px; cursor: pointer; color: #36513f; font: inherit; min-height: 34px; }
+.sg-lang button { border: 0; background: transparent; padding: 7px 11px; border-radius: 999px; cursor: pointer; color: #36513f; font: inherit; min-height: 32px; min-width: 40px; }
 .sg-lang button[aria-pressed="true"] { background: var(--sg-green); color: #fff; }
-.sg-bar a { display: inline-flex; align-items: center; gap: 6px; padding: 8px 12px; border-radius: 999px; color: #2f4a39; text-decoration: none; min-height: 34px; }
-.sg-bar a:hover { background: #f1efe7; }
-.sg-bar svg { width: 15px; height: 15px; }
-@media (max-width: 520px) { .sg-bar a span { display: none; } }
-/* Wide screens: sit in the empty middle of Decap's top bar, icons only, so it never covers form fields. */
-@media (min-width: 1100px) {
-    .sg-bar { top: 10px; bottom: auto; left: 50%; transform: translateX(-50%); box-shadow: 0 2px 10px rgba(20,40,30,.10); }
-    .sg-bar a span { display: none; }
-    .sg-bar a { padding: 8px 10px; }
-}
+.sg-bar a { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 7px 10px; border-radius: 999px; color: #2f4a39; text-decoration: none; min-height: 32px; min-width: 34px; }
+.sg-bar a:hover { background: #ebe6da; }
+.sg-bar svg { width: 16px; height: 16px; flex-shrink: 0; }
+.sg-bar a span { display: none; }
+@media (min-width: 1280px) { .sg-bar a span { display: inline; } }
+/* Our "View website" replaces Decap's long site-address link. */
+[class*="AppHeaderSiteLink"] { display: none !important; }
+[class*="SettingsWrapper"] { display: flex !important; align-items: center; }
 @media print { .sg-bar { display: none; } }
+
+/* ---------------------------------------------------------------- responsive admin */
+/* Decap's editor has a fixed 800px minimum width; let it fit the screen. */
+[class*="EditorContainer"] { min-width: 0 !important; }
+/* Long collection names in the editor toolbar: one line, cut with "…". */
+[class*="BackCollection"] { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+[class*="ToolbarSectionBackLink"] { min-width: 0; flex-shrink: 1; }
+[class*="ToolbarSectionBackLink"] > div:last-child { min-width: 0; }
+[class*="ToolbarSectionMeta"] { flex-shrink: 0; }
+
+@media (max-width: 1099px) {
+    [class*="ToolbarSectionBackLink"] { padding-left: 12px !important; padding-right: 12px !important; }
+    [class*="BackArrow"] { margin-right: 10px !important; }
+    [class*="ToolbarSectionMain"] { padding: 0 6px !important; }
+    [class*="ToolbarSectionMeta"] { padding: 0 6px !important; }
+}
+
+@media (max-width: 799px) {
+    /* --- Header on list pages --- */
+    [class*="AppHeaderContent"] { padding: 0 8px !important; }
+    [class*="AppHeaderActions"] { gap: 6px; }
+    /* --- Collections menu becomes a row of chips that scrolls sideways --- */
+    [class*="CollectionContainer"] { margin: 8px auto !important; }
+    [class*="SidebarContainer"] { padding: 10px 0 6px !important; position: static !important; width: auto !important; }
+    [class*="SidebarHeading"] { display: none !important; }
+    [class*="SearchContainer"] { margin: 0 10px 8px !important; }
+    [class*="SidebarNavList"] { display: flex !important; overflow-x: auto; gap: 8px; padding: 2px 10px 6px !important; scroll-snap-type: x proximity; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+    [class*="SidebarNavList"]::-webkit-scrollbar { display: none; }
+    [class*="SidebarNavList"] > li { flex: 0 0 auto; scroll-snap-align: start; }
+    [class*="SidebarNavLink"] { border: 1px solid #e2ddd0 !important; border-radius: 999px !important; padding: 8px 14px !important; white-space: nowrap; min-height: 40px; }
+    [class*="SidebarNavLink"].sidebar-active { background: #e6f0e8 !important; border-color: var(--sg-green) !important; color: var(--sg-green-dark) !important; }
+    [class*="SidebarNavLink"] svg, [class*="SidebarNavLink"] [class*="Icon"] { display: none !important; }
+    [class*="CollectionMain"] { padding-left: 0 !important; }
+    [class*="CollectionTopContainer"] { padding: 14px 16px !important; margin-bottom: 10px !important; }
+    [class*="CollectionTopRow"] { flex-wrap: wrap; gap: 10px; }
+    [class*="CollectionTopDescription"] { font-size: 13px; }
+    [class*="CollectionControlsContainer"] { flex-wrap: wrap; justify-content: flex-start !important; gap: 6px 14px; margin: 6px 4px 10px !important; }
+    [class*="ListCardTitle"] { font-size: 15px !important; }
+    [class*="ViewControlsSection"] { display: none !important; } /* list/grid switch: not needed on a phone */
+
+    /* --- Editor toolbar: row 1 = back + toolbar/avatar, row 2 = publish, delete, view --- */
+    [class*="EditorContainer"] { padding-top: 108px !important; }
+    [class*="ToolbarContainer"] { flex-wrap: wrap !important; height: 108px !important; min-width: 0 !important; }
+    [class*="ToolbarSectionBackLink"] { order: 1; flex: 1 1 0 !important; height: 54px !important; padding: 0 8px 0 12px !important; }
+    [class*="ToolbarSectionBackLink"] > div:last-child { display: flex; flex-direction: column; justify-content: center; }
+    [class*="BackCollection"] { font-size: 13px !important; }
+    [class*="BackStatus"] { font-size: 10px !important; margin-top: 2px !important; }
+    [class*="ToolbarSectionMeta"] { order: 2; height: 54px !important; border-left: 0 !important; padding: 0 6px 0 0 !important; }
+    [class*="ToolbarSectionMain"] { order: 3; flex: 1 0 100% !important; height: 54px !important; border-top: 1px solid #e8e5dc; padding: 0 8px !important; justify-content: space-between !important; }
+    [class*="ToolbarSubSectionFirst"] { display: flex; align-items: center; gap: 6px; }
+    [class*="ToolbarSectionMain"] button, [class*="ToolbarSectionMain"] [class*="ToolbarDropdown"] > div > div { min-height: 36px; }
+    [class*="ToolbarSectionMain"] button { margin: 0 !important; }
+
+    /* --- Form first; the eye button switches between form and preview --- */
+    [class*="SplitPane"] .Pane1 { display: none !important; }
+    [class*="SplitPane"] .Pane2 { width: 100% !important; flex: 1 1 100% !important; }
+    [class*="SplitPane"] .Resizer { display: none !important; }
+    [class*="ControlPaneContainer"] { padding-bottom: 96px !important; }
+    [class*="ControlPaneContainer"] input, [class*="ControlPaneContainer"] textarea { font-size: 16px !important; } /* stops iPhone zoom */
+    [class*="EditorContainer"] [class*="ViewControls"] { position: fixed !important; right: 14px !important; bottom: calc(14px + env(safe-area-inset-bottom)) !important; top: auto !important; left: auto !important; z-index: 300 !important; display: flex !important; flex-direction: row !important; }
+    [class*="EditorContainer"] [class*="ViewControls"] button:not(:first-child) { display: none !important; }
+    [class*="EditorContainer"] [class*="ViewControls"] button:first-child {
+        width: auto !important; height: 46px !important; margin: 0 !important; padding: 0 18px 0 14px !important; border-radius: 999px !important;
+        background: var(--sg-green) !important; color: #fff !important; box-shadow: 0 8px 22px rgba(20,60,35,.3) !important;
+        display: inline-flex !important; align-items: center; gap: 8px; font: 600 14px/1 'Poppins', 'Noto Sans Devanagari', sans-serif;
+    }
+    [class*="EditorContainer"] [class*="ViewControls"] button:first-child svg, [class*="EditorContainer"] [class*="ViewControls"] button:first-child path { color: #fff !important; fill: currentColor; }
+    [class*="EditorContainer"] [class*="ViewControls"] button:first-child::after { content: "Preview"; }
+    html[lang="hi"] [class*="EditorContainer"] [class*="ViewControls"] button:first-child::after { content: "झलक देखें"; }
+    [class*="EditorContainer"]:has([class*="SplitPane"]) [class*="ViewControls"] button:first-child::after { content: "Back to form"; }
+    html[lang="hi"] [class*="EditorContainer"]:has([class*="SplitPane"]) [class*="ViewControls"] button:first-child::after { content: "फ़ॉर्म पर लौटें"; }
+
+    /* Our toolbar, compact */
+    .sg-bar.in-header { margin-right: 4px; padding: 3px; }
+    .sg-lang button { padding: 6px 9px; min-width: 36px; }
+    .sg-bar a { padding: 6px 7px; min-width: 32px; }
+}
+@media (max-width: 379px) {
+    .sg-bar .sg-site { display: none; }
+}

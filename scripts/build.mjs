@@ -16,6 +16,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createRequire } from 'node:module';
+import { execFileSync } from 'node:child_process';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const require = createRequire(import.meta.url);
@@ -124,6 +125,7 @@ const toStr = (v) => (v === null || v === undefined) ? '' : String(v).trim();
 
 const productDir = path.join(ROOT, 'content/products');
 const products = [];
+const productFile = new Map(); // id -> source file, for sitemap dates
 const seenIds = new Set();
 for (const file of jsonFilesIn(productDir)) {
     const raw = readJSON(file);
@@ -184,7 +186,7 @@ for (const file of jsonFilesIn(productDir)) {
         if (/^https?:\/\//.test(img)) return;
         if (!fs.existsSync(path.join(ROOT, img.replace(/^\//, '')))) errors.push(`${where}: image "${img}" was not found in the site files`);
     });
-    if (p.published) products.push(p);
+    if (p.published) { products.push(p); productFile.set(p.id, where); }
 }
 products.sort((a, b) => a.slug.localeCompare(b.slug));
 
@@ -277,6 +279,7 @@ function businessJsonLd() {
         '@type': 'GardenStore',
         '@id': business.siteUrl + '/#business',
         name: business.name,
+        alternateName: ['Shri Govindam Nursery', 'Shree Govindam Nursery and Farms'],
         url: business.siteUrl + '/',
         image: business.siteUrl + '/assets/og-cover.jpg',
         logo: business.siteUrl + '/assets/logo.svg',
@@ -492,6 +495,12 @@ const blocks = (page) => ({
     header: headerFor(page),
     footer: footerFor(page),
     'jsonld-business': businessJsonLd(),
+    // Site name in Google results; alternate spellings people search for.
+    'jsonld-website': `<script type="application/ld+json">${JSON.stringify({
+        '@context': 'https://schema.org', '@type': 'WebSite', '@id': business.siteUrl + '/#website',
+        name: business.name, alternateName: ['Shri Govindam Nursery', 'Shree Govindam Nursery and Farms', 'Shree Govindam Nursery', 'Govindam Nursery Jaipur'],
+        url: business.siteUrl + '/', inLanguage: 'en-IN', publisher: { '@id': business.siteUrl + '/#business' }
+    })}</script>`,
     'jsonld-faq': faqJsonLd(faqs),
     'jsonld-faq-home': faqJsonLd(homeFaqs),
     'jsonld-co2-faq': faqJsonLd(co2.faqs),
@@ -502,6 +511,8 @@ const blocks = (page) => ({
     'trust-chips': trustChipsHTML(),
     'need-tiles': needTilesHTML(),
     'category-grid': categoriesOut.map(c => SG.categoryCardHTML(c, c.count)).join('\n'),
+    // Home page: one compact row of categories that have products (the Plants page lists all).
+    'category-chips': categoriesOut.filter(c => c.count > 0).map(c => `<a class="cat-chip" href="${SG.categoryUrl(c.slug)}"><i class="fas ${SG.esc(c.icon || 'fa-seedling')}" aria-hidden="true"></i><span>${SG.esc(c.name)}</span><small>${c.count}</small></a>`).join('\n'),
     'featured-grid': shopItems.filter(p => p.featured && p.availability !== 'out_of_stock').slice(0, 10).map(p => card(p, { showWhatsApp: true })).join('\n'),
     'featured-packages': combosSorted().slice(0, 3).map(comboCardHTML).join('\n'),
     'shop-grid': SG.sortProducts(shopItems.filter(p => p.availability !== 'out_of_stock'), 'featured').map(p => card(p)).join('\n'),
@@ -604,11 +615,24 @@ const SPEC_LABELS = [
 ];
 const SCHEMA_AVAIL = { available: 'InStock', limited: 'LimitedAvailability', out_of_stock: 'OutOfStock', preorder: 'PreOrder' };
 
+// Google shows about 60 characters of a title: use the first candidate that fits.
+function fitTitle(candidates, max = 60) {
+    return candidates.find(t => t.length <= max) || candidates[candidates.length - 1];
+}
+
 function productTitle(p) {
     const base = `${p.name}${p.variety ? ` (${p.variety})` : ''}`;
-    if (p.category === SERVICE) return `${base} in Jaipur | ${business.name}`;
-    if (p.category === COMBO) return `${base} | Plant Combo Jaipur | Shri Govindam Nursery`;
-    return `${base} in Jaipur | Price & Availability | Shri Govindam Nursery`;
+    const local = p.localName && !base.toLowerCase().includes(p.localName.toLowerCase()) ? `, ${p.localName}` : '';
+    if (p.category === SERVICE) return fitTitle([`${base} in Jaipur | Shri Govindam Nursery`, `${base} in Jaipur | Shri Govindam`, `${base} | Jaipur`, base]);
+    if (p.category === COMBO) return fitTitle([`${base} | Plant Combo, Jaipur | Shri Govindam`, `${base} | Plant Combo | Shri Govindam`, `${base} | Plant Combo`, base]);
+    return fitTitle([
+        `${base}${local} in Jaipur | Shri Govindam Nursery`,
+        `${base}${local} in Jaipur | Shri Govindam`,
+        `${base} in Jaipur | Shri Govindam Nursery`,
+        `${base} in Jaipur | Shri Govindam`,
+        `${base} | Shri Govindam`,
+        base
+    ]);
 }
 
 function productDescription(p) {
@@ -766,17 +790,20 @@ for (const p of products) {
 </div>
 ${p.images.length ? `<dialog class="lightbox" id="pdLightbox" aria-label="Photo viewer"><button type="button" class="lightbox-close" data-lightbox-close aria-label="Close"><i class="fas fa-xmark" aria-hidden="true"></i></button><img alt="" id="pdLightboxImg"></dialog>` : ''}`;
 
-    const ld = {
+    // Google treats Product data without an offer (price), review or rating as an error, and
+    // we never invent prices: products without a price get breadcrumbs only, until a price is set.
+    const ld = (!isService && !SG.hasPrice(p)) ? null : {
         '@context': 'https://schema.org', '@type': isService ? 'Service' : 'Product',
         name: SG.displayName(p),
         description: p.description || undefined,
         url: canonical,
         image: p.images.length ? p.images.map(abs) : undefined,
         category: cat.name,
+        sku: isService ? undefined : p.id,
         brand: isService ? undefined : { '@type': 'Brand', name: business.name },
         provider: isService ? { '@id': business.siteUrl + '/#business' } : undefined,
         offers: SG.hasPrice(p) ? {
-            '@type': 'Offer', price: p.price, priceCurrency: 'INR', url: canonical,
+            '@type': 'Offer', price: p.price, priceCurrency: 'INR', url: canonical, itemCondition: 'https://schema.org/NewCondition',
             availability: SCHEMA_AVAIL[p.availability] ? `https://schema.org/${SCHEMA_AVAIL[p.availability]}` : undefined,
             seller: { '@id': business.siteUrl + '/#business' }
         } : undefined
@@ -788,7 +815,7 @@ ${p.images.length ? `<dialog class="lightbox" id="pdLightbox" aria-label="Photo 
         canonical,
         ogImage: p.images.length ? abs(p.images[0]) : business.siteUrl + '/assets/og-cover.jpg',
         ogType: 'product',
-        jsonLd: `<script type="application/ld+json">${JSON.stringify(ld)}</script>\n${crumbs.ld}`,
+        jsonLd: `${ld ? `<script type="application/ld+json">${JSON.stringify(ld)}</script>\n` : ''}${crumbs.ld}`,
         page,
         body,
         bodyClass: 'is-product',
@@ -826,7 +853,7 @@ for (const c of categoriesOut) {
         itemListElement: items.map((p, i) => ({ '@type': 'ListItem', position: i + 1, url: abs(SG.productUrl(p)), name: SG.displayName(p) }))
     };
     writeFile(path.join(outCategories, c.slug, 'index.html'), pageShell({
-        title: `${c.name} in Jaipur | Order on WhatsApp | Shri Govindam Nursery`,
+        title: fitTitle([`${c.name} in Jaipur | Shri Govindam Nursery and Farms`, `${c.name} in Jaipur | Shri Govindam Nursery`, `${c.name} in Jaipur | Shri Govindam`, `${c.name} | Jaipur`]),
         description: SG.truncate(c.intro || c.description || `${c.name} from Shri Govindam Nursery, Jaipur.`, 158),
         canonical: abs(url),
         ogImage: c.image ? abs(c.image) : business.siteUrl + '/assets/og-cover.jpg',
@@ -840,15 +867,48 @@ for (const c of categoriesOut) {
 // ---------------------------------------------------------------------------
 // 5. Sitemap
 // ---------------------------------------------------------------------------
-const today = new Date().toISOString().slice(0, 10);
+// Real "last changed" dates from git (Google ignores lastmod when it changes on every build).
+function gitDates() {
+    const map = new Map();
+    try {
+        // A shallow clone shows every file as changed in its newest commit: better no date than a wrong one.
+        const shallow = execFileSync('git', ['rev-parse', '--is-shallow-repository'], { cwd: ROOT, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim();
+        if (shallow === 'true') return map;
+        const out = execFileSync('git', ['log', '--format=@%cs', '--name-only', '--no-renames', '--', '.'],
+            { cwd: ROOT, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024, stdio: ['ignore', 'pipe', 'ignore'] });
+        let date = null;
+        for (const line of out.split('\n')) {
+            if (line.startsWith('@')) date = line.slice(1);
+            else if (line && date && !map.has(line)) map.set(line, date); // newest commit comes first
+        }
+    } catch (e) { /* no git history available: lastmod is left out */ }
+    return map;
+}
+const dates = gitDates();
+const latest = (...files) => files.flat().map(f => dates.get(f)).filter(Boolean).sort().pop();
+const allProductFiles = [...productFile.values()];
+const PAGE_SOURCES = {
+    '/': ['index.html', 'content/settings/home.json', 'content/settings/business.json'],
+    '/shop.html': ['shop.html', allProductFiles],
+    '/combos.html': ['combos.html', allProductFiles.filter(f => f.includes('/combos/'))],
+    '/carbon.html': ['carbon.html', 'content/settings/co2.json'],
+    '/contact.html': ['contact.html', 'content/settings/business.json', 'content/settings/faq.json'],
+    '/gallery.html': ['gallery.html']
+};
+// Real photos for Google Images: gallery photos, category pictures and product photos.
+const galleryImages = [...fs.readFileSync(path.join(ROOT, 'gallery.html'), 'utf8').matchAll(/<img\s[^>]*src="(\/assets\/(?!logo)[^"]+\.(?:jpe?g|png|webp))"/g)].map(m => abs(m[1]));
 const urls = [
-    ...SITEMAP_PAGES.map(([u, pr, f]) => ({ loc: abs(u), pr, f })),
-    ...categoriesOut.filter(c => c.count > 0).map(c => ({ loc: abs(SG.categoryUrl(c.slug)), pr: '0.8', f: 'weekly' })),
-    ...products.map(p => ({ loc: abs(SG.productUrl(p)), pr: '0.7', f: 'weekly' }))
+    ...SITEMAP_PAGES.map(([u]) => ({ loc: abs(u), lastmod: latest(PAGE_SOURCES[u] || []), images: u === '/gallery.html' ? galleryImages : [] })),
+    ...categoriesOut.filter(c => c.count > 0).map(c => ({
+        loc: abs(SG.categoryUrl(c.slug)),
+        lastmod: latest('content/settings/categories.json', products.filter(p => SG.inCategory(p, c.slug)).map(p => productFile.get(p.id))),
+        images: c.image ? [abs(c.image)] : []
+    })),
+    ...products.map(p => ({ loc: abs(SG.productUrl(p)), lastmod: latest(productFile.get(p.id)), images: p.images.filter(i => !/^https?:/.test(i)).map(abs) }))
 ];
 writeFile(path.join(ROOT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${urls.map(u => `  <url><loc>${esc(u.loc)}</loc><lastmod>${today}</lastmod><changefreq>${u.f}</changefreq><priority>${u.pr}</priority></url>`).join('\n')}
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+${urls.map(u => `  <url><loc>${esc(u.loc)}</loc>${u.lastmod ? `<lastmod>${u.lastmod}</lastmod>` : ''}${[...new Set(u.images)].map(i => `<image:image><image:loc>${esc(i)}</image:loc></image:image>`).join('')}</url>`).join('\n')}
 </urlset>
 `);
 

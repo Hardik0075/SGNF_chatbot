@@ -34,8 +34,8 @@
             <button type="button" data-lang="en" aria-pressed="true">EN</button>
             <button type="button" data-lang="hi" aria-pressed="false" lang="hi">हिंदी</button>
         </div>
-        <a href="/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 3h7v7M10 14L21 3M21 14v7H3V3h7"/></svg><span data-i18n="site">View website</span></a>
-        <a href="/admin/help.html" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 2.5-3 4.5M12 17.5h.01"/></svg><span data-i18n="help">Help</span></a>
+        <a class="sg-site" href="/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 3h7v7M10 14L21 3M21 14v7H3V3h7"/></svg><span data-i18n="site">View website</span></a>
+        <a class="sg-help" href="/admin/help.html" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 2.5-3 4.5M12 17.5h.01"/></svg><span data-i18n="help">Help</span></a>
     </nav>
 
     <script src="/js/generated/catalog.js"></script>
@@ -51,11 +51,41 @@
             var lang = window.SGAdmin.lang;
             // Toolbar
             var labels = { site: ['View website', 'वेबसाइट देखें'], help: ['Help', 'सहायता'] };
-            document.querySelectorAll('[data-i18n]').forEach(function (el) { el.textContent = labels[el.dataset.i18n][lang === 'hi' ? 1 : 0]; });
+            function paintBar(l) {
+                document.querySelectorAll('[data-i18n]').forEach(function (el) {
+                    var text = labels[el.dataset.i18n][l === 'hi' ? 1 : 0];
+                    el.textContent = text;
+                    el.parentNode.setAttribute('aria-label', text); el.parentNode.setAttribute('title', text);
+                });
+                document.querySelectorAll('.sg-lang button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.lang === l ? 'true' : 'false'); });
+            }
+            paintBar(lang);
             document.querySelectorAll('.sg-lang button').forEach(function (b) {
-                b.setAttribute('aria-pressed', b.dataset.lang === lang ? 'true' : 'false');
-                b.addEventListener('click', function () { if (b.dataset.lang !== lang) window.SGAdmin.setLang(b.dataset.lang); });
+                // Changes language in place: no reload, so the login is kept.
+                b.addEventListener('click', function () { if (b.dataset.lang !== window.SGAdmin.lang) window.SGAdmin.setLang(b.dataset.lang); });
             });
+            document.addEventListener('sg:lang', function (e) { paintBar(e.detail.lang); });
+
+            // Put the toolbar inside Decap's own header (list pages and the editor), in place of
+            // the long site-address link, so it never covers buttons or form fields. Decap
+            // re-creates its header when you move between pages, so keep it there.
+            var bar = document.querySelector('.sg-bar');
+            var placeBar = function () {
+                var slot = document.querySelector('[class*="SettingsWrapper"]');
+                if (slot) {
+                    if (bar.parentNode !== slot) { slot.insertBefore(bar, slot.firstChild); bar.classList.add('in-header'); }
+                } else if (bar.parentNode !== document.body) {
+                    document.body.insertBefore(bar, document.body.firstChild); bar.classList.remove('in-header');
+                }
+            };
+            var queued = false;
+            new MutationObserver(function () {
+                if (queued) return; queued = true;
+                requestAnimationFrame(function () { queued = false; placeBar(); });
+            }).observe(document.body, { childList: true, subtree: true });
+
+            // Phones: open entries with the form only; the eye button switches to the preview.
+            try { if (window.matchMedia('(max-width: 799px)').matches) localStorage.setItem('cms.right-pane', 'none'); } catch (e) {}
             // Start Decap
             CMS.registerLocale('hi', window.SG_DECAP_HI);
             CMS.init({ config: window.SGAdmin.buildConfig(lang) });

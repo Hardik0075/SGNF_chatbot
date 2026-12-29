@@ -43,6 +43,8 @@
         .map(([value, name]) => ({ value, label: lang === 'hi' && HI_CATEGORY[value] ? `${HI_CATEGORY[value]} (${name})` : name }));
 
     // ------------------------------------------------------------------ reusable fields
+    // Built on every buildConfig() call, so they follow the current language.
+    function defs() {
     const F = {
         name: (eg) => ({ label: t('Name', 'नाम'), name: 'name', widget: 'string', hint: t(`e.g. ${eg}`, `जैसे: ${eg}`) }),
         slug: (eg) => ({
@@ -143,8 +145,12 @@
         slug: '{{fields.slug}}', identifier_field: 'name', summary, sortable_fields: sortable, view_filters: filters
     }, o);
 
+    return { F, specs, co2Plant, filters, productCollection };
+    }
+
     // ------------------------------------------------------------------ collections
     function collections() {
+        const { F, specs, co2Plant, filters, productCollection } = defs();
         const plants = productCollection({
             name: 'plants',
             label: t('🌱 Plants & supplies', '🌱 पौधे व सामान'),
@@ -499,9 +505,80 @@
         };
     }
 
+    // ------------------------------------------------------------------ language switch
+    // Switching language must not log the owner out. A page reload would ask DecapBridge
+    // to restore the session, and once its access token has expired that means logging in
+    // again. So the language is changed in place: the labels of the running config are
+    // swapped and Decap re-renders (its own buttons follow config.locale). The session,
+    // open entry and unsaved edits stay as they are. A reload is only the fallback.
+
+    // Decap's Redux store, found through React's internal tree under #nc-root.
+    function findStore() {
+        const root = document.getElementById('nc-root');
+        if (!root) return null;
+        const key = Object.keys(root).find(k => k.indexOf('__reactContainer$') === 0);
+        const stack = key ? [root[key]] : [];
+        let guard = 0;
+        while (stack.length && guard++ < 20000) {
+            const f = stack.pop();
+            if (!f) continue;
+            const p = f.memoizedProps;
+            if (p && p.store && typeof p.store.dispatch === 'function' && typeof p.store.getState === 'function') return p.store;
+            if (f.sibling) stack.push(f.sibling);
+            if (f.child) stack.push(f.child);
+        }
+        return null;
+    }
+
+    // A translated copy of Decap's (already normalised) config. `src` and `dst` are our own
+    // config built in the old and the new language. They are walked side by side with the
+    // running config: collections and fields are matched by `name`, list items by position.
+    // A text is replaced only where it is still exactly our old-language text.
+    function translate(node, src, dst) {
+        if (typeof node === 'string') return node === src && typeof dst === 'string' ? dst : node;
+        if (Array.isArray(node)) {
+            const pick = (arr, el, i) => {
+                if (!Array.isArray(arr)) return undefined;
+                if (el && typeof el === 'object' && !Array.isArray(el)) {
+                    if (el.name !== undefined) return arr.find(r => r && r.name === el.name);
+                    if (el.value !== undefined) return arr.find(r => r && r.value === el.value);
+                    if (el.field !== undefined) return arr.find(r => r && r.field === el.field && r.pattern === el.pattern);
+                }
+                return arr[i];
+            };
+            return node.map((el, i) => translate(el, pick(src, el, i), pick(dst, el, i)));
+        }
+        if (node && typeof node === 'object' && Object.getPrototypeOf(node) === Object.prototype) {
+            const out = {};
+            Object.keys(node).forEach(k => { out[k] = translate(node[k], src && src[k], dst && dst[k]); });
+            return out;
+        }
+        return node;
+    }
+
     function setLang(l) {
-        try { localStorage.setItem(LANG_KEY, l === 'hi' ? 'hi' : 'en'); } catch (e) { /* ignore */ }
-        window.location.reload();
+        const next = l === 'hi' ? 'hi' : 'en';
+        const prev = lang;
+        try { localStorage.setItem(LANG_KEY, next); } catch (e) { /* ignore */ }
+        if (next === prev) return true;
+        try {
+            const store = findStore();
+            const state = store && store.getState();
+            if (!state || !state.config || state.config.isFetching || !Array.isArray(state.config.collections)) throw new Error('Decap not ready');
+            const src = buildConfig(prev);
+            const dst = buildConfig(next); // leaves `lang` set to `next`
+            const { isFetching, error, ...current } = state.config;
+            const updated = translate(current, src, dst);
+            updated.locale = next;
+            store.dispatch({ type: 'CONFIG_SUCCESS', payload: updated });
+            document.documentElement.lang = next;
+            document.dispatchEvent(new CustomEvent('sg:lang', { detail: { lang: next } }));
+            return true;
+        } catch (e) {
+            console.warn('In-place language switch failed, reloading', e);
+            window.location.reload();
+            return false;
+        }
     }
 
     window.SGAdmin = { get lang() { return lang; }, t, buildConfig, setLang, HI_CATEGORY };
