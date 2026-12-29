@@ -23,16 +23,18 @@ This guide covers everyday updates: products, prices, stock, photos, business de
 
 ## 2. Editing with the admin panel (`/admin`)
 
-Open **https://shrigovindamnurseryandfarms.netlify.app/admin/** and log in with GitHub.
+Open **https://shrigovindamnurseryandfarms.netlify.app/admin/**, click **Login**, and sign in with **Google, Microsoft or email + password**. Login is handled by **DecapBridge** (decapbridge.com). Saves still go to GitHub as commits and Netlify rebuilds the site.
 
-### One-time setup (about 10 minutes)
-1. You need a **GitHub account with write access** to the repository `Hardik0075/ShreeGovindamNurseryandFarm`. On GitHub, go to the repo → Settings → Collaborators → add the person.
-2. Create a GitHub OAuth app: GitHub → Settings → Developer settings → OAuth Apps → **New OAuth App**.
-   - Homepage URL: `https://shrigovindamnurseryandfarms.netlify.app`
-   - Authorization callback URL: `https://api.netlify.com/auth/done`
-   - Copy the **Client ID** and generate a **Client Secret**.
-3. In Netlify, go to **Site configuration → Access & security → OAuth → Install provider → GitHub** and paste the Client ID and Secret.
-4. Open `/admin/` and click **Login with GitHub**.
+### Adding or removing editors
+1. Log in to **decapbridge.com** → your site → **Manage collaborators**.
+2. Enter the person's email → they get an invitation (ask them to check spam) → they choose Google, Microsoft or a password.
+3. To remove access, delete them from the same list.
+Editors don't need a GitHub account.
+
+### How it's connected (already done)
+- DecapBridge site ID `d9d70f37-…` is in `admin/config.yml` (backend `git-gateway`, auth type **PKCE**).
+- DecapBridge uses a **fine-grained GitHub token limited to this one repository** (Contents: read & write). If that token expires or is revoked, saving in `/admin` stops working. Create a new one with the same settings at GitHub → Settings → Developer settings → Fine-grained tokens, and paste it into the DecapBridge site settings.
+- Login only works on the live site address (it's registered in DecapBridge), not on a local preview.
 
 > If the admin panel ever gives trouble, you can edit the same JSON files directly on github.com: open the file, click the pencil, edit, then **Commit changes**. The result is identical.
 
@@ -145,18 +147,21 @@ Generated folders (`products/`, `category/`, `js/generated/`) are rebuilt on eve
 How `/admin` is protected, and what you must do:
 
 **Already built in**
-- **No passwords on the website.** Login goes through GitHub. Only GitHub accounts you add as collaborators with **write** access can save anything. Everyone else can open `/admin` but can't log in or change anything.
-- **Every save is recorded** (a GitHub commit with who and when), so any change can be undone from GitHub history.
+- **No passwords on the website itself.** Login is handled by DecapBridge. Only people you invite can log in, and everyone else can open `/admin` but can't change anything.
+- **Every save is recorded** as a GitHub commit with the editor's name and email ("via DecapBridge"), so any change can be undone from GitHub history.
 - **Safe data:** the build escapes all text, so nobody can inject code through a product description, and it refuses to publish broken data.
 - **Locked code version:** the admin panel loads a fixed version of Decap CMS (3.20.0) with an integrity hash. If someone tampered with the CDN file, browsers would refuse to run it.
 - **Hidden and frame-proof:** `/admin` is not indexed by Google, can't be embedded in another site (anti-clickjacking), and isn't cached. The raw `content/` folder can't be browsed on the live site.
 
 **You must do (one time)**
-1. **Turn on two-factor authentication (2FA)** on every GitHub account that can edit: GitHub → Settings → Password and authentication. This is the most important step.
-2. **Add as few people as possible** as collaborators, and remove anyone who no longer needs access.
-3. **Revoke the old token:** your local git remote URL contains a GitHub personal access token. Delete it at GitHub → Settings → Developer settings → Personal access tokens, then run `git remote set-url origin https://github.com/Hardik0075/ShreeGovindamNurseryandFarm.git` and sign in with the normal Git Credential Manager.
-4. The old `js/admin.js` (which had passcodes) is deleted, but it's still in git history. If those passcodes were used anywhere else, change them.
-5. Optional, for extra safety: in `admin/config.yml` add `publish_mode: editorial_workflow`. Edits then become drafts that must be approved before going live.
+1. **Protect the DecapBridge owner account:** use Google login with 2-step verification on that Google account, or a long unique password.
+2. **Invite as few editors as possible**, and remove anyone who no longer needs access.
+3. **Keep the DecapBridge token minimal:** fine-grained, only this repository, only Contents read & write. Set an expiry date and renew it when it expires.
+4. **Turn on 2FA on your GitHub account** (it owns the code): GitHub → Settings → Password and authentication.
+5. **Revoke the old token** that used to be in the git remote URL (GitHub → Settings → Developer settings → Personal access tokens). It has already been removed from this computer's git settings.
+6. The old `js/admin.js` (which had passcodes) is deleted, but it's still in git history. If those passcodes were used anywhere else, change them.
+7. Optional, for extra safety: in `admin/config.yml` add `publish_mode: editorial_workflow`. Edits then become drafts that must be approved before going live (the DecapBridge token then also needs Pull requests: read & write).
+8. If DecapBridge is ever down or discontinued, you can still edit the JSON files directly on github.com, or switch `admin/config.yml` back to `name: github` login.
 
 **Upgrading Decap later:** change `3.20.0` in `admin/index.html` to the new version and replace the `integrity` value with the new file's hash (generate it at https://www.srihash.org).
 
