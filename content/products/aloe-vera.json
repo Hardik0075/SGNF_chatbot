@@ -1,15 +1,15 @@
 {
-  "id": "aloe-vera",
-  "slug": "aloe-vera",
   "name": "Aloe Vera Plant",
-  "localName": "Gwarpatha",
+  "slug": "aloe-vera",
+  "id": "aloe-vera",
   "category": "medicinal-plants",
   "alsoIn": [
     "indoor-plants"
   ],
   "variety": "",
+  "localName": "Gwarpatha",
   "description": "Aloe vera, an easy-care succulent for pots and balconies.",
-  "price": null,
+  "price": 200,
   "priceUnit": "per plant",
   "originalPrice": null,
   "images": [],
