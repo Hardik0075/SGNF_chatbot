@@ -1,0 +1,44 @@
+{
+  "id": "areca-palm",
+  "slug": "areca-palm",
+  "name": "Areca Palm",
+  "localName": "Bamboo Palm",
+  "category": "indoor-plants",
+  "alsoIn": [
+    "decorative-plants"
+  ],
+  "variety": "",
+  "description": "Areca palm with feathery fronds that add a tropical look to living rooms and offices. Featured in NASA's 1989 Clean Air Study.",
+  "price": null,
+  "priceUnit": "per plant",
+  "originalPrice": null,
+  "images": [],
+  "availability": null,
+  "featured": false,
+  "published": true,
+  "specifications": {
+    "plantHeight": null,
+    "plantAge": null,
+    "potSize": null,
+    "sunlight": "Filtered sunlight or bright shade",
+    "watering": "Keep soil lightly moist in summer",
+    "growingConditions": "Rich, peat-based potting soil"
+  },
+  "co2KgPerYear": null,
+  "includes": [],
+  "plantCount": null,
+  "co2EstimateKgPerYear": null,
+  "note": "",
+  "deliveryOptions": [
+    "jaipur",
+    "pickup",
+    "other"
+  ],
+  "keywords": [
+    "areca palm",
+    "bamboo palm",
+    "indoor plant",
+    "air purifying plant"
+  ],
+  "seller": "sgnf"
+}

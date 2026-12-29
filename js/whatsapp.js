@@ -52,7 +52,7 @@
     }
 
     /**
-     * lines: [{ product, qty }]
+     * lines: [{ kind: 'product', product, qty }] or [{ kind: 'combo', name, qty, items: [{ product, qty }], extras, occasion, note }]
      * customer: { name, mobile, location, preference, notes }
      */
     function buildCartMessage(lines, customer, business, opts) {
@@ -63,6 +63,19 @@
         const out = [`Hello ${business.name},`, '', 'I would like to enquire about the following plants:', ''];
 
         lines.forEach((l, i) => {
+            if (l.kind === 'combo') {
+                const sum = comboSums(l.items, l.qty);
+                total += sum.total;
+                if (sum.unpriced || (l.extras || []).length) unpriced += 1;
+                out.push(`${i + 1}. Custom combo: ${l.name}${l.qty > 1 ? ` (${l.qty} sets)` : ''}`);
+                comboItemLines(l.items, l.extras).forEach(t => out.push('   ' + t));
+                if (l.occasion) out.push(`   Occasion: ${l.occasion}`);
+                if (l.note) out.push(`   Note: ${l.note}`);
+                out.push(`   Plants: ${sum.plants}`);
+                if (sum.total > 0) out.push(`   Subtotal: ${inr(sum.total)}${sum.unpriced || (l.extras || []).length ? ' (+ prices to be confirmed)' : ''}`);
+                out.push('');
+                return;
+            }
             const p = l.product;
             out.push(`${i + 1}. ${p.name}`);
             if (p.variety) out.push(`   Variety: ${p.variety}`);
@@ -107,6 +120,58 @@
         return text;
     }
 
+
+    /** Totals for combo contents: [{ product, qty }] × number of sets. */
+    function comboSums(items, times) {
+        let total = 0, unpriced = 0, plants = 0, co2 = 0;
+        (items || []).forEach(x => {
+            plants += x.qty;
+            co2 += (x.product.co2KgPerYear || 0) * x.qty;
+            if (priced(x.product)) total += x.product.price * x.qty;
+            else unpriced += 1;
+        });
+        const t = times || 1;
+        return { total: total * t, unpriced, plants: plants * t, co2: co2 * t };
+    }
+
+    function comboItemLines(items, extras) {
+        return (items || []).map(x => {
+            const p = x.product;
+            const name = p.variety ? `${p.name} (${p.variety})` : p.name;
+            return `- ${name} × ${x.qty}${priced(p) ? ` @ ${inr(p.price)}` : ', price to be confirmed'}`;
+        }).concat((extras || []).map(e => `- ${e}`));
+    }
+
+    /**
+     * Custom combo from the builder.
+     * combo: { name, occasion, budget, note, items: [{ product, qty }], extras: [] }
+     * customer: { name, location, preference }
+     */
+    function buildComboMessage(combo, customer, business) {
+        const sum = comboSums(combo.items, 1);
+        const out = [`Hello ${business.name},`, '', 'I would like to order a custom plant combo:', ''];
+        out.push(`Combo: ${combo.name || 'My custom combo'}`);
+        if (combo.occasion) out.push(`Occasion: ${combo.occasion}`);
+        if (combo.budget) out.push(`Budget: ${combo.budget}`);
+        out.push('');
+        comboItemLines(combo.items, combo.extras).forEach(t => out.push(t));
+        out.push('');
+        out.push(`Total plants: ${sum.plants}${(combo.extras || []).length ? ` (+ ${combo.extras.length} more from a ready-made combo)` : ''}`);
+        if (sum.total > 0) out.push(`Estimated total: ${inr(sum.total)}${sum.unpriced || (combo.extras || []).length ? ' (+ items with price to be confirmed)' : ''}`);
+        else out.push('Estimated total: To be confirmed');
+        if (sum.co2 > 0) out.push(`Estimated CO₂ absorption: ~${Math.round(sum.co2).toLocaleString('en-IN')} kg per year once the trees are mature`);
+        if (combo.note) out.push('', `Note: ${combo.note}`);
+        out.push('');
+        if (customer) {
+            if (customer.name) out.push(`Name: ${customer.name}`);
+            if (customer.location) out.push(`Location: ${customer.location}`);
+            if (customer.preference) out.push(`${homeDelivery(business) ? 'Delivery Preference' : 'Collection'}: ${customer.preference}`);
+            out.push('');
+        }
+        out.push('Please confirm availability, final price and ' + (homeDelivery(business) ? 'delivery or pickup.' : 'when I can pick it up.'), '', 'Thank you.');
+        return out.join('\n');
+    }
+
     function buildGeneralMessage(location, business) {
         return [
             `Hello ${business.name},`,
@@ -141,5 +206,5 @@
         return url;
     }
 
-    return { waUrl, buildProductMessage, buildCartMessage, buildGeneralMessage, openWhatsApp };
+    return { waUrl, buildProductMessage, buildCartMessage, buildComboMessage, buildGeneralMessage, openWhatsApp, comboSums };
 });

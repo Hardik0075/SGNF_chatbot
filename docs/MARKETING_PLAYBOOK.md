@@ -16,6 +16,8 @@ Add a `utm_source` to every link you put anywhere, so GoatCounter (see Owner Gui
 | WhatsApp status / broadcast | `…/?utm_source=whatsapp` |
 | QR code at nursery / on tags | `…/products/<slug>/?utm_source=qr` |
 | IndiaMART / Justdial | `…/?utm_source=indiamart` / `…?utm_source=justdial` |
+| LinkedIn / CSR emails | `…/carbon.html?utm_source=linkedin#footprint` |
+| Combo builder posts | `…/combos.html?utm_source=whatsapp#build` |
 
 ---
 
@@ -83,12 +85,49 @@ Google ranks pages on relevance, location and real reviews, not on "★★★★
 - **Every post ends with:** "Order on WhatsApp: link in bio" (bio link = shop with `utm_source=instagram`).
 - **Hashtags / location:** tag *Jaipur* and *Dhodhsar*; use #JaipurPlants #PlantNurseryJaipur #JaipurGardening #FruitPlants #IndoorPlantsJaipur.
 - **Facebook:** join Jaipur gardening and housing-society groups and share helpful posts (not spam). List popular plants and combos on **Facebook Marketplace** in Jaipur.
+- **Reel ideas for the new pages:** "How many trees offset your car?" (calculator on screen), "Build a ₹1000 balcony combo" (builder on screen), "What's in our orchard combo".
 - **Collaborate** with local gardeners, landscapers, interior designers and housing societies. Offer them a referral arrangement for bulk orders.
 
 ## 5. Listings for bulk, orchard and CSR buyers
 - **IndiaMART** (free listing): mango, guava, lemon and amla saplings in bulk, orchard setup, commercial orchard package.
 - **Justdial** (free listing): "Plant nursery in Jaipur".
-- **CSR / schools / corporates:** a one-page email or WhatsApp pitch built around tree plantation + Plantation Certificate (estimated CO₂), linking to `carbon.html`. Wording must stay honest: *estimated* absorption, *not* a carbon credit.
+- **CSR / schools / corporates:** see §5b. Wording must stay honest: *estimated* absorption, *not* a carbon credit.
+
+## 5b. CO₂ and CSR outreach (the carbon footprint calculator)
+The CO₂ page (`/carbon.html`) now has a **carbon footprint calculator**: people enter electricity units, car/bike km, LPG and flights (Business mode adds diesel generator litres). It shows their tonnes of CO₂ per year and **how many trees offset it**, then **Plan this plantation on WhatsApp** sends you the numbers. That makes it a lead magnet, not just an information page.
+
+**Who to target**
+| Audience | Hook | Where |
+|---|---|---|
+| Corporates / CSR teams | "What is your office's carbon footprint? Offset it with a CSR tree plantation drive in Jaipur, with a plantation certificate." | LinkedIn posts, email to HR/CSR/admin heads of Jaipur offices, RIICO industrial areas (Sitapura, VKI) |
+| Schools & colleges | Van Mahotsav (July) and Earth Day (22 April) plantation drives; students calculate their family's footprint | Email/visit principals, eco-clubs, NSS units |
+| Housing societies | "Plant your society's trees": common-area plantation | Society WhatsApp groups, RWA presidents |
+| Families / individuals | Birthday, anniversary or memorial tree; "offset your car's CO₂" | Instagram reels, WhatsApp status |
+| Weddings & events | "Green wedding": trees planted for guests, saplings as return gifts | Wedding planners, banquet halls |
+
+**Ready-to-send messages** (edit the numbers to your real offer):
+- **LinkedIn / email (CSR):**
+  > "Does your company know its carbon footprint? Our free calculator works it out in 2 minutes: https://shrigovindamnurseryandfarms.netlify.app/carbon.html?utm_source=linkedin#footprint
+  > Shri Govindam Nursery and Farms (Jaipur, since 1997) plans and carries out CSR tree plantation drives with native trees suited to Rajasthan, and provides a plantation certificate with the estimated CO₂ absorption. Reply or WhatsApp +91 82900 38052 to plan a drive."
+- **Schools:**
+  > "This Van Mahotsav, let students calculate their family's carbon footprint and plant the trees that offset it. We supply native saplings and help with the plantation drive. Calculator: …/carbon.html?utm_source=school#footprint"
+- **WhatsApp status / reel caption:**
+  > "Your monthly electricity bill of 300 units ≈ 2.6 tonnes CO₂ a year. Find out how many trees offset yours 👉 …/carbon.html?utm_source=whatsapp#footprint"
+
+**Tips**
+- A calculated result can be shared: the **Copy link to my result** button copies a link with the numbers filled in. Ask CSR contacts to send it to their team.
+- Post a short reel showing the calculator on a phone, with a real plantation drive afterwards (with permission).
+- After each drive, post photos with the certificate (blur personal details) and ask the client to tag you on LinkedIn.
+- Keep a simple list of CSR leads in WhatsApp labels (**Bulk / CSR**) and follow up before July (monsoon planting) and March (financial-year-end CSR budgets).
+- **Honesty rules:** always say *estimated* CO₂; never call it a carbon credit or "carbon neutral certified"; trees absorb CO₂ gradually over years.
+
+## 5c. "Build your own combo"
+`/combos.html#build` lets a customer pick any plants, see the total and CO₂, and send the whole list on WhatsApp. Ideas:
+- **WhatsApp status:** "Make your own plant combo, your choice of plants, sent to us in one message 🌿 …/combos.html?utm_source=whatsapp#build"
+- **Gifting seasons (Diwali, housewarming, Raksha Bandhan):** "Build a gift combo" posts with the link.
+- **Turn on the announcement bar** in `/admin` → 🏠 Home page with a seasonal line, e.g. "Monsoon offer: build your orchard combo", link `/combos.html#build`.
+- **Ready-made combos** stay the easy option; each has **Customise this combo**, so mention "or change it to your liking".
+- When a custom combo becomes popular in enquiries, add it as a ready-made combo in `/admin` → 🎁 Combos.
 
 ## 6. Offline to online
 - **QR codes** (free from any QR generator) pointing to the shop page with `utm_source=qr`:
@@ -106,7 +145,7 @@ Use **Featured** in `/admin` to put the season's products on the home page.
 | Month | Focus | Post / broadcast idea |
 |---|---|---|
 | Jan–Feb | Winter flowers, fruit-tree planning | "Plan your orchard before summer" |
-| Mar–Apr | Summer-tolerant plants, shade trees | "Plants that survive Jaipur heat" |
+| Mar–Apr | Summer-tolerant plants, shade trees; **Earth Day (22 Apr)**, year-end CSR budgets | "Plants that survive Jaipur heat"; "Calculate your footprint this Earth Day" |
 | May–Jun | Indoor plants, pre-monsoon bookings | "Book monsoon fruit plants now" |
 | **Jul–Aug** | **Monsoon planting, the main season for fruit and timber trees** | Combos, bulk orchard, Van Mahotsav / CSR plantation drives |
 | Sep | Plantation continues, school drives | School & society plantation offers |

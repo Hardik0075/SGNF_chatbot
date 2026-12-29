@@ -1,0 +1,47 @@
+{
+  "id": "amla-chakaiya",
+  "slug": "amla-chakaiya",
+  "name": "Amla Plant",
+  "localName": "Aonla",
+  "category": "fruit-plants",
+  "alsoIn": [
+    "outdoor-plants"
+  ],
+  "variety": "Chakaiya",
+  "description": "Chakaiya amla (Indian gooseberry) plant. A very hardy tree with fruit rich in vitamin C.",
+  "price": null,
+  "priceUnit": "per plant",
+  "originalPrice": null,
+  "images": [],
+  "availability": null,
+  "featured": true,
+  "published": true,
+  "specifications": {
+    "plantHeight": null,
+    "plantAge": null,
+    "potSize": null,
+    "sunlight": "Full sun",
+    "watering": "Low to moderate, highly drought resilient",
+    "growingConditions": "Light to medium soil, tolerates sodic and alkaline soils"
+  },
+  "co2KgPerYear": 18,
+  "includes": [],
+  "plantCount": null,
+  "co2EstimateKgPerYear": null,
+  "note": "",
+  "deliveryOptions": [
+    "jaipur",
+    "pickup",
+    "other"
+  ],
+  "keywords": [
+    "amla",
+    "aonla",
+    "awla",
+    "indian gooseberry",
+    "fruit plant",
+    "medicinal",
+    "chakaiya"
+  ],
+  "seller": "sgnf"
+}

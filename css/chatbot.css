@@ -732,3 +732,15 @@
         color: #81c784 !important;
     }
 }
+
+/* ---- Redesign v2: calmer launcher, window always fits between the header and the tab bar ---- */
+.chatbot-toggle { width: 58px !important; height: 58px !important; animation: none !important; }
+.chatbot-toggle i { font-size: 24px !important; }
+.chatbot-window {
+    width: min(380px, calc(100vw - 28px)) !important;
+    height: min(560px, calc(100dvh - var(--nav-h, 64px) - var(--tabbar-h, 64px) - 48px)) !important;
+    max-height: none !important;
+}
+@media (min-width: 1024px) {
+    .chatbot-window { height: min(580px, calc(100dvh - var(--nav-h, 72px) - 48px)) !important; }
+}

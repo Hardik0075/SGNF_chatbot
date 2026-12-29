@@ -1,6 +1,6 @@
 /**
  * Catalogue helpers shared by the browser and the build script (scripts/build.mjs).
- * Product data itself lives in content/products/*.json and reaches the browser as
+ * Product data itself lives in content/products/{plants,combos,services}/*.json and reaches the browser as
  * window.CATALOG (js/generated/catalog.js). Never hard-code product data here.
  */
 (function (root, factory) {
@@ -130,12 +130,25 @@
     function searchProducts(products, query, categories) {
         const words = normalize(query).split(' ').filter(Boolean);
         if (!words.length) return products.slice();
-        return products.filter(p => {
+        const scored = [];
+        products.forEach((p, index) => {
             const hay = searchWords(p, categories);
             const hayFuzzy = hay.map(fuzzy);
-            return words.every(q => hay.some(w => w.startsWith(q)) ||
+            const ok = words.every(q => hay.some(w => w.startsWith(q)) ||
                 (q.length >= 4 && hayFuzzy.some(w => w.startsWith(fuzzy(q)))));
+            if (!ok) return;
+            // Rank: name/variety match > local name/keywords > anything else (description, fuzzy).
+            const nameWords = normalize([p.name, p.variety].join(' ')).split(' ');
+            const tagWords = normalize([p.localName, (p.keywords || []).join(' ')].join(' ')).split(' ');
+            let score = 0;
+            words.forEach(q => {
+                if (nameWords.some(w => w === q)) score += 6;
+                else if (nameWords.some(w => w.startsWith(q))) score += 4;
+                else if (tagWords.some(w => w.startsWith(q))) score += 2;
+            });
+            scored.push({ p, score, index });
         });
+        return scored.sort((a, b) => (b.score - a.score) || (a.index - b.index)).map(x => x.p);
     }
 
     function sortProducts(list, mode) {
@@ -180,26 +193,32 @@
         const sub = [p.variety, p.localName].filter(Boolean).map(esc).join(' · ');
         const addBtn = out
             ? `<a class="btn btn-sm btn-wa" href="${esc(waProductHref(p, opts))}" target="_blank" rel="noopener" data-wa-product="${esc(p.id)}"><i class="fab fa-whatsapp" aria-hidden="true"></i> Ask</a>`
-            : `<button type="button" class="btn btn-sm btn-primary" data-add-to-cart="${esc(p.id)}"><i class="fas fa-plus" aria-hidden="true"></i> Add to Enquiry</button>`;
+            : `<button type="button" class="btn btn-sm btn-primary" data-add-to-cart="${esc(p.id)}" aria-label="Add ${esc(p.name)} to enquiry"><i class="fas fa-plus" aria-hidden="true"></i> <span data-label>Add<span class="lbl-long"> to Enquiry</span></span></button>`;
         const waBtn = (opts.showWhatsApp && !out)
-            ? `<a class="btn btn-sm btn-wa pc-wa" href="${esc(waProductHref(p, opts))}" target="_blank" rel="noopener" data-wa-product="${esc(p.id)}"><i class="fab fa-whatsapp" aria-hidden="true"></i> Order on WhatsApp</a>`
+            ? `<a class="btn btn-sm btn-wa btn-icon" href="${esc(waProductHref(p, opts))}" target="_blank" rel="noopener" data-wa-product="${esc(p.id)}" aria-label="Order ${esc(p.name)} on WhatsApp"><i class="fab fa-whatsapp" aria-hidden="true"></i></a>`
             : '';
+        const co2 = p.co2KgPerYear || p.co2EstimateKgPerYear;
+        const meta = [
+            co2 ? `<span class="badge badge-co2"><i class="fas fa-leaf" aria-hidden="true"></i> ~${Number(co2).toLocaleString('en-IN')} kg CO₂/yr</span>` : '',
+            p.plantCount ? `<span class="badge badge-green">${p.plantCount} plants</span>` : ''
+        ].join('');
         return `<article class="product-card${out ? ' is-out' : ''}" data-product-id="${esc(p.id)}">
     <a class="pc-media" href="${url}" tabindex="-1" aria-hidden="true">
         <img src="${esc(img)}" alt="${esc(alt)}"${p.images && p.images[0] ? '' : ' class="is-placeholder"'} loading="lazy" decoding="async" width="480" height="360">
         ${availabilityHTML(p)}
+        ${p.featured ? '<span class="pc-flags"><span class="badge badge-accent"><i class="fas fa-star" aria-hidden="true"></i> Our pick</span></span>' : ''}
     </a>
     <div class="pc-body">
         <p class="pc-cat">${esc(categoryName(p.category, opts.categories))}</p>
         <h3 class="pc-title"><a href="${url}">${esc(p.name)}</a></h3>
         ${sub ? `<p class="pc-variety">${sub}</p>` : ''}
         ${p.description ? `<p class="pc-desc">${esc(truncate(p.description, 95))}</p>` : ''}
+        ${meta ? `<div class="pc-meta">${meta}</div>` : ''}
         <div class="pc-price">${priceHTML(p)}</div>
         <div class="pc-actions">
-            <a class="btn btn-sm btn-outline" href="${url}">View Details</a>
             ${addBtn}
+            ${waBtn}
         </div>
-        ${waBtn}
     </div>
 </article>`;
     }

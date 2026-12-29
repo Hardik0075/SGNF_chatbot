@@ -1,0 +1,44 @@
+{
+  "id": "champa",
+  "slug": "champa",
+  "name": "Champa Plant",
+  "localName": "Plumeria",
+  "category": "flowering-plants",
+  "alsoIn": [
+    "outdoor-plants"
+  ],
+  "variety": "",
+  "description": "Champa (plumeria) with sweetly fragrant flowers.",
+  "price": null,
+  "priceUnit": "per plant",
+  "originalPrice": null,
+  "images": [],
+  "availability": null,
+  "featured": false,
+  "published": true,
+  "specifications": {
+    "plantHeight": null,
+    "plantAge": null,
+    "potSize": null,
+    "sunlight": "Full sun",
+    "watering": "Low water, highly drought hardy",
+    "growingConditions": ""
+  },
+  "co2KgPerYear": null,
+  "includes": [],
+  "plantCount": null,
+  "co2EstimateKgPerYear": null,
+  "note": "",
+  "deliveryOptions": [
+    "jaipur",
+    "pickup",
+    "other"
+  ],
+  "keywords": [
+    "champa",
+    "plumeria",
+    "frangipani",
+    "flowering plant"
+  ],
+  "seller": "sgnf"
+}

@@ -1,0 +1,45 @@
+{
+  "id": "sitafal-balanagar",
+  "slug": "sitafal-balanagar",
+  "name": "Sitafal Plant",
+  "localName": "Custard Apple",
+  "category": "fruit-plants",
+  "alsoIn": [
+    "outdoor-plants"
+  ],
+  "variety": "Balanagar",
+  "description": "Balanagar sitafal (custard apple) plant. A low-maintenance fruit tree for dry climates.",
+  "price": null,
+  "priceUnit": "per plant",
+  "originalPrice": null,
+  "images": [],
+  "availability": null,
+  "featured": false,
+  "published": true,
+  "specifications": {
+    "plantHeight": null,
+    "plantAge": null,
+    "potSize": null,
+    "sunlight": "Full sun",
+    "watering": "Minimal watering, drought resistant",
+    "growingConditions": "Rocky, sandy or light well-draining soil"
+  },
+  "co2KgPerYear": 16,
+  "includes": [],
+  "plantCount": null,
+  "co2EstimateKgPerYear": null,
+  "note": "",
+  "deliveryOptions": [
+    "jaipur",
+    "pickup",
+    "other"
+  ],
+  "keywords": [
+    "sitafal",
+    "custard apple",
+    "sharifa",
+    "fruit plant",
+    "balanagar"
+  ],
+  "seller": "sgnf"
+}

@@ -1,0 +1,46 @@
+{
+  "id": "bel-patra",
+  "slug": "bel-patra",
+  "name": "Bel Patra Plant",
+  "localName": "Bael",
+  "category": "medicinal-plants",
+  "alsoIn": [
+    "outdoor-plants"
+  ],
+  "variety": "",
+  "description": "Bel (bael) tree, sacred to Lord Shiva. Hardy and suited to dry conditions.",
+  "price": null,
+  "priceUnit": "per plant",
+  "originalPrice": null,
+  "images": [],
+  "availability": null,
+  "featured": false,
+  "published": true,
+  "specifications": {
+    "plantHeight": null,
+    "plantAge": null,
+    "potSize": null,
+    "sunlight": "Full sun",
+    "watering": "Low to moderate watering",
+    "growingConditions": "Hardy, thrives in poor or stony soils"
+  },
+  "co2KgPerYear": 18,
+  "includes": [],
+  "plantCount": null,
+  "co2EstimateKgPerYear": null,
+  "note": "",
+  "deliveryOptions": [
+    "jaipur",
+    "pickup",
+    "other"
+  ],
+  "keywords": [
+    "bel",
+    "bel patra",
+    "bael",
+    "bilva",
+    "sacred",
+    "medicinal"
+  ],
+  "seller": "sgnf"
+}

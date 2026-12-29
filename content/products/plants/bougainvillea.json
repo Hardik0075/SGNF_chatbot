@@ -1,0 +1,45 @@
+{
+  "id": "bougainvillea",
+  "slug": "bougainvillea",
+  "name": "Bougainvillea Plant",
+  "localName": "Booganbel",
+  "category": "flowering-plants",
+  "alsoIn": [
+    "outdoor-plants",
+    "decorative-plants"
+  ],
+  "variety": "",
+  "description": "Bougainvillea with colourful bracts, ideal for walls, gates and hedges in hot climates.",
+  "price": null,
+  "priceUnit": "per plant",
+  "originalPrice": null,
+  "images": [],
+  "availability": null,
+  "featured": false,
+  "published": true,
+  "specifications": {
+    "plantHeight": null,
+    "plantAge": null,
+    "potSize": null,
+    "sunlight": "Full sun",
+    "watering": "Low water once established, drought tolerant",
+    "growingConditions": ""
+  },
+  "co2KgPerYear": null,
+  "includes": [],
+  "plantCount": null,
+  "co2EstimateKgPerYear": null,
+  "note": "",
+  "deliveryOptions": [
+    "jaipur",
+    "pickup",
+    "other"
+  ],
+  "keywords": [
+    "bougainvillea",
+    "booganbel",
+    "flowering plant",
+    "creeper"
+  ],
+  "seller": "sgnf"
+}

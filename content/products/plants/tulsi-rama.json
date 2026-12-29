@@ -1,0 +1,43 @@
+{
+  "id": "tulsi-rama",
+  "slug": "tulsi-rama",
+  "name": "Tulsi Plant",
+  "localName": "Holy Basil",
+  "category": "medicinal-plants",
+  "alsoIn": [],
+  "variety": "Rama Tulsi",
+  "description": "Rama Tulsi (holy basil), a sacred plant for homes and temples, traditionally used in home remedies.",
+  "price": null,
+  "priceUnit": "per plant",
+  "originalPrice": null,
+  "images": [],
+  "availability": null,
+  "featured": true,
+  "published": true,
+  "specifications": {
+    "plantHeight": null,
+    "plantAge": null,
+    "potSize": null,
+    "sunlight": "Bright sunlight (4-6 hours)",
+    "watering": "Moderate watering, water when topsoil feels dry",
+    "growingConditions": "Fertile, well-draining potting mix"
+  },
+  "co2KgPerYear": null,
+  "includes": [],
+  "plantCount": null,
+  "co2EstimateKgPerYear": null,
+  "note": "",
+  "deliveryOptions": [
+    "jaipur",
+    "pickup",
+    "other"
+  ],
+  "keywords": [
+    "tulsi",
+    "holy basil",
+    "rama tulsi",
+    "medicinal",
+    "sacred"
+  ],
+  "seller": "sgnf"
+}

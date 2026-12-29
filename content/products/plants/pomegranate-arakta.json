@@ -1,0 +1,45 @@
+{
+  "id": "pomegranate-arakta",
+  "slug": "pomegranate-arakta",
+  "name": "Pomegranate Plant",
+  "localName": "Anaar",
+  "category": "fruit-plants",
+  "alsoIn": [
+    "outdoor-plants"
+  ],
+  "variety": "Arakta",
+  "description": "Arakta pomegranate plant, well suited to the semi-arid Rajasthan climate. Needs good drainage.",
+  "price": null,
+  "priceUnit": "per plant",
+  "originalPrice": null,
+  "images": [],
+  "availability": null,
+  "featured": false,
+  "published": true,
+  "specifications": {
+    "plantHeight": null,
+    "plantAge": null,
+    "potSize": null,
+    "sunlight": "Full sun, heat tolerant",
+    "watering": "Drought tolerant, moderate watering during flowering and fruit set",
+    "growingConditions": "Well-drained sandy loam"
+  },
+  "co2KgPerYear": 19,
+  "includes": [],
+  "plantCount": null,
+  "co2EstimateKgPerYear": null,
+  "note": "",
+  "deliveryOptions": [
+    "jaipur",
+    "pickup",
+    "other"
+  ],
+  "keywords": [
+    "pomegranate",
+    "anaar",
+    "anar",
+    "fruit plant",
+    "arakta"
+  ],
+  "seller": "sgnf"
+}

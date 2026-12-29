@@ -1,5 +1,7 @@
 # Shri Govindam Nursery → Direct-Order Nursery Store: Audit, Build Plan & Marketing Plan
 
+> **Update (v2 redesign):** product files now live in `content/products/{plants,combos,services}/`, the admin config is `admin/cms-config.js` (English + Hindi) instead of `admin/config.yml`, and `packages.html` is replaced by `combos.html` (301 redirect). See `docs/OWNER_GUIDE.md` for the current structure.
+
 > First implementation step: copy this file into the repo as `ShreeGovindamNurseryandFarm/docs/UPGRADE_PLAN.md` (this is the md you asked for), then work through it phase by phase.
 
 ## Context

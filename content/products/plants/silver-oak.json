@@ -1,0 +1,43 @@
+{
+  "id": "silver-oak",
+  "slug": "silver-oak",
+  "name": "Silver Oak Plant",
+  "localName": "",
+  "category": "timber-shade-trees",
+  "alsoIn": [
+    "decorative-plants"
+  ],
+  "variety": "",
+  "description": "Silver oak, a quick shade and windbreak tree with silver-tinted foliage.",
+  "price": null,
+  "priceUnit": "per plant",
+  "originalPrice": null,
+  "images": [],
+  "availability": null,
+  "featured": false,
+  "published": true,
+  "specifications": {
+    "plantHeight": null,
+    "plantAge": null,
+    "potSize": null,
+    "sunlight": "",
+    "watering": "",
+    "growingConditions": ""
+  },
+  "co2KgPerYear": 26,
+  "includes": [],
+  "plantCount": null,
+  "co2EstimateKgPerYear": null,
+  "note": "",
+  "deliveryOptions": [
+    "jaipur",
+    "pickup",
+    "other"
+  ],
+  "keywords": [
+    "silver oak",
+    "shade tree",
+    "windbreak"
+  ],
+  "seller": "sgnf"
+}

@@ -1,0 +1,42 @@
+{
+  "id": "mogra",
+  "slug": "mogra",
+  "name": "Mogra Plant",
+  "localName": "Arabian Jasmine",
+  "category": "flowering-plants",
+  "alsoIn": [],
+  "variety": "",
+  "description": "Mogra (Arabian jasmine) with intensely fragrant white flowers.",
+  "price": null,
+  "priceUnit": "per plant",
+  "originalPrice": null,
+  "images": [],
+  "availability": null,
+  "featured": false,
+  "published": true,
+  "specifications": {
+    "plantHeight": null,
+    "plantAge": null,
+    "potSize": null,
+    "sunlight": "Morning sun, partial afternoon shade",
+    "watering": "Regular watering; prune after blooms",
+    "growingConditions": ""
+  },
+  "co2KgPerYear": null,
+  "includes": [],
+  "plantCount": null,
+  "co2EstimateKgPerYear": null,
+  "note": "",
+  "deliveryOptions": [
+    "jaipur",
+    "pickup",
+    "other"
+  ],
+  "keywords": [
+    "mogra",
+    "jasmine",
+    "flowering plant",
+    "fragrant"
+  ],
+  "seller": "sgnf"
+}

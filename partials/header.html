@@ -1,32 +1,50 @@
 <a class="skip-link" href="#main">Skip to content</a>
-<nav class="navbar" id="navbar" aria-label="Main">
-    <div class="nav-container">
+{{@announce}}
+<header class="site-header" id="navbar">
+    <div class="container nav-container">
         <a class="nav-logo" href="/" aria-label="{{name}} home">
             <img src="/assets/logo.svg" alt="" width="40" height="40">
-            <span>{{name}}</span>
+            <span class="nav-logo-text"><strong>Shri Govindam</strong><small>{{logoSub}}</small></span>
         </a>
-        <ul class="nav-menu" id="nav-menu">
-            <li class="nav-item"><a href="/" class="nav-link" data-nav="home">Home</a></li>
-            <li class="nav-item"><a href="/shop.html" class="nav-link" data-nav="shop">Shop</a></li>
-            <li class="nav-item"><a href="/packages.html" class="nav-link" data-nav="packages">Packages</a></li>
-            <li class="nav-item"><a href="/gallery.html" class="nav-link" data-nav="gallery">Gallery</a></li>
-            <li class="nav-item"><a href="/carbon.html" class="nav-link nav-link-minor" data-nav="carbon">Tree Plantation</a></li>
-            <li class="nav-item"><a href="/contact.html" class="nav-link" data-nav="contact">Contact</a></li>
-        </ul>
+
+        <nav class="nav-menu" id="nav-menu" aria-label="Main">
+            <div class="nav-menu-head">
+                <span class="nav-menu-title">Menu</span>
+                <button type="button" class="nav-icon-btn" data-nav-close aria-label="Close menu"><i class="fas fa-xmark" aria-hidden="true"></i></button>
+            </div>
+            <ul class="nav-list">
+                <li><a href="/" class="nav-link" data-nav="home"><i class="fas fa-house" aria-hidden="true"></i><span>Home</span></a></li>
+                <li><a href="/shop.html" class="nav-link" data-nav="shop"><i class="fas fa-seedling" aria-hidden="true"></i><span>Plants</span></a></li>
+                <li><a href="/combos.html" class="nav-link" data-nav="combos"><i class="fas fa-gift" aria-hidden="true"></i><span>Combos</span></a></li>
+                <li><a href="/carbon.html" class="nav-link" data-nav="carbon"><i class="fas fa-earth-asia" aria-hidden="true"></i><span>Plant Trees &amp; CO₂</span></a></li>
+                <li><a href="/gallery.html" class="nav-link" data-nav="gallery"><i class="fas fa-images" aria-hidden="true"></i><span>Gallery</span></a></li>
+                <li><a href="/contact.html" class="nav-link" data-nav="contact"><i class="fas fa-location-dot" aria-hidden="true"></i><span>Contact</span></a></li>
+            </ul>
+            <div class="nav-menu-foot">
+                <a class="btn btn-wa btn-block" href="https://wa.me/{{wa}}" data-wa-general target="_blank" rel="noopener"><i class="fab fa-whatsapp" aria-hidden="true"></i> WhatsApp us</a>
+                <a class="btn btn-secondary btn-block" href="tel:{{phoneRaw}}"><i class="fas fa-phone" aria-hidden="true"></i> {{phone}}</a>
+                <p class="nav-menu-note"><i class="fas fa-clock" aria-hidden="true"></i> {{hoursSales}}<br><i class="fas fa-headset" aria-hidden="true"></i> {{hoursSupport}}</p>
+            </div>
+        </nav>
+
         <div class="nav-actions">
-            <form class="nav-search" action="/shop.html" method="get" role="search">
+            <form class="nav-search" action="/shop.html" method="get" role="search" data-search>
                 <label for="navSearch" class="visually-hidden">Search plants</label>
-                <input id="navSearch" type="search" name="q" placeholder="Search plants, e.g. nimbu" autocomplete="off">
-                <button type="submit" aria-label="Search"><i class="fas fa-magnifying-glass" aria-hidden="true"></i></button>
+                <i class="fas fa-magnifying-glass nav-search-icon" aria-hidden="true"></i>
+                <input id="navSearch" type="search" name="q" placeholder="Search plants…" autocomplete="off" aria-autocomplete="list" aria-controls="navSearchList" aria-expanded="false">
+                <button type="button" class="nav-search-close" data-search-close aria-label="Close search"><i class="fas fa-xmark" aria-hidden="true"></i></button>
+                <div class="search-suggest" id="navSearchList" role="listbox" hidden></div>
             </form>
-            <a href="/shop.html#search" class="nav-icon-btn nav-search-mobile" aria-label="Search plants"><i class="fas fa-magnifying-glass" aria-hidden="true"></i></a>
+            <button type="button" class="nav-icon-btn nav-search-toggle" data-search-open aria-label="Search plants"><i class="fas fa-magnifying-glass" aria-hidden="true"></i></button>
             <button type="button" class="nav-icon-btn cart-toggle" data-cart-open aria-label="Open enquiry cart">
                 <i class="fas fa-basket-shopping" aria-hidden="true"></i>
                 <span class="cart-count" data-cart-count hidden>0</span>
             </button>
-            <button type="button" class="hamburger" id="hamburger" aria-label="Open menu" aria-controls="nav-menu" aria-expanded="false">
+            <a class="btn btn-wa btn-sm nav-wa" href="https://wa.me/{{wa}}" data-wa-general target="_blank" rel="noopener"><i class="fab fa-whatsapp" aria-hidden="true"></i> WhatsApp</a>
+            <button type="button" class="nav-icon-btn hamburger" id="hamburger" aria-label="Open menu" aria-controls="nav-menu" aria-expanded="false">
                 <span class="bar"></span><span class="bar"></span><span class="bar"></span>
             </button>
         </div>
     </div>
-</nav>
+</header>
+<div class="nav-backdrop" data-nav-close hidden></div>

@@ -1,0 +1,44 @@
+{
+  "id": "ficus",
+  "slug": "ficus",
+  "name": "Ficus Plant",
+  "localName": "Weeping Fig / Rubber Plant",
+  "category": "indoor-plants",
+  "alsoIn": [
+    "decorative-plants"
+  ],
+  "variety": "",
+  "description": "Ficus, a decorative statement plant for indoors and patios.",
+  "price": null,
+  "priceUnit": "per plant",
+  "originalPrice": null,
+  "images": [],
+  "availability": null,
+  "featured": false,
+  "published": true,
+  "specifications": {
+    "plantHeight": null,
+    "plantAge": null,
+    "potSize": null,
+    "sunlight": "Bright indirect sunlight",
+    "watering": "Moderate; let the top inch dry between waterings",
+    "growingConditions": "Well-draining indoor potting mix"
+  },
+  "co2KgPerYear": 23,
+  "includes": [],
+  "plantCount": null,
+  "co2EstimateKgPerYear": null,
+  "note": "",
+  "deliveryOptions": [
+    "jaipur",
+    "pickup",
+    "other"
+  ],
+  "keywords": [
+    "ficus",
+    "rubber plant",
+    "weeping fig",
+    "indoor plant"
+  ],
+  "seller": "sgnf"
+}

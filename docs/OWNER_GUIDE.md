@@ -1,20 +1,27 @@
 # Owner Guide: Shri Govindam Nursery and Farms website
 
-This guide covers everyday updates: products, prices, stock, photos, business details. No coding is needed.
+This guide covers everyday updates: products, combos, prices, stock, photos, the home page, the CO₂ page and business details. No coding is needed.
+
+> **हिंदी में गाइड:** [OWNER_GUIDE_HI.md](OWNER_GUIDE_HI.md). Inside the admin panel, the **सहायता / Help** button opens the same short guide in Hindi and English.
 
 ---
 
 ## 1. How the site works (in one minute)
 
 - All product and business data lives in the **`content/`** folder:
-  - `content/products/<product>.json`: one file per product, combo or service
+  - `content/products/plants/<product>.json`: one file per plant or supply item
+  - `content/products/combos/<combo>.json`: ready-made combos
+  - `content/products/services/<service>.json`: plantation and garden services
+  - `content/settings/home.json`: home page announcement bar, main heading and "Plants for every purpose" tiles
+  - `content/settings/co2.json`: numbers used by the carbon footprint calculator, tree species, plantation options, CO₂ FAQ
   - `content/settings/business.json`: phone, WhatsApp, address, hours, delivery text, social links, analytics
   - `content/settings/categories.json`: the 14 shop categories
-  - `content/settings/faq.json`: the questions shown on the home page (also sent to Google)
+  - `content/settings/faq.json`: questions and answers. The first few show on the home page, and all of them on the Contact page (also sent to Google).
 - When you save a change, Netlify runs `scripts/build.mjs` automatically. It does four things:
   - checks your data and **refuses to publish if something is wrong**, so the live site stays safe
   - creates a page for every product (`/products/<slug>/`) and category (`/category/<slug>/`)
-  - updates the shop, cart, packages page, home page sections and `sitemap.xml`
+  - updates the Plants shop, Combos page, cart, home page sections, CO₂ page and `sitemap.xml`
+  - checks each product is in the right folder (a combo must be in `combos/`, a service in `services/`)
   - goes live in about 1–2 minutes
 - Orders are never stored on the website. Customers build an enquiry and it opens **WhatsApp** with the full message, sent to +91 82900 38052.
 - **One website, one free Netlify site.** Customers use the normal pages; the owner uses `/admin` on the same site. No separate admin website, server or database is needed.
@@ -25,6 +32,25 @@ This guide covers everyday updates: products, prices, stock, photos, business de
 
 Open **https://shrigovindamnurseryandfarms.netlify.app/admin/**, click **Login**, and sign in with **Google, Microsoft or email + password**. Login is handled by **DecapBridge** (decapbridge.com). Saves still go to GitHub as commits and Netlify rebuilds the site.
 
+### English / हिंदी
+The strip at the top of the admin has **EN | हिंदी**. Click one and the whole admin reloads in that language: menus, field names, hints, buttons (Publish = प्रकाशित करें) and messages. Your choice is remembered on that device. Content is not changed by switching; it only changes the admin's language. Website text itself is still typed in English (and Hindi names like *Nimbu* in English letters, so search finds them).
+
+The same strip has **View website** and **Help / सहायता**.
+
+### What's in the menu
+| Section | What you edit there |
+|---|---|
+| 🌱 **Plants & supplies** / पौधे व सामान | Every plant and item in the Plants shop. Grouped by category. |
+| 🎁 **Combos** / कॉम्बो पैक | Ready-made combos: which plants, how many, price, CO₂ estimate. |
+| 🛠 **Services & plantation** / सेवाएँ व पौधारोपण | Garden setup, plantation drives, CSR plantation. These appear on the CO₂ page. |
+| 🏠 **Home page** / होम पेज | Announcement bar, main heading, "Plants for every purpose" tiles, number of FAQs. |
+| 🌍 **CO₂ & plantation page** | Calculator numbers, tree species, plantation cards, sources, CO₂ FAQ. |
+| ⚙️ **Business settings** / व्यापार की सेटिंग | Phone, WhatsApp, address, hours, delivery, Google rating, categories, FAQ. |
+
+**Finding things fast:** each list shows "Name · Variety · ₹ price" (₹ — means no price yet). Use the **search box**, **Sort by** (name, price, category), **Group by** category, and the quick **filters**: ⭐ Our picks · No price yet · Out of stock · Hidden from website. "No price yet" is a handy to-do list.
+
+**Live preview:** while you edit, the right side shows the product card and product page exactly as on the website, with warnings (no photo, no price, hidden, out of stock). Check it, then Publish.
+
 ### Adding or removing editors
 1. Log in to **decapbridge.com** → your site → **Manage collaborators**.
 2. Enter the person's email → they get an invitation (ask them to check spam) → they choose Google, Microsoft or a password.
@@ -32,17 +58,17 @@ Open **https://shrigovindamnurseryandfarms.netlify.app/admin/**, click **Login**
 Editors don't need a GitHub account.
 
 ### How it's connected (already done)
-- DecapBridge site ID `d9d70f37-…` is in `admin/config.yml` (backend `git-gateway`, auth type **PKCE**).
+- DecapBridge site ID `d9d70f37-…` is in `admin/cms-config.js` (the `backend` block) (backend `git-gateway`, auth type **PKCE**).
 - DecapBridge uses a **fine-grained GitHub token limited to this one repository** (Contents: read & write). If that token expires or is revoked, saving in `/admin` stops working. Create a new one with the same settings at GitHub → Settings → Developer settings → Fine-grained tokens, and paste it into the DecapBridge site settings.
 - Login only works on the live site address (it's registered in DecapBridge), not on a local preview.
 
 > If the admin panel ever gives trouble, you can edit the same JSON files directly on github.com: open the file, click the pencil, edit, then **Commit changes**. The result is identical.
 
 ### Add a new product
-1. `/admin` → **Products** → **New Product**.
+1. `/admin` → **🌱 Plants & supplies** → **New Plant** (for a combo use **🎁 Combos**, for a service **🛠 Services**).
 2. Fill in:
-   - **Product name**: e.g. `Lemon Plant`
-   - **Web address (slug)** and **ID**: the same lowercase words joined by hyphens, e.g. `lemon-kagzi`. This becomes the page address, so don't change it later.
+   - **Name**: e.g. `Lemon Plant`
+   - **Web address (slug)**: lowercase words joined by hyphens, e.g. `lemon-kagzi`. This becomes the page address, so don't change it later. (The ID is filled automatically.)
    - **Main category**: pick from the list. *Also show in categories* is optional.
    - **Variety / species**, **Local / Hindi name** (Hindi name, e.g. *Nimbu*). These help customers find the product in search.
    - **Description**: two or three honest lines.
@@ -50,8 +76,9 @@ Editors don't need a GitHub account.
    - **Photos**: upload photos (they're stored in `assets/products/`).
    - **Availability**: empty, Available, Limited stock, Out of stock, or Pre-order.
    - **Plant details**: fill only what you know. Empty rows are hidden automatically.
-   - **Search keywords**: other words people might type (e.g. `nimbu`, `citrus`, `kagzi`).
-3. Tick **Featured on home page** to show it on the home page. Keep **Published** ticked.
+   - **Search words**: other words people might type (e.g. `nimbu`, `citrus`, `kagzi`).
+   - **CO₂ absorbed per year (kg, trees only)**: for trees only, an estimate for a grown tree (e.g. Neem 26, Mango 22). It shows in the product highlights and adds to combo totals. Leave empty for small plants.
+3. Tick **Show as "Our pick"** to show it on the home page. Keep **Show on website** ticked.
 4. Click **Publish**. It will be live in about 2 minutes.
 
 ### Update a price
@@ -70,7 +97,30 @@ Open the product → **Availability**:
 | Out of stock | Hidden from the shop unless the customer ticks "Show out of stock". The button becomes "Ask on WhatsApp". |
 | Pre-order | "Pre-order" badge |
 
-To hide a product completely, untick **Published**.
+To hide a product completely, untick **Show on website**.
+
+### Combos (ready-made)
+`/admin` → **🎁 Combos** → open one or **New Combo**.
+- **Plants in this combo**: one row per line, e.g. `Mango (Kesar)` with quantity. Use the same names as in the Plants list where possible: the **Customise this combo** button on the website uses them to pre-fill the combo builder with real products.
+- **Number of plants**, **Price**, **Estimated CO₂ per year (kg)** (leave empty if unsure).
+- Customers can also **build their own combo** at `/combos.html#build`. That needs no setup: every published plant that isn't out of stock is available in the builder, and its price and CO₂ come from the plant's own page.
+
+### Home page
+`/admin` → **🏠 Home page** → **Home page text & tiles**.
+- **Announcement bar**: turn on/off, message, link text and link (e.g. `/combos.html#build`). Visitors can close it; a new message shows again.
+- **Top banner**: the small line, the main title and the text under it.
+- **"Plants for every purpose" tiles**: turn tiles on/off, change title, text, photo and the page each opens. The first tile is shown large. Drag to reorder.
+- **Number of FAQs on the home page** (usually 4). All questions are always on the Contact page.
+- Featured plants come from **Show as "Our pick"** on each plant; ready-made combos come from the Combos section.
+
+### CO₂ & plantation page
+`/admin` → **🌍 CO₂ & plantation page**.
+- **Emission factors**: the numbers behind the carbon footprint calculator (electricity per unit, car per km, LPG cylinder, flights, diesel). **Change them only with a published source**, and add that source in **Sources**. Wrong numbers give wrong results to customers.
+- **Tree species**: name, kg CO₂ per year and group, used by the tree calculator.
+- **Suggested mix**: tree names (exactly as in the species list) recommended with the footprint result. The "trees needed" number is based on the average of this mix.
+- **Plantation options**: the cards (home trees, birthday tree, school drive, CSR drive…) with the WhatsApp message each one starts.
+- **Questions & answers**: the CO₂ page FAQ (also sent to Google). Keep it honest: a plantation certificate is an **estimate**, not a carbon credit.
+
 
 ### Replace or add product photos
 - Open the product → **Photos** → remove the old one / add new. The **first image** is the main photo and the WhatsApp share preview.
@@ -97,7 +147,7 @@ To change it: **Business settings → Business details → Delivery**.
 - **Business settings → Categories** controls the name, icon, picture, description and the local-search intro paragraph.
   - Don't change a category's **slug** once products use it. The build will stop with an error if a product points to a missing category.
   - A category with no products shows "Coming soon, ask us on WhatsApp", and Google is told not to index it until it has products.
-- **Business settings → FAQ** controls the questions and answers on the home page (also used in Google results).
+- **Business settings → FAQ** controls the questions and answers: the first few show on the home page (see Home page settings) and all of them on `/contact.html#faq` (also used in Google results).
 
 ---
 
@@ -107,7 +157,9 @@ To change it: **Business settings → Business details → Delivery**.
 2. Open any product → set quantity 2 → **Order on WhatsApp**. Check that the message has the product name, variety, quantity and price (or "Price on request") plus the link.
 3. Add 2–3 products to the enquiry (🛒) → open **Enquiry** → change quantities → refresh the page (the items should still be there) → fill name and location → **Send Enquiry on WhatsApp**. Check the totals and your details in the message.
 4. Tap **Order on WhatsApp** on the home page → enter a location → confirm the general enquiry message.
-5. Repeat once on a computer (it opens WhatsApp Web).
+5. Open **Combos** → **Build your own** → add 3 plants → refresh (they should still be there) → **Send combo on WhatsApp**. Check the plant list, quantities and totals. Also try **Customise this combo** on a ready-made combo.
+6. Open the **CO₂ page** → enter electricity units and car km → check the result and that **Plan this plantation on WhatsApp** sends the numbers.
+7. Repeat once on a computer (it opens WhatsApp Web).
 
 If the WhatsApp number ever changes, update **WhatsApp number** (digits only, with 91 in front, e.g. `918290038052`) and the phone fields in Business details.
 
@@ -119,7 +171,9 @@ If the WhatsApp number ever changes, update **WhatsApp number** (digits only, wi
 node scripts/build.mjs          # builds everything; shows clear errors if data is wrong
 python -m http.server 8080      # then open http://localhost:8080
 ```
-For the admin panel locally: run `npx decap-server` in the project folder, then open `http://localhost:8080/admin/`. `local_backend` is already enabled.
+For the admin panel locally: run `npx decap-server` in the project folder, then open `http://localhost:8080/admin/`. `local_backend` is already enabled, so Login works without DecapBridge and **saves write straight to the files on your computer** (nothing goes online until you commit and push).
+
+The admin's configuration (all collections, fields and their English + Hindi labels) is in **`admin/cms-config.js`**; there is no `config.yml` any more. Decap's own buttons in Hindi are in `admin/locale-hi.js`, the preview in `admin/preview.js`, the look in `admin/admin.css`, and the help page in `admin/help.html`. To add a field, add it in `cms-config.js` with both labels, e.g. `t('Pot colour', 'गमले का रंग')`.
 
 Generated folders (`products/`, `category/`, `js/generated/`) are rebuilt on every deploy and are not stored in git.
 
@@ -160,13 +214,13 @@ How `/admin` is protected, and what you must do:
 4. **Turn on 2FA on your GitHub account** (it owns the code): GitHub → Settings → Password and authentication.
 5. **Revoke the old token** that used to be in the git remote URL (GitHub → Settings → Developer settings → Personal access tokens). It has already been removed from this computer's git settings.
 6. The old `js/admin.js` (which had passcodes) is deleted, but it's still in git history. If those passcodes were used anywhere else, change them.
-7. Optional, for extra safety: in `admin/config.yml` add `publish_mode: editorial_workflow`. Edits then become drafts that must be approved before going live (the DecapBridge token then also needs Pull requests: read & write).
-8. If DecapBridge is ever down or discontinued, you can still edit the JSON files directly on github.com, or switch `admin/config.yml` back to `name: github` login.
+7. Optional, for extra safety: in `admin/cms-config.js` add `publish_mode: 'editorial_workflow'` next to `local_backend`. Edits then become drafts that must be approved before going live (the DecapBridge token then also needs Pull requests: read & write).
+8. If DecapBridge is ever down or discontinued, you can still edit the JSON files directly on github.com, or switch the `backend` block in `admin/cms-config.js` back to `name: 'github'` login.
 
-**Upgrading Decap later:** change `3.20.0` in `admin/index.html` to the new version and replace the `integrity` value with the new file's hash (generate it at https://www.srihash.org).
+**Upgrading Decap later:** change `3.20.0` in `admin/index.html` to the new version and replace the `integrity` value with the new file's hash (generate it at https://www.srihash.org). After upgrading, open the admin in हिंदी once: any new Decap buttons that aren't in `admin/locale-hi.js` simply show in English until you add them.
 
 ## 7. Brochure PDF
-The packages in `assets/brochure.html` are filled in automatically from your combo products. After changing combo prices, regenerate the PDF:
+The packages in `assets/brochure.html` are filled in automatically from your combos (`content/products/combos/`). After changing combo prices, regenerate the PDF:
 ```bash
 node scripts/build.mjs
 python -m http.server 8765
@@ -174,7 +228,7 @@ python -m http.server 8765
 ```
 
 ## 8. Chatbot
-The chatbot's knowledge is in `data/nursery-knowledge.json` and `worker/chatbot-worker.js`. The worker runs on Cloudflare. **After editing the worker, redeploy it** (`npx wrangler deploy` in `worker/`) for the changes to reach the live chatbot.
+The chatbot's knowledge is in `data/nursery-knowledge.json` and `worker/chatbot-worker.js`. The worker runs on Cloudflare. It knows about the Combos page with the build-your-own combo and the CO₂ footprint calculator. **After editing the worker, redeploy it** (`npx wrangler deploy` in `worker/`) for the changes to reach the live chatbot.
 
 ## 9. Golden rules
 - Only real prices, real photos, real stock. Leaving a field empty is always better than guessing.

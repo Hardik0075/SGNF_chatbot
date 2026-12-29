@@ -1,0 +1,21 @@
+{
+  "announcement": {
+    "enabled": true,
+    "text": "New: build your own plant combo and send it to us on WhatsApp.",
+    "linkText": "Build a combo",
+    "link": "/combos.html#build"
+  },
+  "hero": {
+    "kicker": "Plant nursery on NH-52, Dhodhsar, Jaipur",
+    "title": "Bring Nature Home with Shri Govindam Nursery and Farms",
+    "subtitle": "Healthy fruit, flowering, indoor and medicinal plants, ready-made combos and tree plantation, grown at our own nursery. Choose online and order on WhatsApp."
+  },
+  "needTiles": [
+    { "enabled": true, "title": "Fruit orchard", "subtitle": "Mango, guava, lemon, amla & more", "icon": "fa-apple-whole", "image": "/assets/img/1000028576-800.jpg", "link": "/category/fruit-plants/" },
+    { "enabled": true, "title": "Home & indoor", "subtitle": "Easy-care plants for rooms and balconies", "icon": "fa-couch", "image": "/assets/img/1000028079-800.jpg", "link": "/category/indoor-plants/" },
+    { "enabled": true, "title": "Pooja & medicinal", "subtitle": "Tulsi, neem, bel patra, aloe vera", "icon": "fa-spa", "image": "/assets/img/1000028564-800.jpg", "link": "/category/medicinal-plants/" },
+    { "enabled": true, "title": "Gifts & combos", "subtitle": "Ready-made packs or build your own", "icon": "fa-gift", "image": "/assets/img/1000028072-800.jpg", "link": "/combos.html" },
+    { "enabled": true, "title": "Plant trees for CO₂", "subtitle": "Offset your carbon footprint", "icon": "fa-earth-asia", "image": "/assets/img/1000028077-800.jpg", "link": "/carbon.html" }
+  ],
+  "homeFaqCount": 4
+}

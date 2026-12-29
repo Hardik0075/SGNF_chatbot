@@ -5,22 +5,61 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="robots" content="noindex, nofollow">
     <meta name="referrer" content="same-origin">
-    <title>Product Manager | Shri Govindam Nursery and Farms</title>
+    <title>Admin | Shri Govindam Nursery and Farms</title>
     <link rel="icon" type="image/svg+xml" href="/assets/logo.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&family=Noto+Sans+Devanagari:wght@400;500;600&display=swap">
+    <link rel="stylesheet" href="/admin/admin.css">
+    <script>
+        // Language for the admin (EN / हिंदी), remembered on this device.
+        try { if (localStorage.getItem('sgnf_admin_lang') === 'hi') document.documentElement.lang = 'hi'; } catch (e) {}
+        // We build the configuration in admin/cms-config.js, so start Decap by hand.
+        window.CMS_MANUAL_INIT = true;
+    </script>
 </head>
 <body>
     <!--
-      Decap CMS (free, open source). Only GitHub accounts with write access to the
-      repository can log in and save. Every save is a commit, so every change is
-      recorded and can be undone. The site build rejects invalid data.
+      Decap CMS (free, open source). Login is through DecapBridge (Google, Microsoft or
+      email + password). Every save is a commit on GitHub, so every change is recorded
+      and can be undone. The site build rejects invalid data.
 
       Security: the version is pinned and the file is checked against its hash
       (integrity). If the CDN copy is ever changed, the browser refuses to run it.
       To upgrade: change the version in the URL and update the hash, as described
       in docs/OWNER_GUIDE.md ("Admin panel security").
     -->
+    <nav class="sg-bar" aria-label="Admin tools">
+        <div class="sg-lang" role="group" aria-label="Language / भाषा">
+            <button type="button" data-lang="en" aria-pressed="true">EN</button>
+            <button type="button" data-lang="hi" aria-pressed="false" lang="hi">हिंदी</button>
+        </div>
+        <a href="/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 3h7v7M10 14L21 3M21 14v7H3V3h7"/></svg><span data-i18n="site">View website</span></a>
+        <a href="/admin/help.html" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 2.5-3 4.5M12 17.5h.01"/></svg><span data-i18n="help">Help</span></a>
+    </nav>
+
+    <script src="/js/generated/catalog.js"></script>
+    <script src="/js/catalog-utils.js"></script>
+    <script src="/admin/cms-config.js"></script>
+    <script src="/admin/locale-hi.js"></script>
     <script src="https://unpkg.com/decap-cms@3.20.0/dist/decap-cms.js"
             integrity="sha384-HwuwUUFG7xQ+KVx/w3JXTR0f8lFB70dK+z1dLpZcbwrE2d8r6b18AxDgX4iuUl12"
             crossorigin="anonymous"></script>
+    <script src="/admin/preview.js"></script>
+    <script>
+        (function () {
+            var lang = window.SGAdmin.lang;
+            // Toolbar
+            var labels = { site: ['View website', 'वेबसाइट देखें'], help: ['Help', 'सहायता'] };
+            document.querySelectorAll('[data-i18n]').forEach(function (el) { el.textContent = labels[el.dataset.i18n][lang === 'hi' ? 1 : 0]; });
+            document.querySelectorAll('.sg-lang button').forEach(function (b) {
+                b.setAttribute('aria-pressed', b.dataset.lang === lang ? 'true' : 'false');
+                b.addEventListener('click', function () { if (b.dataset.lang !== lang) window.SGAdmin.setLang(b.dataset.lang); });
+            });
+            // Start Decap
+            CMS.registerLocale('hi', window.SG_DECAP_HI);
+            CMS.init({ config: window.SGAdmin.buildConfig(lang) });
+        })();
+    </script>
 </body>
 </html>

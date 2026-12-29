@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>सहायता / Help | Admin | Shri Govindam Nursery</title>
+    <link rel="icon" type="image/svg+xml" href="/assets/logo.svg">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&family=Noto+Sans+Devanagari:wght@400;500;600&family=Playfair+Display:wght@600&display=swap">
+    <style>
+        :root { --g: #2f6b3f; --g2: #1f4d2c; --cream: #f6f4ee; --line: #e4dfd2; --ink: #1d2a22; --ink2: #4a5a50; }
+        * { box-sizing: border-box; }
+        body { margin: 0; background: var(--cream); color: var(--ink); font: 16px/1.7 'Poppins', 'Noto Sans Devanagari', system-ui, sans-serif; }
+        header { background: linear-gradient(130deg, var(--g), var(--g2)); color: #fff; padding: 28px 20px 24px; }
+        .wrap { max-width: 860px; margin: 0 auto; }
+        header .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; }
+        h1 { font-family: 'Playfair Display', 'Noto Sans Devanagari', serif; margin: 0; font-size: 1.8rem; }
+        header p { margin: 4px 0 0; opacity: .85; }
+        .lang { display: inline-flex; background: rgba(255,255,255,.15); border-radius: 999px; padding: 4px; }
+        .lang button { border: 0; background: transparent; color: #fff; font: 600 14px 'Poppins', 'Noto Sans Devanagari', sans-serif; padding: 8px 16px; border-radius: 999px; cursor: pointer; }
+        .lang button[aria-pressed="true"] { background: #fff; color: var(--g2); }
+        main { padding: 24px 20px 60px; }
+        nav.toc { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 22px; }
+        nav.toc a { background: #fff; border: 1px solid var(--line); border-radius: 999px; padding: 6px 14px; color: var(--g2); text-decoration: none; font-size: 14px; }
+        section { background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 20px 22px; margin-bottom: 16px; }
+        h2 { margin: 0 0 10px; font-size: 1.2rem; color: var(--g2); display: flex; gap: 10px; align-items: center; }
+        h2 .n { width: 30px; height: 30px; border-radius: 50%; background: var(--g); color: #fff; display: inline-flex; align-items: center; justify-content: center; font-size: 14px; flex-shrink: 0; }
+        ol, ul { padding-left: 1.3em; margin: 6px 0; }
+        li { margin: 4px 0; }
+        .tip { background: #eef6ef; border-radius: 12px; padding: 10px 14px; margin-top: 10px; color: var(--ink2); }
+        .warn { background: #fff6e5; color: #7a4b05; }
+        kbd, .ui { background: #f1efe7; border: 1px solid var(--line); border-radius: 6px; padding: 1px 7px; font-size: .92em; white-space: nowrap; }
+        [data-l] { display: none; }
+        html[lang="hi"] [data-l="hi"], html[lang="en"] [data-l="en"] { display: block; }
+        html[lang="hi"] span[data-l="hi"], html[lang="en"] span[data-l="en"] { display: inline; }
+        a { color: var(--g); }
+    </style>
+    <script>try { document.documentElement.lang = localStorage.getItem('sgnf_admin_lang') === 'en' ? 'en' : 'hi'; } catch (e) {}</script>
+</head>
+<body>
+<header>
+    <div class="wrap">
+        <div>
+            <h1><span data-l="hi">एडमिन पैनल: सहायता</span><span data-l="en">Admin panel: help</span></h1>
+            <p><span data-l="hi">वेबसाइट पर पौधे, कीमत और फ़ोटो कैसे बदलें</span><span data-l="en">How to change plants, prices and photos on the website</span></p>
+        </div>
+        <div class="lang" role="group" aria-label="Language">
+            <button type="button" data-set="hi">हिंदी</button>
+            <button type="button" data-set="en">English</button>
+        </div>
+    </div>
+</header>
+<main class="wrap">
+    <nav class="toc">
+        <a href="#login"><span data-l="hi">लॉग इन</span><span data-l="en">Log in</span></a>
+        <a href="#price"><span data-l="hi">कीमत / स्टॉक</span><span data-l="en">Price / stock</span></a>
+        <a href="#add"><span data-l="hi">नया पौधा</span><span data-l="en">New plant</span></a>
+        <a href="#photo"><span data-l="hi">फ़ोटो</span><span data-l="en">Photos</span></a>
+        <a href="#combo"><span data-l="hi">कॉम्बो</span><span data-l="en">Combos</span></a>
+        <a href="#home"><span data-l="hi">होम पेज</span><span data-l="en">Home page</span></a>
+        <a href="#co2"><span data-l="hi">CO₂ पेज</span><span data-l="en">CO₂ page</span></a>
+        <a href="#delivery"><span data-l="hi">डिलीवरी</span><span data-l="en">Delivery</span></a>
+        <a href="#rules"><span data-l="hi">ज़रूरी नियम</span><span data-l="en">Important rules</span></a>
+    </nav>
+
+    <section id="login">
+        <h2><span class="n">1</span><span data-l="hi">लॉग इन और भाषा</span><span data-l="en">Log in and language</span></h2>
+        <ol data-l="hi">
+            <li><b>shrigovindamnurseryandfarms.netlify.app/admin</b> खोलें।</li>
+            <li><span class="ui">लॉग इन करें</span> दबाएँ और Google या ईमेल-पासवर्ड से लॉग इन करें (जिस ईमेल पर बुलावा आया था)।</li>
+            <li>नीचे बाईं ओर <span class="ui">EN | हिंदी</span> बटन से भाषा बदलें। आपकी पसंद इसी फ़ोन/कंप्यूटर पर याद रहती है।</li>
+        </ol>
+        <ol data-l="en">
+            <li>Open <b>shrigovindamnurseryandfarms.netlify.app/admin</b>.</li>
+            <li>Press <span class="ui">Login</span> and sign in with Google or email + password (the email you were invited with).</li>
+            <li>Use the <span class="ui">EN | हिंदी</span> switch at the bottom left to change language. It is remembered on this device.</li>
+        </ol>
+    </section>
+
+    <section id="price">
+        <h2><span class="n">2</span><span data-l="hi">कीमत या स्टॉक बदलना (सबसे ज़्यादा काम आने वाला)</span><span data-l="en">Change a price or stock status (most common)</span></h2>
+        <ol data-l="hi">
+            <li>बाईं ओर <span class="ui">🌱 पौधे व सामान</span> खोलें। ऊपर खोज में पौधे का नाम लिखें, जैसे <i>Mango</i>।</li>
+            <li>पौधे पर क्लिक करें। <b>कीमत (₹)</b> में सिर्फ़ अंक लिखें, जैसे <i>150</i>। कीमत तय न हो तो ख़ाली छोड़ें: वेबसाइट पर "Price on request" दिखेगा।</li>
+            <li><b>स्टॉक की स्थिति</b>: उपलब्ध / कम स्टॉक / स्टॉक ख़त्म / पहले से बुकिंग चुनें।</li>
+            <li>ऊपर <span class="ui">प्रकाशित करें</span> दबाएँ। 1–2 मिनट में वेबसाइट अपडेट हो जाएगी।</li>
+        </ol>
+        <ol data-l="en">
+            <li>Open <span class="ui">🌱 Plants & supplies</span> on the left. Type the plant name in search, e.g. <i>Mango</i>.</li>
+            <li>Click the plant. In <b>Price (₹)</b> type numbers only, e.g. <i>150</i>. If the price isn't fixed, leave it empty: the site shows "Price on request".</li>
+            <li><b>Stock status</b>: choose Available / Limited stock / Out of stock / Pre-order.</li>
+            <li>Press <span class="ui">Publish</span> at the top. The website updates in 1–2 minutes.</li>
+        </ol>
+        <p class="tip"><span data-l="hi">💡 सूची में ऊपर <span class="ui">छाँटें</span> से "कीमत नहीं डाली" चुनें: वे सारे पौधे दिखेंगे जिनकी कीमत अभी बाकी है।</span><span data-l="en">💡 Use <span class="ui">Filter by</span> → "No price yet" in the list to see every plant still missing a price.</span></p>
+    </section>
+
+    <section id="add">
+        <h2><span class="n">3</span><span data-l="hi">नया पौधा जोड़ना</span><span data-l="en">Add a new plant</span></h2>
+        <ol data-l="hi">
+            <li><span class="ui">🌱 पौधे व सामान</span> → <span class="ui">＋ नया पौधा</span>।</li>
+            <li>नाम (जैसे <i>Lemon Plant</i>), किस्म, देसी नाम (जैसे <i>Nimbu</i>), फ़ोटो, कीमत और मुख्य श्रेणी भरें।</li>
+            <li>सबसे नीचे <b>वेब पता (slug)</b> लिखें: छोटे अंग्रेज़ी अक्षर और डैश, जैसे <i>lemon-kagzi</i>। बाद में न बदलें।</li>
+            <li>पेड़ हो तो <b>हर साल CO₂</b> भरें (जैसे नीम 26, आम 22)। यह CO₂ कैलकुलेटर और कॉम्बो में काम आता है।</li>
+            <li>दाईं ओर झलक देखें, फिर <span class="ui">प्रकाशित करें</span>।</li>
+        </ol>
+        <ol data-l="en">
+            <li><span class="ui">🌱 Plants & supplies</span> → <span class="ui">＋ Plant</span>.</li>
+            <li>Fill the name (e.g. <i>Lemon Plant</i>), variety, local name (e.g. <i>Nimbu</i>), photos, price and main category.</li>
+            <li>At the bottom, type the <b>web address (slug)</b>: small letters and dashes, e.g. <i>lemon-kagzi</i>. Don't change it later.</li>
+            <li>For trees, fill <b>CO₂ absorbed per year</b> (e.g. Neem 26, Mango 22). It feeds the CO₂ calculator and combos.</li>
+            <li>Check the preview on the right, then <span class="ui">Publish</span>.</li>
+        </ol>
+        <p class="tip"><span data-l="hi">💡 बिना डिलीट किए छिपाना हो तो <b>वेबसाइट पर दिखाएँ</b> बंद करें।</span><span data-l="en">💡 To hide something without deleting it, turn off <b>Show on website</b>.</span></p>
+    </section>
+
+    <section id="photo">
+        <h2><span class="n">4</span><span data-l="hi">फ़ोटो लगाना</span><span data-l="en">Add photos</span></h2>
+        <ul data-l="hi">
+            <li>पौधा खोलें → <b>फ़ोटो</b> → <span class="ui">＋ फ़ोटो जोड़ें</span> → <span class="ui">नई फ़ोटो अपलोड करें</span>।</li>
+            <li>पहली फ़ोटो मुख्य फ़ोटो होती है। खींचकर क्रम बदल सकते हैं।</li>
+            <li>अपनी नर्सरी की असली, साफ़ फ़ोटो लगाएँ। फ़ाइल 2 MB से छोटी हो तो वेबसाइट तेज़ चलेगी।</li>
+        </ul>
+        <ul data-l="en">
+            <li>Open the plant → <b>Photos</b> → <span class="ui">＋ Add Photo</span> → <span class="ui">Upload</span>.</li>
+            <li>The first photo is the main one. Drag to reorder.</li>
+            <li>Use real, clear photos from your nursery. Files under 2 MB keep the site fast.</li>
+        </ul>
+    </section>
+
+    <section id="combo">
+        <h2><span class="n">5</span><span data-l="hi">कॉम्बो पैक</span><span data-l="en">Combos</span></h2>
+        <ul data-l="hi">
+            <li><span class="ui">🎁 कॉम्बो पैक</span> में तैयार कॉम्बो हैं: नाम, कीमत, पौधों के नाम (हर लाइन में एक), कुल पौधे और अनुमानित CO₂।</li>
+            <li>पौधों के नाम वैसे ही लिखें जैसे वेबसाइट पर हैं (जैसे <i>Mango</i>, <i>Neem</i>), ताकि ग्राहक "Customise" दबाकर कॉम्बो बदल सके।</li>
+            <li>ग्राहक का बनाया कस्टम कॉम्बो सीधे आपके WhatsApp पर आता है, एडमिन में कुछ नहीं करना।</li>
+        </ul>
+        <ul data-l="en">
+            <li><span class="ui">🎁 Combos</span> holds ready-made combos: name, price, plant names (one per line), number of plants and estimated CO₂.</li>
+            <li>Write plant names as they appear on the site (e.g. <i>Mango</i>, <i>Neem</i>) so customers can press "Customise".</li>
+            <li>Custom combos built by customers arrive on your WhatsApp. Nothing to do in the admin.</li>
+        </ul>
+    </section>
+
+    <section id="home">
+        <h2><span class="n">6</span><span data-l="hi">होम पेज और सूचना पट्टी</span><span data-l="en">Home page and announcement bar</span></h2>
+        <ul data-l="hi">
+            <li><span class="ui">🏠 होम पेज</span> में सबसे ऊपर की <b>सूचना पट्टी</b> चालू/बंद करें और संदेश लिखें, जैसे "बरसात का मौसम: आम के पौधे उपलब्ध"।</li>
+            <li>मुख्य बैनर का शीर्षक और "हर ज़रूरत के पौधे" वाली टाइल भी यहीं बदलें।</li>
+            <li>होम पेज पर "हमारी पसंद" में वही पौधे आते हैं जिनमें <b>"हमारी पसंद" में दिखाएँ</b> चालू है।</li>
+        </ul>
+        <ul data-l="en">
+            <li>In <span class="ui">🏠 Home page</span> turn the top <b>announcement bar</b> on/off and write the message, e.g. "Monsoon planting season: mango plants available".</li>
+            <li>The banner title and the "Plants for every purpose" tiles are edited here too.</li>
+            <li>"Our picks" on the home page shows plants with <b>Show as "Our pick"</b> turned on.</li>
+        </ul>
+    </section>
+
+    <section id="co2">
+        <h2><span class="n">7</span><span data-l="hi">CO₂ व पौधारोपण पेज</span><span data-l="en">CO₂ & plantation page</span></h2>
+        <ul data-l="hi">
+            <li><span class="ui">🌍 CO₂ व पौधारोपण पेज</span> में पेड़ों की सूची, पौधारोपण के विकल्प और सवाल-जवाब बदलें।</li>
+            <li><b>उत्सर्जन आँकड़े</b> सिर्फ़ किसी भरोसेमंद स्रोत के साथ बदलें, क्योंकि इन्हीं से कैलकुलेटर चलता है।</li>
+        </ul>
+        <ul data-l="en">
+            <li>In <span class="ui">🌍 CO₂ & plantation page</span> edit the tree list, plantation options and FAQ.</li>
+            <li>Change the <b>emission factors</b> only with a reliable source: the calculator uses them.</li>
+        </ul>
+    </section>
+
+    <section id="delivery">
+        <h2><span class="n">8</span><span data-l="hi">डिलीवरी, समय और फ़ोन नंबर</span><span data-l="en">Delivery, hours and phone number</span></h2>
+        <ul data-l="hi">
+            <li><span class="ui">⚙️ व्यापार की सेटिंग</span> → <b>व्यापार की जानकारी</b> में फ़ोन, WhatsApp नंबर, समय और पता बदलें।</li>
+            <li><b>घर तक डिलीवरी उपलब्ध?</b> बंद करने पर पूरी वेबसाइट अपने-आप "नर्सरी से ले जाएँ" वाली हो जाती है।</li>
+        </ul>
+        <ul data-l="en">
+            <li><span class="ui">⚙️ Business settings</span> → <b>Business details</b>: phone, WhatsApp number, hours and address.</li>
+            <li>Turning <b>Home delivery available?</b> off switches the whole site to pickup wording automatically.</li>
+        </ul>
+    </section>
+
+    <section id="rules">
+        <h2><span class="n">9</span><span data-l="hi">ज़रूरी नियम</span><span data-l="en">Important rules</span></h2>
+        <ul data-l="hi">
+            <li>सिर्फ़ सही कीमत, असली फ़ोटो और असली स्टॉक लिखें। नक़ली छूट या नक़ली रिव्यू न डालें।</li>
+            <li>सेव करने के 1–2 मिनट बाद वेबसाइट बदलती है। अगर कोई जानकारी ग़लत भरी है, तो वेबसाइट पुरानी ही रहेगी और बदलाव रुक जाएगा: डेवलपर को बताएँ।</li>
+            <li>हर बदलाव का रिकॉर्ड रहता है, कोई भी ग़लती वापस की जा सकती है।</li>
+            <li>अपना लॉग इन किसी के साथ साझा न करें। नए व्यक्ति को DecapBridge से अलग बुलावा भेजें।</li>
+        </ul>
+        <ul data-l="en">
+            <li>Enter only real prices, real photos and real stock. No fake discounts or reviews.</li>
+            <li>The site changes 1–2 minutes after you save. If something was filled in wrongly, the live site stays as it was and the update stops: tell the developer.</li>
+            <li>Every change is recorded and can be undone.</li>
+            <li>Don't share your login. Invite each person separately from DecapBridge.</li>
+        </ul>
+        <p class="tip warn"><span data-l="hi">📞 मदद चाहिए? अपने डेवलपर से संपर्क करें।</span><span data-l="en">📞 Need help? Contact your developer.</span></p>
+    </section>
+    <p><a href="/admin/"><span data-l="hi">← एडमिन पैनल पर वापस</span><span data-l="en">← Back to the admin panel</span></a></p>
+</main>
+<script>
+    document.querySelectorAll('[data-set]').forEach(function (b) {
+        var sync = function () { document.querySelectorAll('[data-set]').forEach(function (x) { x.setAttribute('aria-pressed', x.dataset.set === document.documentElement.lang ? 'true' : 'false'); }); };
+        b.addEventListener('click', function () {
+            document.documentElement.lang = b.dataset.set;
+            try { localStorage.setItem('sgnf_admin_lang', b.dataset.set); } catch (e) {}
+            sync();
+        });
+        sync();
+    });
+</script>
+</body>
+</html>

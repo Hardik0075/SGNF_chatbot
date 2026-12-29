@@ -400,7 +400,7 @@ class GovindamChatbot {
                 • <strong>Jamun:</strong> ~24 kg CO₂ / year (Dense foliage)<br>
                 • <strong>Mango:</strong> ~22 kg CO₂ / year (Fruit + High canopy)<br>
                 • <strong>Guava:</strong> ~20 kg CO₂ / year (Hardy drought resilient)<br><br>
-                <em>Figures are estimates. A Plantation Certificate is available on request for plantation orders.</em>`,
+                <em>Figures are estimates. Use our free <a href="/carbon.html#footprint">carbon footprint calculator</a> to see how many trees offset your home or office CO₂. A Plantation Certificate is available on request for plantation orders.</em>`,
                 text: "Top carbon absorbers: Sagwan (30 kg/yr), Neem (26 kg/yr), Jamun (24 kg/yr), Mango (22 kg/yr). Estimates only. Ask us about plantation drives and a Plantation Certificate.",
                 showWhatsApp: true,
                 isSpecific: true
@@ -416,7 +416,7 @@ class GovindamChatbot {
                 • <strong>Air Purifier Pack:</strong> 12 indoor plants from NASA Clean Air Study species - ₹3,999 (Offsets ~120 kg CO₂/yr)<br>
                 • <strong>Fast-Growing Green Wall:</strong> 20 rapid trees - ₹3,999 (Offsets ~460 kg CO₂/yr)<br>
                 • <strong>Sacred & Medicinal Garden:</strong> 10 Ayurvedic plants - ₹3,799 (Offsets ~190 kg CO₂/yr)<br><br>
-                <em>Visit our Packages page for all 9 combos. CO₂ figures are estimates.</em>`,
+                <em>See all ready-made combos on our <a href="/combos.html">Combos page</a>, or <a href="/combos.html#build">build your own combo</a> with any plants and send it on WhatsApp. CO₂ figures are estimates.</em>`,
                 text: "Our packages include Fruit Lovers (₹3,499), Mini Orchard (₹4,699), Air Purifier (₹3,999), and Fast-Growing Green Wall (₹3,999).",
                 showWhatsApp: true,
                 isSpecific: true

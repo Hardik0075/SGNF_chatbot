@@ -1,0 +1,250 @@
+{
+  "averageKgPerTree": 22,
+  "treeNote": "A commonly used estimate is about 22 kg of CO₂ per mature tree per year. Young saplings absorb much less; most species reach this level after about 10 years with good care.",
+  "factors": {
+    "electricityKgPerKwh": 0.72,
+    "petrolCarKgPerKm": 0.17,
+    "dieselCarKgPerKm": 0.19,
+    "cngCarKgPerKm": 0.13,
+    "twoWheelerKgPerKm": 0.05,
+    "lpgKgPerDomesticCylinder": 42.3,
+    "lpgKgPerCommercialCylinder": 56.6,
+    "dieselKgPerLitre": 2.68,
+    "domesticFlightKgPerTrip": 160,
+    "internationalFlightKgPerTrip": 600
+  },
+  "species": [
+    {
+      "name": "Peepal",
+      "kg": 28,
+      "group": "Shade & sacred"
+    },
+    {
+      "name": "Neem",
+      "kg": 26,
+      "group": "Shade & sacred"
+    },
+    {
+      "name": "Arjun",
+      "kg": 24,
+      "group": "Shade & sacred"
+    },
+    {
+      "name": "Ashok",
+      "kg": 21,
+      "group": "Shade & sacred"
+    },
+    {
+      "name": "Karanj",
+      "kg": 22,
+      "group": "Shade & sacred"
+    },
+    {
+      "name": "Amaltas",
+      "kg": 22,
+      "group": "Shade & sacred"
+    },
+    {
+      "name": "Kachnar",
+      "kg": 20,
+      "group": "Shade & sacred"
+    },
+    {
+      "name": "Imli (Tamarind)",
+      "kg": 20,
+      "group": "Shade & sacred"
+    },
+    {
+      "name": "Bel Patra",
+      "kg": 18,
+      "group": "Shade & sacred"
+    },
+    {
+      "name": "Ficus",
+      "kg": 23,
+      "group": "Shade & sacred"
+    },
+    {
+      "name": "Sagwan (Teak)",
+      "kg": 30,
+      "group": "Timber"
+    },
+    {
+      "name": "Mahogany",
+      "kg": 29,
+      "group": "Timber"
+    },
+    {
+      "name": "Chandan (Sandalwood)",
+      "kg": 28,
+      "group": "Timber"
+    },
+    {
+      "name": "Malabar Neem",
+      "kg": 27,
+      "group": "Timber"
+    },
+    {
+      "name": "Silver Oak",
+      "kg": 26,
+      "group": "Timber"
+    },
+    {
+      "name": "Poplar",
+      "kg": 25,
+      "group": "Timber"
+    },
+    {
+      "name": "Jackfruit",
+      "kg": 25,
+      "group": "Fruit"
+    },
+    {
+      "name": "Jamun",
+      "kg": 24,
+      "group": "Fruit"
+    },
+    {
+      "name": "Mango",
+      "kg": 22,
+      "group": "Fruit"
+    },
+    {
+      "name": "Lichi",
+      "kg": 21,
+      "group": "Fruit"
+    },
+    {
+      "name": "Guava",
+      "kg": 20,
+      "group": "Fruit"
+    },
+    {
+      "name": "Anjeer (Fig)",
+      "kg": 20,
+      "group": "Fruit"
+    },
+    {
+      "name": "Pomegranate",
+      "kg": 19,
+      "group": "Fruit"
+    },
+    {
+      "name": "Amla",
+      "kg": 18,
+      "group": "Fruit"
+    },
+    {
+      "name": "Chikoo",
+      "kg": 18,
+      "group": "Fruit"
+    },
+    {
+      "name": "Orange",
+      "kg": 18,
+      "group": "Fruit"
+    },
+    {
+      "name": "Sitafal",
+      "kg": 16,
+      "group": "Fruit"
+    },
+    {
+      "name": "Mosambi",
+      "kg": 16,
+      "group": "Fruit"
+    },
+    {
+      "name": "Moringa",
+      "kg": 16,
+      "group": "Fruit"
+    },
+    {
+      "name": "Lemon",
+      "kg": 15,
+      "group": "Fruit"
+    }
+  ],
+  "suggestedMix": [
+    "Neem",
+    "Peepal",
+    "Arjun",
+    "Jamun",
+    "Karanj",
+    "Amaltas"
+  ],
+  "plantationOptions": [
+    {
+      "title": "Home & family trees",
+      "icon": "fa-house-chimney",
+      "text": "A few fruit or shade trees for your home, farmhouse or village plot, planted by our team or picked up from the nursery.",
+      "message": "I would like to plant trees at my home."
+    },
+    {
+      "title": "Birthday & memorial trees",
+      "icon": "fa-cake-candles",
+      "text": "Mark a birthday, anniversary or the memory of a loved one with a tree and a Plantation Certificate.",
+      "message": "I would like to plant a tree for a birthday / memorial."
+    },
+    {
+      "title": "Farm boundary & orchards",
+      "icon": "fa-tractor",
+      "text": "Boundary plantation, windbreaks and fruit orchards for farmers, with guidance on spacing and care.",
+      "message": "I would like boundary / orchard plantation on my farm."
+    },
+    {
+      "title": "Schools & colleges",
+      "icon": "fa-school",
+      "text": "Plantation drives on campus with students, including species selection and a certificate for the institution.",
+      "message": "I would like to plan a plantation drive at our school / college."
+    },
+    {
+      "title": "Corporate CSR drives",
+      "icon": "fa-building",
+      "text": "Tree plantation for CSR and employee engagement programmes, with species lists, planting records and estimated CO₂ figures.",
+      "message": "I would like to plan a corporate CSR tree plantation drive."
+    },
+    {
+      "title": "Housing societies & events",
+      "icon": "fa-people-group",
+      "text": "Green drives for RWAs, temples, weddings and community events. Tell us the space and number of trees.",
+      "message": "I would like to plan a plantation drive for our society / event."
+    }
+  ],
+  "sources": [
+    {
+      "label": "Central Electricity Authority (CEA), CO₂ Baseline Database for the Indian Power Sector",
+      "url": "https://cea.nic.in/cdm-co2-baseline-database/?lang=en"
+    },
+    {
+      "label": "UK Government GHG conversion factors (vehicles and flights)",
+      "url": "https://www.gov.uk/government/collections/government-conversion-factors-for-company-reporting"
+    },
+    {
+      "label": "IPCC 2006 Guidelines for National Greenhouse Gas Inventories (fuel combustion: LPG, diesel)",
+      "url": "https://www.ipcc-nggip.iges.or.jp/public/2006gl/"
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Is this a carbon credit or carbon offset certificate?",
+      "answer": "No. The calculator gives an estimate, and the Plantation Certificate records the trees planted, the date, the location and an estimated CO₂ figure. It is not a verified or tradable carbon credit."
+    },
+    {
+      "question": "How long does a tree take to absorb this much CO₂?",
+      "answer": "The figures are for mature trees. A young sapling absorbs much less, and most species reach these levels after about 10 years of good growth. Planting a few more trees than the calculator suggests helps cover the early years."
+    },
+    {
+      "question": "Do you plant the trees and look after them?",
+      "answer": "Yes. We can supply the saplings, plant them at your site and guide your team on watering and care. For larger drives we can also plan follow-up visits. Tell us the location and number of trees on WhatsApp."
+    },
+    {
+      "question": "Can our company use this for a CSR plantation drive?",
+      "answer": "Yes. We supply and plant trees for corporate CSR and employee engagement drives, and share a species list, planting record and estimated CO₂ figures that you can use in your internal reports."
+    },
+    {
+      "question": "Which trees are best for Jaipur and Rajasthan?",
+      "answer": "Hardy native trees such as neem, peepal, arjun, karanj, amaltas and jamun do well in Jaipur's climate and need less water once established. For farms, fruit trees like amla, pomegranate and guava are good choices."
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "id": "lemon-kagzi",
+  "slug": "lemon-kagzi",
+  "name": "Lemon Plant",
+  "localName": "Nimbu",
+  "category": "fruit-plants",
+  "alsoIn": [
+    "outdoor-plants"
+  ],
+  "variety": "Kagzi Lemon",
+  "description": "Kagzi Lemon plant for home gardens, terraces and farms. Feed with organic compost every 2-3 months.",
+  "price": null,
+  "priceUnit": "per plant",
+  "originalPrice": null,
+  "images": [],
+  "availability": null,
+  "featured": true,
+  "published": true,
+  "specifications": {
+    "plantHeight": null,
+    "plantAge": null,
+    "potSize": null,
+    "sunlight": "Full sun (minimum 5-6 hours)",
+    "watering": "Regular watering; keep soil moist but never waterlogged",
+    "growingConditions": "Well-draining, slightly acidic to neutral soil"
+  },
+  "co2KgPerYear": 15,
+  "includes": [],
+  "plantCount": null,
+  "co2EstimateKgPerYear": null,
+  "note": "",
+  "deliveryOptions": [
+    "jaipur",
+    "pickup",
+    "other"
+  ],
+  "keywords": [
+    "lemon",
+    "nimbu",
+    "nimbu ka paudha",
+    "citrus",
+    "fruit plant",
+    "kagzi lemon"
+  ],
+  "seller": "sgnf"
+}

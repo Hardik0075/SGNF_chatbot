@@ -1,0 +1,44 @@
+{
+  "id": "neem",
+  "slug": "neem",
+  "name": "Neem Plant",
+  "localName": "Neem",
+  "category": "medicinal-plants",
+  "alsoIn": [
+    "outdoor-plants"
+  ],
+  "variety": "",
+  "description": "Neem tree, a traditional shade tree valued for its leaves, which are used as a natural pest repellent.",
+  "price": null,
+  "priceUnit": "per plant",
+  "originalPrice": null,
+  "images": [],
+  "availability": null,
+  "featured": true,
+  "published": true,
+  "specifications": {
+    "plantHeight": null,
+    "plantAge": null,
+    "potSize": null,
+    "sunlight": "Full sun",
+    "watering": "Low watering once established, drought tolerant",
+    "growingConditions": "Any well-drained soil"
+  },
+  "co2KgPerYear": 26,
+  "includes": [],
+  "plantCount": null,
+  "co2EstimateKgPerYear": null,
+  "note": "",
+  "deliveryOptions": [
+    "jaipur",
+    "pickup",
+    "other"
+  ],
+  "keywords": [
+    "neem",
+    "neem ka ped",
+    "medicinal",
+    "shade tree"
+  ],
+  "seller": "sgnf"
+}

@@ -1,66 +1,239 @@
 // Shared page behaviour for Shri Govindam Nursery and Farms:
-// navigation, optional AOS animations, smooth in-page scrolling and the contact form (→ WhatsApp).
+// header & mobile menu, live search suggestions, carousels, tabs, announcement bar,
+// and the contact form (→ WhatsApp). Cart and WhatsApp clicks live in cart.js.
 
 document.addEventListener('DOMContentLoaded', function () {
-    initializeNavigation();
-    initializeAOS();
-    initializeSmoothScrolling();
+    initializeHeader();
+    initializeMenu();
+    initializeSearch();
+    initializeCarousels();
+    initializeTabs();
+    initializeAnnouncement();
     initializeContactForm();
+    initializeLightbox();
 });
 
-// Navigation: mobile menu toggle + sticky style on scroll
-function initializeNavigation() {
-    const hamburger = document.getElementById('hamburger');
-    const navMenu = document.getElementById('nav-menu');
-    const navbar = document.getElementById('navbar');
+// Sticky header: shadow once the page scrolls.
+function initializeHeader() {
+    const header = document.getElementById('navbar');
+    if (!header) return;
+    const onScroll = () => header.classList.toggle('scrolled', window.scrollY > 8);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+}
 
-    function setOpen(open) {
+// Locks page scroll while a sheet is open (keeps the scroll position on iOS).
+const SGScrollLock = (function () {
+    let count = 0;
+    return {
+        lock() { if (count++ === 0) document.body.classList.add('scroll-locked'); },
+        unlock() { if (count > 0 && --count === 0) document.body.classList.remove('scroll-locked'); }
+    };
+})();
+window.SGScrollLock = SGScrollLock;
+
+// Mobile menu: slide-in sheet with focus kept inside while open.
+function initializeMenu() {
+    const hamburger = document.getElementById('hamburger');
+    const menu = document.getElementById('nav-menu');
+    const backdrop = document.querySelector('.nav-backdrop');
+    if (!hamburger || !menu) return;
+    const desktop = window.matchMedia('(min-width: 1024px)');
+    let open = false;
+
+    function setOpen(next) {
+        if (next === open) return;
+        open = next;
+        menu.classList.toggle('active', open);
         hamburger.classList.toggle('active', open);
-        navMenu.classList.toggle('active', open);
         hamburger.setAttribute('aria-expanded', open ? 'true' : 'false');
         hamburger.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+        if (backdrop) {
+            if (open) { backdrop.hidden = false; requestAnimationFrame(() => backdrop.classList.add('show')); }
+            else { backdrop.classList.remove('show'); setTimeout(() => { if (!open) backdrop.hidden = true; }, 300); }
+        }
+        if (open) {
+            SGScrollLock.lock();
+            const first = menu.querySelector('.nav-link.active') || menu.querySelector('.nav-link');
+            setTimeout(() => first && first.focus(), 60);
+        } else {
+            SGScrollLock.unlock();
+            hamburger.focus({ preventScroll: true });
+        }
     }
 
-    if (hamburger && navMenu) {
-        hamburger.addEventListener('click', function () {
-            setOpen(!navMenu.classList.contains('active'));
-        });
-        navMenu.querySelectorAll('.nav-link').forEach(link => {
-            link.addEventListener('click', () => setOpen(false));
-        });
-        document.addEventListener('click', function (event) {
-            if (!hamburger.contains(event.target) && !navMenu.contains(event.target)) setOpen(false);
-        });
-        document.addEventListener('keydown', function (e) {
-            if (e.key === 'Escape' && navMenu.classList.contains('active')) { setOpen(false); hamburger.focus(); }
-        });
-    }
-
-    if (navbar) {
-        const onScroll = () => navbar.classList.toggle('scrolled', window.scrollY > 40);
-        window.addEventListener('scroll', onScroll, { passive: true });
-        onScroll();
-    }
+    hamburger.addEventListener('click', () => setOpen(!open));
+    document.querySelectorAll('[data-nav-close]').forEach(el => el.addEventListener('click', () => setOpen(false)));
+    menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => { if (!desktop.matches) setOpen(false); }));
+    document.addEventListener('keydown', (e) => {
+        if (!open) return;
+        if (e.key === 'Escape') { setOpen(false); return; }
+        if (e.key === 'Tab') {
+            const items = Array.from(menu.querySelectorAll('a, button')).filter(el => el.offsetParent !== null);
+            const first = items[0], last = items[items.length - 1];
+            if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+            else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+        }
+    });
+    desktop.addEventListener('change', (e) => { if (e.matches) setOpen(false); });
 }
 
-// AOS (only on pages that load it). Disabled on mobile and for reduced-motion users.
-function initializeAOS() {
-    if (typeof AOS === 'undefined') return;
-    const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    AOS.init({ duration: 600, easing: 'ease-out', once: true, offset: 60, disable: reduce || window.innerWidth <= 768 });
+// Live search suggestions for every [data-search] form (header and hero).
+function initializeSearch() {
+    const catalog = window.CATALOG;
+    const header = document.getElementById('navbar');
+    const openBtn = document.querySelector('[data-search-open]');
+    const navInput = document.getElementById('navSearch');
+
+    if (openBtn && header && navInput) {
+        openBtn.addEventListener('click', () => {
+            const announce = document.querySelector('.announce');
+            header.style.setProperty('--announce-h', announce && window.scrollY < announce.offsetHeight ? (announce.offsetHeight - window.scrollY) + 'px' : '0px');
+            header.classList.add('search-open');
+            navInput.focus();
+        });
+        document.querySelectorAll('[data-search-close]').forEach(b => b.addEventListener('click', () => {
+            header.classList.remove('search-open');
+            hideAll();
+        }));
+    }
+
+    if (!catalog || !window.SG) return;
+    const forms = Array.from(document.querySelectorAll('[data-search]'));
+
+    function hideAll() {
+        forms.forEach(f => {
+            const list = f.querySelector('.search-suggest');
+            const input = f.querySelector('input[type="search"]');
+            if (list) list.hidden = true;
+            if (input) input.setAttribute('aria-expanded', 'false');
+        });
+    }
+
+    forms.forEach(form => {
+        const input = form.querySelector('input[type="search"]');
+        const list = form.querySelector('.search-suggest');
+        if (!input || !list) return;
+        let active = -1;
+        let timer = null;
+
+        function render() {
+            const q = input.value.trim();
+            active = -1;
+            if (q.length < 2) { list.hidden = true; input.setAttribute('aria-expanded', 'false'); return; }
+            const found = SG.searchProducts(catalog.products, q, catalog.categories).slice(0, 6);
+            const items = found.map((p, i) => {
+                const img = SG.imageUrl(p.images && p.images[0], 120);
+                const sub = [p.variety, p.localName, SG.categoryName(p.category, catalog.categories)].filter(Boolean).join(' · ');
+                return `<a class="suggest-item" role="option" id="${input.id}-opt-${i}" href="${SG.productUrl(p)}">
+                    <img src="${SG.esc(img)}" alt="" width="44" height="44" loading="lazy">
+                    <span class="suggest-text"><strong>${SG.esc(p.name)}</strong><small>${SG.esc(sub)}</small></span>
+                    <span class="suggest-price">${SG.esc(SG.hasPrice(p) ? SG.formatINR(p.price) : '')}</span>
+                </a>`;
+            });
+            const all = `<a class="suggest-item suggest-all" role="option" id="${input.id}-opt-all" href="/shop.html?q=${encodeURIComponent(q)}">See all results for “${SG.esc(q)}” <i class="fas fa-arrow-right" aria-hidden="true"></i></a>`;
+            list.innerHTML = found.length ? items.join('') + all
+                : `<p class="suggest-empty">No plants found for “${SG.esc(q)}”. We may still have it at the nursery: ask us on WhatsApp.</p>`;
+            list.hidden = false;
+            input.setAttribute('aria-expanded', 'true');
+        }
+
+        input.addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(render, 120); });
+        input.addEventListener('focus', () => { if (input.value.trim().length >= 2) render(); });
+        input.addEventListener('keydown', (e) => {
+            const opts = Array.from(list.querySelectorAll('.suggest-item'));
+            if (list.hidden || !opts.length) {
+                if (e.key === 'Escape' && header) header.classList.remove('search-open');
+                return;
+            }
+            if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+                e.preventDefault();
+                active = (active + (e.key === 'ArrowDown' ? 1 : -1) + opts.length) % opts.length;
+                opts.forEach((o, i) => o.setAttribute('aria-selected', i === active ? 'true' : 'false'));
+                input.setAttribute('aria-activedescendant', opts[active].id);
+            } else if (e.key === 'Enter' && active >= 0) {
+                e.preventDefault();
+                window.location.href = opts[active].getAttribute('href');
+            } else if (e.key === 'Escape') {
+                list.hidden = true;
+                input.setAttribute('aria-expanded', 'false');
+            }
+        });
+    });
+
+    document.addEventListener('click', (e) => {
+        if (!e.target.closest('[data-search]') && !e.target.closest('[data-search-open]')) hideAll();
+    });
 }
 
-// Smooth scrolling for same-page anchors (#section) only
-function initializeSmoothScrolling() {
-    document.querySelectorAll('a[href^="#"]').forEach(link => {
-        link.addEventListener('click', function (e) {
-            const id = this.getAttribute('href');
-            if (!id || id.length < 2) return;
-            const target = document.querySelector(id);
-            if (!target) return;
-            e.preventDefault();
-            window.scrollTo({ top: target.getBoundingClientRect().top + window.scrollY - 80, behavior: 'smooth' });
+// Horizontal carousels: [data-carousel] wraps a .carousel-track; prev/next buttons scroll one page.
+function initializeCarousels() {
+    document.querySelectorAll('[data-carousel]').forEach(root => {
+        const track = root.querySelector('.carousel-track');
+        const prev = root.querySelector('[data-carousel-prev]');
+        const next = root.querySelector('[data-carousel-next]');
+        if (!track) return;
+        const update = () => {
+            const max = track.scrollWidth - track.clientWidth - 2;
+            if (prev) prev.disabled = track.scrollLeft <= 2;
+            if (next) next.disabled = track.scrollLeft >= max;
+        };
+        const page = (dir) => track.scrollBy({ left: dir * track.clientWidth * 0.9, behavior: (window.SGMotion && SGMotion.reduce) ? 'auto' : 'smooth' });
+        if (prev) prev.addEventListener('click', () => page(-1));
+        if (next) next.addEventListener('click', () => page(1));
+        track.addEventListener('scroll', () => requestAnimationFrame(update), { passive: true });
+        window.addEventListener('resize', update);
+        update();
+    });
+}
+
+// Accessible tabs: [data-tabs] containing [role=tab] buttons (aria-controls) and [role=tabpanel] panels.
+function initializeTabs() {
+    document.querySelectorAll('[data-tabs]').forEach(root => {
+        const tabs = Array.from(root.querySelectorAll('[role="tab"]'));
+        function select(tab, focus) {
+            tabs.forEach(t => {
+                const on = t === tab;
+                t.setAttribute('aria-selected', on ? 'true' : 'false');
+                t.tabIndex = on ? 0 : -1;
+                const panel = document.getElementById(t.getAttribute('aria-controls'));
+                if (panel) panel.hidden = !on;
+            });
+            if (focus) tab.focus();
+            if (root.hasAttribute('data-tabs-hash') && tab.dataset.hash) history.replaceState(null, '', '#' + tab.dataset.hash);
+            root.dispatchEvent(new CustomEvent('tabchange', { detail: { tab } }));
+        }
+        tabs.forEach((t, i) => {
+            t.addEventListener('click', () => select(t));
+            t.addEventListener('keydown', (e) => {
+                if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+                e.preventDefault();
+                select(tabs[(i + (e.key === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length], true);
+            });
         });
+        const fromHash = tabs.find(t => t.dataset.hash && ('#' + t.dataset.hash) === location.hash);
+        if (fromHash) select(fromHash);
+        root.sgSelectTab = (hash) => { const t = tabs.find(x => x.dataset.hash === hash); if (t) select(t); };
+        if (root.hasAttribute('data-tabs-hash')) {
+            window.addEventListener('hashchange', () => {
+                const t = tabs.find(x => x.dataset.hash && ('#' + x.dataset.hash) === location.hash);
+                if (t) { select(t); root.scrollIntoView({ block: 'start' }); }
+            });
+        }
+    });
+}
+
+// Announcement bar: can be dismissed; stays hidden for that message.
+function initializeAnnouncement() {
+    const bar = document.querySelector('.announce');
+    if (!bar) return;
+    const key = 'sgnf_announce_closed';
+    const id = bar.getAttribute('data-id') || '';
+    try { if (localStorage.getItem(key) === id) { bar.remove(); return; } } catch (e) { /* ignore */ }
+    const close = bar.querySelector('.announce-close');
+    if (close) close.addEventListener('click', () => {
+        try { localStorage.setItem(key, id); } catch (e) { /* ignore */ }
+        bar.remove();
     });
 }
 
@@ -68,15 +241,6 @@ function initializeSmoothScrolling() {
 function initializeContactForm() {
     const contactForm = document.getElementById('contactForm');
     if (!contactForm) return;
-
-    contactForm.querySelectorAll('.form-input').forEach(input => {
-        const group = input.parentNode;
-        const sync = () => group.classList.toggle('focused', input.value !== '' || input.tagName === 'SELECT' || document.activeElement === input);
-        input.addEventListener('focus', () => group.classList.add('focused'));
-        input.addEventListener('blur', sync);
-        input.addEventListener('change', sync);
-        sync();
-    });
 
     contactForm.addEventListener('submit', function (e) {
         e.preventDefault();
@@ -100,33 +264,34 @@ function initializeContactForm() {
 
         const formSuccess = document.getElementById('formSuccess');
         if (formSuccess) {
-            formSuccess.classList.add('show');
-            setTimeout(() => formSuccess.classList.remove('show'), 8000);
+            formSuccess.hidden = false;
+            setTimeout(() => { formSuccess.hidden = true; }, 8000);
         }
         contactForm.reset();
+    });
+
+    contactForm.addEventListener('input', (e) => {
+        const group = e.target.closest('.field');
+        if (group) group.classList.remove('has-error');
     });
 }
 
 function validateContactForm(data) {
     let isValid = true;
-    document.querySelectorAll('#contactForm .form-group').forEach(group => group.classList.remove('error'));
-    ['name', 'message'].forEach(field => {
-        if (!data[field] || data[field].trim() === '') {
-            isValid = false;
-            const el = document.querySelector(`#contactForm [name="${field}"]`);
-            if (el) el.parentNode.classList.add('error');
-        }
-    });
-    if (data.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email)) {
+    const form = document.getElementById('contactForm');
+    form.querySelectorAll('.field').forEach(group => group.classList.remove('has-error'));
+    const flag = (name) => {
         isValid = false;
-        const el = document.querySelector('#contactForm [name="email"]');
-        if (el) el.parentNode.classList.add('error');
-    }
+        const el = form.querySelector(`[name="${name}"]`);
+        if (el) el.closest('.field').classList.add('has-error');
+    };
+    ['name', 'message'].forEach(field => { if (!data[field] || data[field].trim() === '') flag(field); });
+    if (data.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email)) flag('email');
     if (!isValid) showNotification('Please enter your name and message (and a valid email if you add one).', 'error');
     return isValid;
 }
 
-// Small notification used by the contact form and the carbon calculator
+// Small notification used by the contact form and calculators
 function showNotification(message, type = 'info') {
     if (window.SGCart && window.SGCart.toast) {
         const icon = type === 'success' ? 'circle-check' : type === 'error' ? 'circle-exclamation' : 'circle-info';
@@ -134,4 +299,44 @@ function showNotification(message, type = 'info') {
         return;
     }
     alert(message);
+}
+
+// Simple photo lightbox for links marked [data-lightbox] (gallery page).
+function initializeLightbox() {
+    const links = Array.from(document.querySelectorAll('a[data-lightbox]'));
+    if (!links.length || typeof HTMLDialogElement === 'undefined') return;
+    const dlg = document.createElement('dialog');
+    dlg.className = 'lightbox';
+    dlg.setAttribute('aria-label', 'Photo');
+    dlg.innerHTML = '<button type="button" class="lightbox-close" aria-label="Close photo"><i class="fas fa-xmark" aria-hidden="true"></i></button>' +
+        '<button type="button" class="lightbox-nav prev" aria-label="Previous photo"><i class="fas fa-chevron-left" aria-hidden="true"></i></button>' +
+        '<figure><img alt=""><figcaption></figcaption></figure>' +
+        '<button type="button" class="lightbox-nav next" aria-label="Next photo"><i class="fas fa-chevron-right" aria-hidden="true"></i></button>';
+    document.body.appendChild(dlg);
+    const img = dlg.querySelector('img');
+    const cap = dlg.querySelector('figcaption');
+    let index = 0;
+    function show(i) {
+        index = (i + links.length) % links.length;
+        const a = links[index];
+        const thumb = a.querySelector('img');
+        img.src = a.getAttribute('href');
+        img.alt = thumb ? thumb.alt : '';
+        cap.textContent = a.dataset.lightbox || '';
+    }
+    links.forEach((a, i) => a.addEventListener('click', (e) => {
+        e.preventDefault();
+        show(i);
+        dlg.showModal();
+        SGScrollLock.lock();
+    }));
+    dlg.addEventListener('close', () => SGScrollLock.unlock());
+    dlg.querySelector('.lightbox-close').addEventListener('click', () => dlg.close());
+    dlg.querySelector('.prev').addEventListener('click', () => show(index - 1));
+    dlg.querySelector('.next').addEventListener('click', () => show(index + 1));
+    dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
+    dlg.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowLeft') show(index - 1);
+        if (e.key === 'ArrowRight') show(index + 1);
+    });
 }

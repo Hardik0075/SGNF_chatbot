@@ -1,0 +1,45 @@
+{
+  "id": "moringa",
+  "slug": "moringa",
+  "name": "Moringa Plant",
+  "localName": "Sahjan / Drumstick",
+  "category": "medicinal-plants",
+  "alsoIn": [
+    "vegetable-plants"
+  ],
+  "variety": "",
+  "description": "Moringa (drumstick) tree. Fast growing; its leaves and pods are widely eaten.",
+  "price": null,
+  "priceUnit": "per plant",
+  "originalPrice": null,
+  "images": [],
+  "availability": null,
+  "featured": false,
+  "published": true,
+  "specifications": {
+    "plantHeight": null,
+    "plantAge": null,
+    "potSize": null,
+    "sunlight": "Full sun",
+    "watering": "Minimal water, does not tolerate waterlogging",
+    "growingConditions": "Sandy or loamy well-drained soil"
+  },
+  "co2KgPerYear": 16,
+  "includes": [],
+  "plantCount": null,
+  "co2EstimateKgPerYear": null,
+  "note": "",
+  "deliveryOptions": [
+    "jaipur",
+    "pickup",
+    "other"
+  ],
+  "keywords": [
+    "moringa",
+    "sahjan",
+    "sehjan",
+    "drumstick",
+    "medicinal"
+  ],
+  "seller": "sgnf"
+}
