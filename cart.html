@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Plant Enquiry | Send on WhatsApp | Shri Govindam Nursery</title>
+    <meta name="description" content="Review the plants in your enquiry and send them to Shri Govindam Nursery, Jaipur on WhatsApp to confirm availability, price and delivery or pickup.">
+    <meta name="robots" content="noindex, follow">
+    <link rel="canonical" href="https://shrigovindamnurseryandfarms.netlify.app/cart.html">
+    <!-- @include head -->
+<link rel="icon" type="image/svg+xml" href="/assets/logo.svg">
+<link rel="apple-touch-icon" href="/assets/og-cover.jpg">
+<meta name="theme-color" content="#2d5a3d">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"></noscript>
+<link rel="stylesheet" href="/css/style.css">
+<link rel="stylesheet" href="/css/shop.css">
+<link rel="stylesheet" href="/css/chatbot.css">
+
+<!-- @end head -->
+</head>
+<body data-page="cart">
+    <!-- @include header -->
+<a class="skip-link" href="#main">Skip to content</a>
+<nav class="navbar" id="navbar" aria-label="Main">
+    <div class="nav-container">
+        <a class="nav-logo" href="/" aria-label="Shri Govindam Nursery and Farms home">
+            <img src="/assets/logo.svg" alt="" width="40" height="40">
+            <span>Shri Govindam Nursery and Farms</span>
+        </a>
+        <ul class="nav-menu" id="nav-menu">
+            <li class="nav-item"><a href="/" class="nav-link" data-nav="home">Home</a></li>
+            <li class="nav-item"><a href="/shop.html" class="nav-link" data-nav="shop">Shop</a></li>
+            <li class="nav-item"><a href="/packages.html" class="nav-link" data-nav="packages">Packages</a></li>
+            <li class="nav-item"><a href="/gallery.html" class="nav-link" data-nav="gallery">Gallery</a></li>
+            <li class="nav-item"><a href="/carbon.html" class="nav-link nav-link-minor" data-nav="carbon">Tree Plantation</a></li>
+            <li class="nav-item"><a href="/contact.html" class="nav-link" data-nav="contact">Contact</a></li>
+        </ul>
+        <div class="nav-actions">
+            <form class="nav-search" action="/shop.html" method="get" role="search">
+                <label for="navSearch" class="visually-hidden">Search plants</label>
+                <input id="navSearch" type="search" name="q" placeholder="Search plants, e.g. nimbu" autocomplete="off">
+                <button type="submit" aria-label="Search"><i class="fas fa-magnifying-glass" aria-hidden="true"></i></button>
+            </form>
+            <a href="/shop.html#search" class="nav-icon-btn nav-search-mobile" aria-label="Search plants"><i class="fas fa-magnifying-glass" aria-hidden="true"></i></a>
+            <button type="button" class="nav-icon-btn cart-toggle" data-cart-open aria-label="Open enquiry cart">
+                <i class="fas fa-basket-shopping" aria-hidden="true"></i>
+                <span class="cart-count" data-cart-count hidden>0</span>
+            </button>
+            <button type="button" class="hamburger" id="hamburger" aria-label="Open menu" aria-controls="nav-menu" aria-expanded="false">
+                <span class="bar"></span><span class="bar"></span><span class="bar"></span>
+            </button>
+        </div>
+    </div>
+</nav>
+
+<!-- @end header -->
+
+    <main id="main">
+        <section class="page-header page-header-compact">
+            <div class="container header-content">
+                <h1 class="page-title">Your Enquiry</h1>
+                <p class="page-subtitle">Review your plants, add your details and send everything to us on WhatsApp.</p>
+            </div>
+        </section>
+
+        <section class="enquiry-section">
+            <div class="container enquiry-layout">
+                <div class="enquiry-items">
+                    <div class="enquiry-items-head">
+                        <h2>Selected items</h2>
+                        <button type="button" class="link-btn" id="cartClear" hidden><i class="fas fa-trash-can" aria-hidden="true"></i> Clear all</button>
+                    </div>
+                    <div id="cartPageLines" class="cart-page-lines" aria-live="polite"></div>
+                    <p class="cart-disclaimer">Prices and availability are subject to confirmation by Shri Govindam Nursery and Farms.</p>
+                    <a href="/shop.html" class="btn btn-secondary"><i class="fas fa-arrow-left" aria-hidden="true"></i> Continue Shopping</a>
+                </div>
+
+                <div class="enquiry-form-wrap" id="enquiryFormWrap" hidden>
+                    <form id="enquiryForm" class="enquiry-form" novalidate>
+                        <h2>Your details</h2>
+                        <div class="field">
+                            <label for="eqName">Name <span class="req" aria-hidden="true">*</span></label>
+                            <input id="eqName" name="name" type="text" autocomplete="name" maxlength="80" required>
+                            <p class="field-error" aria-live="polite"></p>
+                        </div>
+                        <div class="field">
+                            <label for="eqMobile">Mobile number <span class="optional">(optional)</span></label>
+                            <input id="eqMobile" name="mobile" type="tel" inputmode="tel" autocomplete="tel" maxlength="16" placeholder="10-digit mobile number">
+                            <p class="field-error" aria-live="polite"></p>
+                        </div>
+                        <!-- @include enquiry-fields -->
+<fieldset class="field pref-group" data-pref-group>
+    <legend>Delivery or pickup <span class="req" aria-hidden="true">*</span></legend>
+    <label class="radio-card"><input type="radio" name="preference" value="Nearby Delivery"> <span><i class="fas fa-truck" aria-hidden="true"></i> Nearby Delivery</span></label>
+    <label class="radio-card"><input type="radio" name="preference" value="Nursery Pickup"> <span><i class="fas fa-store" aria-hidden="true"></i> Pickup on NH-52</span></label>
+    <p class="field-error" aria-live="polite"></p>
+</fieldset>
+<div class="field">
+    <label for="eqLocation">Your location <span class="optional" data-location-hint>(needed for delivery)</span></label>
+    <input id="eqLocation" name="location" type="text" autocomplete="address-level2" maxlength="160" placeholder="Area / village, city">
+    <p class="field-error" aria-live="polite"></p>
+</div>
+<!-- @end enquiry-fields -->
+                        <div class="field">
+                            <label for="eqNotes">Additional instructions <span class="optional">(optional)</span></label>
+                            <textarea id="eqNotes" name="notes" rows="3" maxlength="500" placeholder="Plant size, preferred day, landmark…"></textarea>
+                        </div>
+                        <div class="delivery-box">
+                            <!-- @include delivery-info -->
+<ul class="delivery-list"><li><i class="fas fa-store" aria-hidden="true"></i><div><strong>Easy pickup on NH-52</strong><span>Our nursery is right on NH-52 at Dhodhsar, Jaipur, so it is easy to stop by and collect your plants (8:00 AM – 8:00 PM).</span></div></li><li><i class="fas fa-truck" aria-hidden="true"></i><div><strong>Nearby delivery</strong><span>We deliver to nearby areas. Share your location on WhatsApp and we will confirm the delivery charge.</span></div></li><li><i class="fas fa-box" aria-hidden="true"></i><div><strong>Farther locations</strong><span>Message us on WhatsApp with your location and we will suggest the best way to get your plants to you.</span></div></li></ul>
+<p class="delivery-note"><i class="fas fa-circle-info" aria-hidden="true"></i> Delivery charges depend on distance and order size, and are confirmed on WhatsApp before dispatch.</p>
+<!-- @end delivery-info -->
+                        </div>
+                        <button type="submit" class="btn btn-wa btn-block btn-lg"><i class="fab fa-whatsapp" aria-hidden="true"></i> Send Enquiry on WhatsApp</button>
+                        <p class="privacy-note"><i class="fas fa-lock" aria-hidden="true"></i> Your details are only added to the WhatsApp message you send. This website does not store them.</p>
+                    </form>
+
+                    <div class="enquiry-sent" id="enquirySent" hidden>
+                        <i class="fab fa-whatsapp" aria-hidden="true"></i>
+                        <h2>WhatsApp should now be open</h2>
+                        <p>Press <strong>Send</strong> in WhatsApp to share your enquiry. We will reply to confirm availability, final price and delivery or pickup.</p>
+                        <div class="enquiry-sent-actions">
+                            <a class="btn btn-wa" id="enquiryFallback" href="#" target="_blank" rel="noopener">WhatsApp didn't open? Try again</a>
+                            <button type="button" class="btn btn-outline" id="enquiryCopy"><i class="fas fa-copy" aria-hidden="true"></i> Copy message</button>
+                            <button type="button" class="btn btn-secondary" id="enquiryDone">I've sent it – clear my enquiry</button>
+                        </div>
+                        <label class="visually-hidden" for="enquiryText">Enquiry message</label>
+                        <textarea id="enquiryText" rows="8" readonly hidden></textarea>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- @include footer -->
+<footer class="footer">
+    <div class="container">
+        <div class="footer-content">
+            <div class="footer-section">
+                <a class="footer-logo" href="/">
+                    <img src="/assets/logo.svg" alt="" width="40" height="40">
+                    <span>Shri Govindam Nursery and Farms</span>
+                </a>
+                <p>Plant nursery in Jaipur for fruit plants, flowering plants, indoor plants, medicinal plants and gardening essentials. Serving Jaipur since 1997. Order on WhatsApp.</p>
+                <div class="social-links">
+                    <a href="https://wa.me/918290038052" class="social-link" target="_blank" rel="noopener" aria-label="WhatsApp"><i class="fab fa-whatsapp" aria-hidden="true"></i></a>
+                    <a href="https://www.instagram.com/shrigovindamnursery" class="social-link" target="_blank" rel="noopener" aria-label="Instagram"><i class="fab fa-instagram" aria-hidden="true"></i></a>
+                    <a href="https://www.facebook.com/share/1BEGhCb4tR/" class="social-link" target="_blank" rel="noopener" aria-label="Facebook"><i class="fab fa-facebook-f" aria-hidden="true"></i></a>
+                    <a href="https://x.com/DhodhsarSh75198" class="social-link" target="_blank" rel="noopener" aria-label="X (Twitter)"><i class="fab fa-twitter" aria-hidden="true"></i></a>
+                </div>
+            </div>
+            <div class="footer-section">
+                <h4>Shop</h4>
+                <ul class="footer-links">
+                    <li><a href="/shop.html">All Plants &amp; Products</a></li>
+                    <li><a href="/category/fruit-plants/">Fruit Plants</a></li>
+                    <li><a href="/category/flowering-plants/">Flowering Plants</a></li>
+                    <li><a href="/category/indoor-plants/">Indoor Plants</a></li>
+                    <li><a href="/category/medicinal-plants/">Medicinal Plants</a></li>
+                    <li><a href="/packages.html">Combo Packages</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>More</h4>
+                <ul class="footer-links">
+                    <li><a href="/cart.html">Your Enquiry Cart</a></li>
+                    <li><a href="/category/garden-services/">Garden &amp; Plantation Services</a></li>
+                    <li><a href="/carbon.html">Tree Plantation &amp; CO₂ Estimate</a></li>
+                    <li><a href="/gallery.html">Gallery</a></li>
+                    <li><a href="/contact.html">Contact &amp; Location</a></li>
+                    <li><a href="/#faq">FAQ</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Visit or Call</h4>
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <i class="fas fa-map-marker-alt" aria-hidden="true"></i>
+                        <span><a href="https://maps.google.com/?cid=16596170487061863843" target="_blank" rel="noopener">On NH-52, Dhodhsar, Jaipur, Rajasthan 303712, India</a></span>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-phone" aria-hidden="true"></i>
+                        <span><a href="tel:+918290038052">+91 82900 38052</a></span>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-clock" aria-hidden="true"></i>
+                        <span>Nursery open for sales: 8:00 AM – 8:00 PM, all days<br>Calls &amp; WhatsApp support: 24×7</span>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-envelope" aria-hidden="true"></i>
+                        <span><a href="mailto:sgnd1997@gmail.com">sgnd1997@gmail.com</a></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>Prices and availability are subject to confirmation by Shri Govindam Nursery and Farms. Delivery charges depend on distance and order size, and are confirmed on WhatsApp before dispatch.</p>
+            <p>&copy; 2026 Shri Govindam Nursery and Farms. All rights reserved.</p>
+        </div>
+    </div>
+</footer>
+
+<div class="mobile-action-bar" aria-label="Quick actions">
+    <button type="button" class="mab-btn mab-cart" data-cart-open>
+        <i class="fas fa-basket-shopping" aria-hidden="true"></i> Enquiry <span class="mab-count" data-cart-count hidden>0</span>
+    </button>
+    <a class="mab-btn mab-wa" href="https://wa.me/918290038052" data-wa-general target="_blank" rel="noopener">
+        <i class="fab fa-whatsapp" aria-hidden="true"></i> WhatsApp
+    </a>
+</div>
+
+<div class="cart-drawer" id="cartDrawer" hidden>
+    <div class="cart-drawer-backdrop" data-cart-close></div>
+    <aside class="cart-drawer-panel" role="dialog" aria-modal="true" aria-labelledby="cartDrawerTitle">
+        <header class="cart-drawer-head">
+            <h2 id="cartDrawerTitle">Your Enquiry</h2>
+            <button type="button" class="cart-drawer-close" data-cart-close aria-label="Close enquiry cart"><i class="fas fa-xmark" aria-hidden="true"></i></button>
+        </header>
+        <div class="cart-drawer-body" data-cart-mini></div>
+        <footer class="cart-drawer-foot">
+            <p class="cart-disclaimer">Prices and availability are subject to confirmation by Shri Govindam Nursery and Farms.</p>
+            <a href="/cart.html" class="btn btn-primary btn-block">Review &amp; Send on WhatsApp</a>
+            <button type="button" class="btn btn-secondary btn-block" data-cart-close>Continue Shopping</button>
+        </footer>
+    </aside>
+</div>
+
+<div class="toast" id="siteToast" role="status" aria-live="polite" hidden></div>
+
+<script src="/js/generated/catalog.js"></script>
+<script src="/js/config.js"></script>
+<script src="/js/catalog-utils.js"></script>
+<script src="/js/whatsapp.js"></script>
+<script src="/js/cart.js"></script>
+<script src="/js/analytics.js"></script>
+<script src="/js/main.js"></script>
+<script src="/js/chatbot.js" defer></script>
+
+<!-- @end footer -->
+    <script src="/js/enquiry.js"></script>
+</body>
+</html>

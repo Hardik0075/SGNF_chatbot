@@ -1,0 +1,43 @@
+{
+  "id": "sagwan-teak",
+  "slug": "sagwan-teak",
+  "name": "Sagwan Plant",
+  "localName": "Teak",
+  "category": "timber-shade-trees",
+  "alsoIn": [
+    "outdoor-plants"
+  ],
+  "variety": "",
+  "description": "Sagwan (teak), a high-value timber tree for farms and boundary plantation.",
+  "price": null,
+  "priceUnit": "per plant",
+  "originalPrice": null,
+  "images": [],
+  "availability": null,
+  "featured": false,
+  "published": true,
+  "specifications": {
+    "plantHeight": null,
+    "plantAge": null,
+    "potSize": null,
+    "sunlight": "",
+    "watering": "",
+    "growingConditions": ""
+  },
+  "includes": [],
+  "plantCount": null,
+  "co2EstimateKgPerYear": null,
+  "note": "",
+  "deliveryOptions": [
+    "jaipur",
+    "pickup",
+    "other"
+  ],
+  "keywords": [
+    "sagwan",
+    "teak",
+    "timber tree",
+    "farm plantation"
+  ],
+  "seller": "sgnf"
+}

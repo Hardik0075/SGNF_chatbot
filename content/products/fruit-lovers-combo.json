@@ -1,0 +1,46 @@
+{
+  "id": "fruit-lovers-combo",
+  "slug": "fruit-lovers-combo",
+  "name": "Fruit Lovers Combo",
+  "localName": "",
+  "category": "combo-packages",
+  "alsoIn": [],
+  "variety": "",
+  "description": "Grafted fruit plants suited to the Rajasthan climate.",
+  "price": 3499,
+  "priceUnit": "per package",
+  "originalPrice": null,
+  "images": [],
+  "availability": null,
+  "featured": false,
+  "published": true,
+  "specifications": {
+    "plantHeight": null,
+    "plantAge": null,
+    "potSize": null,
+    "sunlight": "",
+    "watering": "",
+    "growingConditions": ""
+  },
+  "includes": [
+    "Mango",
+    "Guava",
+    "Sitafal",
+    "Pomegranate",
+    "Orange",
+    "Lichi"
+  ],
+  "plantCount": 10,
+  "co2EstimateKgPerYear": 210,
+  "note": "",
+  "deliveryOptions": [
+    "jaipur",
+    "pickup",
+    "other"
+  ],
+  "keywords": [
+    "fruit plants combo",
+    "fruit trees pack"
+  ],
+  "seller": "sgnf"
+}

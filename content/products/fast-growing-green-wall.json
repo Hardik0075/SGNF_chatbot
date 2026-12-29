@@ -1,0 +1,46 @@
+{
+  "id": "fast-growing-green-wall",
+  "slug": "fast-growing-green-wall",
+  "name": "Fast-Growing Green Wall",
+  "localName": "",
+  "category": "combo-packages",
+  "alsoIn": [],
+  "variety": "",
+  "description": "Fast-growing trees for shade, boundary privacy and windbreaks.",
+  "price": 3999,
+  "priceUnit": "per package",
+  "originalPrice": null,
+  "images": [],
+  "availability": null,
+  "featured": false,
+  "published": true,
+  "specifications": {
+    "plantHeight": null,
+    "plantAge": null,
+    "potSize": null,
+    "sunlight": "",
+    "watering": "",
+    "growingConditions": ""
+  },
+  "includes": [
+    "Neem",
+    "Poplar",
+    "Eucalyptus",
+    "Moringa",
+    "Arjun"
+  ],
+  "plantCount": 20,
+  "co2EstimateKgPerYear": 460,
+  "note": "",
+  "deliveryOptions": [
+    "jaipur",
+    "pickup",
+    "other"
+  ],
+  "keywords": [
+    "boundary plants",
+    "fast growing trees",
+    "green wall"
+  ],
+  "seller": "sgnf"
+}

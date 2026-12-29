@@ -1,0 +1,69 @@
+{
+  "name": "Shri Govindam Nursery and Farms",
+  "tagline": "Bringing Green to Life - One Tree at a Time!",
+  "siteUrl": "https://shrigovindamnurseryandfarms.netlify.app",
+  "phone": "+91 82900 38052",
+  "phoneRaw": "+918290038052",
+  "whatsappNumber": "918290038052",
+  "email": "sgnd1997@gmail.com",
+  "address": {
+    "street": "Dhodhsar",
+    "locality": "Jaipur",
+    "region": "Rajasthan",
+    "postalCode": "303712",
+    "country": "IN",
+    "display": "Dhodhsar, Jaipur, Rajasthan 303712, India"
+  },
+  "geo": {
+    "lat": 27.2982,
+    "lng": 75.6183
+  },
+  "mapsUrl": "https://maps.google.com/?cid=16596170487061863843",
+  "mapEmbedUrl": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d791.8406097228!2d75.61832097237233!3d27.2982412643018!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x396cfbefdc4fc9b1%3A0xe6517120b124dda3!2sShri%20govindam%20nursery%20and%20farms!5e0!3m2!1sen!2sin!4v1755329153355!5m2!1sen!2sin",
+  "hours": {
+    "sales": "Nursery open for sales: 8:00 AM – 8:00 PM, all days",
+    "support": "Calls & WhatsApp support: 24×7",
+    "schemaOpeningHours": "Mo-Su 08:00-20:00"
+  },
+  "establishedYear": 1997,
+  "googleReviews": {
+    "rating": null,
+    "count": null,
+    "url": "https://www.google.com/maps?cid=16596170487061863843"
+  },
+  "delivery": {
+    "homeDelivery": true,
+    "chargesNote": "Delivery charges depend on distance and order size, and are confirmed on WhatsApp before dispatch.",
+    "noDeliveryNote": "Collect your plants from our nursery on NH-52 at Dhodhsar, Jaipur (8:00 AM – 8:00 PM).",
+    "options": [
+      {
+        "id": "pickup",
+        "label": "Easy pickup on NH-52",
+        "description": "Our nursery is right on NH-52 at Dhodhsar, Jaipur, so it is easy to stop by and collect your plants (8:00 AM – 8:00 PM).",
+        "enabled": true
+      },
+      {
+        "id": "jaipur",
+        "label": "Nearby delivery",
+        "description": "We deliver to nearby areas. Share your location on WhatsApp and we will confirm the delivery charge.",
+        "enabled": true
+      },
+      {
+        "id": "other",
+        "label": "Farther locations",
+        "description": "Message us on WhatsApp with your location and we will suggest the best way to get your plants to you.",
+        "enabled": true
+      }
+    ]
+  },
+  "social": {
+    "instagram": "https://www.instagram.com/shrigovindamnursery",
+    "facebook": "https://www.facebook.com/share/1BEGhCb4tR/",
+    "twitter": "https://x.com/DhodhsarSh75198"
+  },
+  "analytics": {
+    "goatcounterCode": ""
+  },
+  "landmark": "Right on NH-52 at Dhodhsar, easy to reach for pickup",
+  "landmarkShort": "On NH-52"
+}

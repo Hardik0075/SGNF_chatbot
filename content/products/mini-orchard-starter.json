@@ -1,0 +1,50 @@
+{
+  "id": "mini-orchard-starter",
+  "slug": "mini-orchard-starter",
+  "name": "Mini Orchard Starter",
+  "localName": "",
+  "category": "combo-packages",
+  "alsoIn": [],
+  "variety": "",
+  "description": "Start a home fruit orchard with 9 fruit varieties for seasonal harvests.",
+  "price": 4699,
+  "priceUnit": "per package",
+  "originalPrice": null,
+  "images": [],
+  "availability": null,
+  "featured": true,
+  "published": true,
+  "specifications": {
+    "plantHeight": null,
+    "plantAge": null,
+    "potSize": null,
+    "sunlight": "",
+    "watering": "",
+    "growingConditions": ""
+  },
+  "includes": [
+    "Mango",
+    "Guava",
+    "Sitafal",
+    "Jamun",
+    "Lemon",
+    "Pomegranate",
+    "Chikoo",
+    "Orange",
+    "Aonla (Amla)"
+  ],
+  "plantCount": 15,
+  "co2EstimateKgPerYear": 300,
+  "note": "",
+  "deliveryOptions": [
+    "jaipur",
+    "pickup",
+    "other"
+  ],
+  "keywords": [
+    "orchard",
+    "fruit plants combo",
+    "home orchard"
+  ],
+  "seller": "sgnf"
+}

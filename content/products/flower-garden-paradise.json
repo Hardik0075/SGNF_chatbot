@@ -1,0 +1,54 @@
+{
+  "id": "flower-garden-paradise",
+  "slug": "flower-garden-paradise",
+  "name": "Flower Garden Paradise",
+  "localName": "",
+  "category": "combo-packages",
+  "alsoIn": [],
+  "variety": "",
+  "description": "13 fragrant flowering varieties for seasonal blooms that attract pollinators.",
+  "price": 5000,
+  "priceUnit": "per package",
+  "originalPrice": null,
+  "images": [],
+  "availability": null,
+  "featured": true,
+  "published": true,
+  "specifications": {
+    "plantHeight": null,
+    "plantAge": null,
+    "potSize": null,
+    "sunlight": "",
+    "watering": "",
+    "growingConditions": ""
+  },
+  "includes": [
+    "Mogra",
+    "Ratrani",
+    "Madhu Kamini",
+    "Rai Bel",
+    "Rose",
+    "Chameli",
+    "Gudhal",
+    "Double Chandani",
+    "Madhu Malati",
+    "Tecoma",
+    "Bougainvillea",
+    "Champa Red",
+    "Champa White"
+  ],
+  "plantCount": 50,
+  "co2EstimateKgPerYear": 400,
+  "note": "",
+  "deliveryOptions": [
+    "jaipur",
+    "pickup",
+    "other"
+  ],
+  "keywords": [
+    "flower plants combo",
+    "flowering garden",
+    "fragrant plants"
+  ],
+  "seller": "sgnf"
+}

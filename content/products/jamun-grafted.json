@@ -1,0 +1,44 @@
+{
+  "id": "jamun-grafted",
+  "slug": "jamun-grafted",
+  "name": "Jamun Plant",
+  "localName": "Black Plum",
+  "category": "fruit-plants",
+  "alsoIn": [
+    "outdoor-plants"
+  ],
+  "variety": "Grafted Jamun",
+  "description": "Grafted Jamun plant. A fast-growing shade and fruit tree.",
+  "price": null,
+  "priceUnit": "per plant",
+  "originalPrice": null,
+  "images": [],
+  "availability": null,
+  "featured": false,
+  "published": true,
+  "specifications": {
+    "plantHeight": null,
+    "plantAge": null,
+    "potSize": null,
+    "sunlight": "Full sun",
+    "watering": "Moist soil, regular watering",
+    "growingConditions": "Deep, well-draining fertile soil"
+  },
+  "includes": [],
+  "plantCount": null,
+  "co2EstimateKgPerYear": null,
+  "note": "",
+  "deliveryOptions": [
+    "jaipur",
+    "pickup",
+    "other"
+  ],
+  "keywords": [
+    "jamun",
+    "black plum",
+    "java plum",
+    "fruit plant",
+    "grafted jamun"
+  ],
+  "seller": "sgnf"
+}

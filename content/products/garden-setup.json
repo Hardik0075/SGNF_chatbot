@@ -1,0 +1,39 @@
+{
+  "id": "garden-setup",
+  "slug": "garden-setup",
+  "name": "Garden Setup",
+  "localName": "",
+  "category": "garden-services",
+  "alsoIn": [],
+  "variety": "",
+  "description": "Plant selection and garden setup for homes, villas and offices.",
+  "price": null,
+  "priceUnit": "per enquiry",
+  "originalPrice": null,
+  "images": [],
+  "availability": null,
+  "featured": false,
+  "published": true,
+  "specifications": {
+    "plantHeight": null,
+    "plantAge": null,
+    "potSize": null,
+    "sunlight": "",
+    "watering": "",
+    "growingConditions": ""
+  },
+  "includes": [],
+  "plantCount": null,
+  "co2EstimateKgPerYear": null,
+  "note": "",
+  "deliveryOptions": [
+    "jaipur",
+    "other"
+  ],
+  "keywords": [
+    "garden setup",
+    "landscaping",
+    "gardener"
+  ],
+  "seller": "sgnf"
+}

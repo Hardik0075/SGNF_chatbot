@@ -1,0 +1,45 @@
+{
+  "id": "decorative-paradise",
+  "slug": "decorative-paradise",
+  "name": "Decorative Paradise",
+  "localName": "",
+  "category": "combo-packages",
+  "alsoIn": [],
+  "variety": "",
+  "description": "Ornamental plants of varied heights and textures for villas, bungalows and lawns.",
+  "price": 2999,
+  "priceUnit": "per package",
+  "originalPrice": null,
+  "images": [],
+  "availability": null,
+  "featured": false,
+  "published": true,
+  "specifications": {
+    "plantHeight": null,
+    "plantAge": null,
+    "potSize": null,
+    "sunlight": "",
+    "watering": "",
+    "growingConditions": ""
+  },
+  "includes": [
+    "Ficus",
+    "Money Plant",
+    "Ashok",
+    "Bottle Brush",
+    "Silver Oak"
+  ],
+  "plantCount": 12,
+  "co2EstimateKgPerYear": 240,
+  "note": "",
+  "deliveryOptions": [
+    "jaipur",
+    "pickup",
+    "other"
+  ],
+  "keywords": [
+    "decorative plants combo",
+    "landscaping plants"
+  ],
+  "seller": "sgnf"
+}

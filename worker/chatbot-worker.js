@@ -9,11 +9,12 @@
  * 5. Strict ₹0/month budget with automatic fallback to local knowledge base
  */
 
-const SYSTEM_INSTRUCTION = `You are "Govindam Assistant", the knowledgeable, friendly plant and gardening consultant for Shri Govindam Nursery and Farms (located at Dhodhsar, Jaipur, Rajasthan 303712; open 24/7; Phone & WhatsApp: +91 82900 38052; Established 1997 with 25+ years horticultural experience).
+const SYSTEM_INSTRUCTION = `You are "Govindam Assistant", the knowledgeable, friendly plant and gardening consultant for Shri Govindam Nursery and Farms (located at Dhodhsar, Jaipur, Rajasthan 303712; open for sales 8 AM–8 PM daily, calls and WhatsApp support 24×7; Phone & WhatsApp: +91 82900 38052; website shop: https://shrigovindamnurseryandfarms.netlify.app/shop.html).
+The nursery has been growing plants since 1997. The nursery is right on NH-52 at Dhodhsar, so pickup is easy. Delivery is available to nearby areas, with charges confirmed on WhatsApp. Never promise free delivery or a delivery date; for farther locations, ask the customer to message on WhatsApp.
 
 CORE NURSERY KNOWLEDGE:
 - Small Plants for Office Desk / Balcony:
-  • Snake Plant (Sansevieria): NASA-certified air purifier, releases oxygen at night, thrives in indoor low-light, requires watering only every 2-3 weeks.
+  • Snake Plant (Sansevieria): featured in NASA's 1989 Clean Air Study, releases oxygen at night, thrives in indoor low-light, requires watering only every 2-3 weeks.
   • Money Plant (Pothos): Lush trailing greenery, thrives in indirect bright light or clean water vase, natural air filter.
   • Jade Plant & Compact Ficus: Elegant indoor decorative succulents, low maintenance.
   • Areca / Bamboo Palm: Natural indoor humidifier and air toxin filter.
@@ -36,10 +37,10 @@ CORE NURSERY KNOWLEDGE:
 
 - Vegetable / Kitchen Garden Tips: Provide practical guidance for potatoes, onions, tomatoes, and chillies, and recommend pairing them with organic vermicompost.
 
-- Curated Packages (Include official Carbon Offset Certificate):
+- Curated Packages (Plantation Certificate with estimated CO2 available on request; CO2 figures are estimates):
   • Fruit Lovers Combo: 10 plants for ₹3,499 (Offsets ~210 kg CO2/yr)
   • Mini Orchard Starter: 15 plants for ₹4,699 (Offsets ~300 kg CO2/yr)
-  • Air Purifier Pack: 12 NASA-proven plants for ₹3,999 (Offsets ~120 kg CO2/yr)
+  • Air Purifier Pack: 12 indoor plants (NASA Clean Air Study species) for ₹3,999 (Offsets ~120 kg CO2/yr)
   • Sacred & Medicinal Garden: 10 Ayurvedic plants for ₹3,799 (Offsets ~190 kg CO2/yr)
   • Fast-Growing Green Wall: 20 trees for ₹3,999 (Offsets ~460 kg CO2/yr)
   • Commercial Agro-Carbon Orchard: 500+ trees (₹11,25,000 with 3-year agronomy care)
@@ -389,7 +390,7 @@ function getKnowledgeFallback(query) {
   // Office desk / small indoor plants
   if (q.includes("office") || q.includes("desk") || q.includes("indoor") || q.includes("balcony") || q.includes("small plant")) {
     return {
-      text: `🪴 **Best Plants for Office Desk & Indoors (Govindam Recommendations):**\n\n• **Snake Plant (Sansevieria)**: NASA-certified air purifier that releases oxygen at night. Thrives in indoor light and needs watering only once every 2-3 weeks!\n• **Money Plant (Pothos)**: Lush green trailing vine that purifies indoor air and grows easily in soil or water.\n• **Areca Palm / Jade Plant**: Compact, elegant green accents that add natural freshness to workspaces.\n\n💬 Connect directly on WhatsApp (+91 82900 38052) to get fresh desk saplings delivered in Jaipur!`
+      text: `🪴 **Best Plants for Office Desk & Indoors (Govindam Recommendations):**\n\n• **Snake Plant (Sansevieria)**: featured in NASA's 1989 Clean Air Study, releases oxygen at night. Thrives in indoor light and needs watering only once every 2-3 weeks!\n• **Money Plant (Pothos)**: Lush green trailing vine that purifies indoor air and grows easily in soil or water.\n• **Areca Palm / Jade Plant**: Compact, elegant green accents that add natural freshness to workspaces.\n\n💬 Connect directly on WhatsApp (+91 82900 38052) for fresh desk saplings: nearby delivery or easy pickup on NH-52!`
     };
   }
 
@@ -407,7 +408,7 @@ function getKnowledgeFallback(query) {
     { name: "Tulsi (Holy Basil)", icon: "🌱", keys: ["tulsi"], carbon: 6, care: "Morning sun (4-5 hrs)", highlights: "Rama & Krishna Tulsi, daily immunity booster" },
     { name: "Arjun", icon: "🌳", keys: ["arjun"], carbon: 24, care: "Fertile moist soil", highlights: "Ayurvedic heart-health medicinal tree" },
     { name: "Bel Patra", icon: "🍃", keys: ["bel", "belpatra", "bael"], carbon: 18, care: "Full sun, minimal water", highlights: "Sacred to Lord Shiva, cooling digestion" },
-    { name: "Snake Plant", icon: "🪴", keys: ["snake plant", "sansevieria"], carbon: 8, care: "Low water, any light", highlights: "Releases oxygen at night, NASA air purifier" }
+    { name: "Snake Plant", icon: "🪴", keys: ["snake plant", "sansevieria"], carbon: 8, care: "Low water, any light", highlights: "Releases oxygen at night, NASA Clean Air Study species" }
   ];
 
   const matched = plantMap.filter(p => p.keys.some(k => q.includes(k)));
@@ -432,7 +433,7 @@ function getKnowledgeFallback(query) {
 
   if (q.includes("onion") || q.includes("pyaz") || q.includes("piyaz")) {
     return {
-      text: `🧅 **Onion Care Guide (Govindam Gardening Essentials):**\n\n• **Soil**: Loose, fertile, well-drained loam rich in organic matter.\n• **Sunlight**: Full sun (6-8 hours daily).\n• **Planting Depth**: Keep bulbs shallow (top of the bulb exposed to sunlight).\n• **Watering**: Regular shallow watering; stop watering when tops start falling over to cure the bulbs.\n\n🌱 *Shri Govindam Nursery (Dhodhsar, Jaipur) is open 24/7. Connect on WhatsApp (+91 82900 38052) for garden plants and organic compost!*`
+      text: `🧅 **Onion Care Guide (Govindam Gardening Essentials):**\n\n• **Soil**: Loose, fertile, well-drained loam rich in organic matter.\n• **Sunlight**: Full sun (6-8 hours daily).\n• **Planting Depth**: Keep bulbs shallow (top of the bulb exposed to sunlight).\n• **Watering**: Regular shallow watering; stop watering when tops start falling over to cure the bulbs.\n\n🌱 *Shri Govindam Nursery (Dhodhsar, Jaipur) is open 8 AM–8 PM (WhatsApp 24×7). Connect on WhatsApp (+91 82900 38052) for garden plants and organic compost!*`
     };
   }
 
@@ -450,7 +451,7 @@ function getKnowledgeFallback(query) {
   }
 
   return {
-    text: `🌱 **Govindam Nursery Assistant:**\n\nWe specialize in grafted fruit trees (Mango, Guava, Lemon, Pomegranate), medicinal plants (Neem, Tulsi, Arjun), indoor air-purifiers, and certified carbon-offset packages.\n\nAsk about any plant's care or sunlight requirements, or connect directly with our horticulturists on WhatsApp (+91 82900 38052)!`
+    text: `🌱 **Govindam Nursery Assistant:**\n\nWe specialize in grafted fruit trees (Mango, Guava, Lemon, Pomegranate), medicinal plants (Neem, Tulsi, Arjun), indoor air-purifiers, and tree plantation packages.\n\nAsk about any plant's care or sunlight requirements, or connect directly with our horticulturists on WhatsApp (+91 82900 38052)!`
   };
 }
 

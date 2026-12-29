@@ -1,0 +1,41 @@
+{
+  "id": "snake-plant",
+  "slug": "snake-plant",
+  "name": "Snake Plant",
+  "localName": "Sansevieria",
+  "category": "indoor-plants",
+  "alsoIn": [],
+  "variety": "",
+  "description": "Snake plant, one of the hardiest indoor plants. Featured in NASA's 1989 Clean Air Study.",
+  "price": null,
+  "priceUnit": "per plant",
+  "originalPrice": null,
+  "images": [],
+  "availability": null,
+  "featured": false,
+  "published": true,
+  "specifications": {
+    "plantHeight": null,
+    "plantAge": null,
+    "potSize": null,
+    "sunlight": "Any light condition (low to bright)",
+    "watering": "Low; water every 2-3 weeks",
+    "growingConditions": "Gritty, fast-draining soil"
+  },
+  "includes": [],
+  "plantCount": null,
+  "co2EstimateKgPerYear": null,
+  "note": "",
+  "deliveryOptions": [
+    "jaipur",
+    "pickup",
+    "other"
+  ],
+  "keywords": [
+    "snake plant",
+    "sansevieria",
+    "indoor plant",
+    "air purifying plant"
+  ],
+  "seller": "sgnf"
+}

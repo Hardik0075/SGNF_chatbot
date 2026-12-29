@@ -1,0 +1,44 @@
+{
+  "id": "aloe-vera",
+  "slug": "aloe-vera",
+  "name": "Aloe Vera Plant",
+  "localName": "Gwarpatha",
+  "category": "medicinal-plants",
+  "alsoIn": [
+    "indoor-plants"
+  ],
+  "variety": "",
+  "description": "Aloe vera, an easy-care succulent for pots and balconies.",
+  "price": null,
+  "priceUnit": "per plant",
+  "originalPrice": null,
+  "images": [],
+  "availability": null,
+  "featured": false,
+  "published": true,
+  "specifications": {
+    "plantHeight": null,
+    "plantAge": null,
+    "potSize": null,
+    "sunlight": "Bright indirect light to partial sun",
+    "watering": "Very low, water only when soil is completely dry",
+    "growingConditions": "Cactus or succulent gritty potting mix"
+  },
+  "includes": [],
+  "plantCount": null,
+  "co2EstimateKgPerYear": null,
+  "note": "",
+  "deliveryOptions": [
+    "jaipur",
+    "pickup",
+    "other"
+  ],
+  "keywords": [
+    "aloe vera",
+    "gwarpatha",
+    "ghritkumari",
+    "medicinal",
+    "succulent"
+  ],
+  "seller": "sgnf"
+}

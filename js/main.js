@@ -1,479 +1,137 @@
-// Main JavaScript functionality for Govindam Nursery Website
+// Shared page behaviour for Shri Govindam Nursery and Farms:
+// navigation, optional AOS animations, smooth in-page scrolling and the contact form (→ WhatsApp).
 
-// DOM Content Loaded Event
-document.addEventListener('DOMContentLoaded', function() {
-    // Initialize loading screen
-    initializeLoadingScreen();
-    
-    // Initialize all functionality
+document.addEventListener('DOMContentLoaded', function () {
     initializeNavigation();
     initializeAOS();
     initializeSmoothScrolling();
     initializeContactForm();
-    initializeParallax();
-    initializeScrollEffects();
-    
-    console.log('Govindam Nursery website initialized successfully!');
 });
 
-// Loading Screen functionality
-function initializeLoadingScreen() {
-    const loadingScreen = document.getElementById('loadingScreen');
-    const progressFill = document.getElementById('progressFill');
-    
-    if (!loadingScreen || !progressFill) return;
-    
-    // Check if device is mobile
-    const isMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent) || window.innerWidth <= 768;
-    
-    if (isMobile) {
-        // Skip loading animation on mobile devices
-        loadingScreen.remove();
-        return;
-    }
-    
-    // Simulate loading progress
-    let progress = 0;
-    const progressInterval = setInterval(() => {
-        progress += Math.random() * 15;
-        if (progress > 100) progress = 100;
-        
-        progressFill.style.width = progress + '%';
-        
-        if (progress >= 100) {
-            clearInterval(progressInterval);
-            
-            // Hide loading screen after a short delay
-            setTimeout(() => {
-                loadingScreen.classList.add('hidden');
-                
-                // Remove from DOM after animation completes
-                setTimeout(() => {
-                    loadingScreen.remove();
-                }, 500);
-            }, 500);
-        }
-    }, 100);
-}
-
-// Navigation functionality
+// Navigation: mobile menu toggle + sticky style on scroll
 function initializeNavigation() {
     const hamburger = document.getElementById('hamburger');
     const navMenu = document.getElementById('nav-menu');
     const navbar = document.getElementById('navbar');
-    
-    // Mobile menu toggle
+
+    function setOpen(open) {
+        hamburger.classList.toggle('active', open);
+        navMenu.classList.toggle('active', open);
+        hamburger.setAttribute('aria-expanded', open ? 'true' : 'false');
+        hamburger.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    }
+
     if (hamburger && navMenu) {
-        hamburger.addEventListener('click', function() {
-            hamburger.classList.toggle('active');
-            navMenu.classList.toggle('active');
+        hamburger.addEventListener('click', function () {
+            setOpen(!navMenu.classList.contains('active'));
         });
-        
-        // Close mobile menu when clicking on a link
-        const navLinks = document.querySelectorAll('.nav-link');
-        navLinks.forEach(link => {
-            link.addEventListener('click', function() {
-                hamburger.classList.remove('active');
-                navMenu.classList.remove('active');
-            });
+        navMenu.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', () => setOpen(false));
         });
-        
-        // Close mobile menu when clicking outside
-        document.addEventListener('click', function(event) {
-            if (!hamburger.contains(event.target) && !navMenu.contains(event.target)) {
-                hamburger.classList.remove('active');
-                navMenu.classList.remove('active');
-            }
+        document.addEventListener('click', function (event) {
+            if (!hamburger.contains(event.target) && !navMenu.contains(event.target)) setOpen(false);
+        });
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape' && navMenu.classList.contains('active')) { setOpen(false); hamburger.focus(); }
         });
     }
-    
-    // Navbar scroll effect
+
     if (navbar) {
-        window.addEventListener('scroll', function() {
-            if (window.scrollY > 100) {
-                navbar.classList.add('scrolled');
-            } else {
-                navbar.classList.remove('scrolled');
-            }
-        });
+        const onScroll = () => navbar.classList.toggle('scrolled', window.scrollY > 40);
+        window.addEventListener('scroll', onScroll, { passive: true });
+        onScroll();
     }
-    
-    // Active navigation link highlighting
-    updateActiveNavLink();
-    window.addEventListener('scroll', updateActiveNavLink);
 }
 
-// Update active navigation link based on scroll position
-function updateActiveNavLink() {
-    const sections = document.querySelectorAll('section[id]');
-    const navLinks = document.querySelectorAll('.nav-link');
-    if (!sections || sections.length === 0) return; // keep existing active state set in HTML
-
-    let current = null;
-
-    sections.forEach(section => {
-        const sectionTop = section.offsetTop;
-        if (window.scrollY >= (sectionTop - 200)) {
-            current = section.getAttribute('id');
-        }
-    });
-
-    if (!current) return; // do not overwrite page-defined active class
-
-    navLinks.forEach(link => {
-        link.classList.remove('active');
-        if (link.getAttribute('href').includes(current)) {
-            link.classList.add('active');
-        }
-    });
-}
-
-// Initialize AOS (Animate On Scroll) library
+// AOS (only on pages that load it). Disabled on mobile and for reduced-motion users.
 function initializeAOS() {
-    if (typeof AOS !== 'undefined') {
-        const isMobile = window.innerWidth <= 768;
-        AOS.init({
-            duration: 800,
-            easing: 'ease-out-cubic',
-            once: true,
-            offset: 80,
-            delay: 0,
-            disable: isMobile
-        });
-        
-        // Refresh AOS on window resize
-        window.addEventListener('resize', function() {
-            AOS.refresh();
-        });
-    }
+    if (typeof AOS === 'undefined') return;
+    const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    AOS.init({ duration: 600, easing: 'ease-out', once: true, offset: 60, disable: reduce || window.innerWidth <= 768 });
 }
 
-// Smooth scrolling for anchor links
+// Smooth scrolling for same-page anchors (#section) only
 function initializeSmoothScrolling() {
-    const links = document.querySelectorAll('a[href^="#"]');
-    
-    links.forEach(link => {
-        link.addEventListener('click', function(e) {
+    document.querySelectorAll('a[href^="#"]').forEach(link => {
+        link.addEventListener('click', function (e) {
+            const id = this.getAttribute('href');
+            if (!id || id.length < 2) return;
+            const target = document.querySelector(id);
+            if (!target) return;
             e.preventDefault();
-
-            const targetId = this.getAttribute('href');
-            // Check if targetId is valid (not just '#' or empty)
-            if (targetId && targetId.length > 1) {
-                const targetSection = document.querySelector(targetId);
-
-                if (targetSection) {
-                    const offsetTop = targetSection.offsetTop - 80; // Account for fixed navbar
-
-                    window.scrollTo({
-                        top: offsetTop,
-                        behavior: 'smooth'
-                    });
-                }
-            }
+            window.scrollTo({ top: target.getBoundingClientRect().top + window.scrollY - 80, behavior: 'smooth' });
         });
     });
-    
-    // Scroll indicator functionality
-    const scrollIndicator = document.querySelector('.scroll-indicator');
-    if (scrollIndicator) {
-        scrollIndicator.addEventListener('click', function() {
-            const nextSection = document.querySelector('#about, .gallery-preview, .quick-contact');
-            if (nextSection) {
-                const offsetTop = nextSection.offsetTop - 80;
-                window.scrollTo({
-                    top: offsetTop,
-                    behavior: 'smooth'
-                });
-            }
-        });
-    }
 }
 
-// Contact form functionality
+// Contact form → opens a WhatsApp message (nothing is stored or sent to a server)
 function initializeContactForm() {
     const contactForm = document.getElementById('contactForm');
-    const formSuccess = document.getElementById('formSuccess');
-    
-    if (contactForm) {
-        // Form field animations
-        const formInputs = document.querySelectorAll('.form-input');
-        formInputs.forEach(input => {
-            // Focus/blur events for label animation
-            input.addEventListener('focus', function() {
-                this.parentNode.classList.add('focused');
-            });
-            
-            input.addEventListener('blur', function() {
-                if (this.value === '') {
-                    this.parentNode.classList.remove('focused');
-                }
-            });
-            
-            // Check if input has value on load
-            if (input.value !== '') {
-                input.parentNode.classList.add('focused');
-            }
-        });
-        
-        // Form submission
-        contactForm.addEventListener('submit', function(e) {
-            e.preventDefault();
-            
-            // Get form data
-            const formData = new FormData(this);
-            const formObject = {};
-            
-            for (let [key, value] of formData.entries()) {
-                formObject[key] = value;
-            }
-            
-            // Validate form
-            if (validateContactForm(formObject)) {
-                // Simulate form submission
-                submitContactForm(formObject);
-            }
-        });
-    }
+    if (!contactForm) return;
+
+    contactForm.querySelectorAll('.form-input').forEach(input => {
+        const group = input.parentNode;
+        const sync = () => group.classList.toggle('focused', input.value !== '' || input.tagName === 'SELECT' || document.activeElement === input);
+        input.addEventListener('focus', () => group.classList.add('focused'));
+        input.addEventListener('blur', sync);
+        input.addEventListener('change', sync);
+        sync();
+    });
+
+    contactForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        const data = Object.fromEntries(new FormData(this).entries());
+        if (!validateContactForm(data)) return;
+
+        const biz = (window.CATALOG && window.CATALOG.business) || {};
+        const lines = [
+            `Hello ${biz.name || 'Shri Govindam Nursery and Farms'},`,
+            '',
+            data.message.trim(),
+            '',
+            `Name: ${data.name.trim()}`
+        ];
+        if (data.phone) lines.push(`Phone: ${data.phone.trim()}`);
+        if (data.email) lines.push(`Email: ${data.email.trim()}`);
+        if (data.subject) lines.push(`Subject: ${data.subject}`);
+        lines.push('', 'Thank you.');
+        if (window.SGAnalytics) window.SGAnalytics.event('whatsapp-general', 'Contact form');
+        window.SGWhatsApp.openWhatsApp(biz.whatsappNumber || '918290038052', lines.join('\n'));
+
+        const formSuccess = document.getElementById('formSuccess');
+        if (formSuccess) {
+            formSuccess.classList.add('show');
+            setTimeout(() => formSuccess.classList.remove('show'), 8000);
+        }
+        contactForm.reset();
+    });
 }
 
-// Validate contact form
 function validateContactForm(data) {
-    const requiredFields = ['name', 'email', 'subject', 'message'];
     let isValid = true;
-    
-    // Clear previous error states
-    document.querySelectorAll('.form-group').forEach(group => {
-        group.classList.remove('error');
-    });
-    
-    // Check required fields
-    requiredFields.forEach(field => {
+    document.querySelectorAll('#contactForm .form-group').forEach(group => group.classList.remove('error'));
+    ['name', 'message'].forEach(field => {
         if (!data[field] || data[field].trim() === '') {
             isValid = false;
-            const fieldElement = document.querySelector(`[name="${field}"]`);
-            if (fieldElement) {
-                fieldElement.parentNode.classList.add('error');
-            }
+            const el = document.querySelector(`#contactForm [name="${field}"]`);
+            if (el) el.parentNode.classList.add('error');
         }
     });
-    
-    // Validate email format
-    if (data.email && !isValidEmail(data.email)) {
+    if (data.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email)) {
         isValid = false;
-        const emailElement = document.querySelector('[name="email"]');
-        if (emailElement) {
-            emailElement.parentNode.classList.add('error');
-        }
+        const el = document.querySelector('#contactForm [name="email"]');
+        if (el) el.parentNode.classList.add('error');
     }
-    
-    if (!isValid) {
-        showNotification('Please fill in all required fields correctly.', 'error');
-    }
-    
+    if (!isValid) showNotification('Please enter your name and message (and a valid email if you add one).', 'error');
     return isValid;
 }
 
-// Email validation
-function isValidEmail(email) {
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    return emailRegex.test(email);
-}
-
-// Submit contact form
-function submitContactForm(data) {
-    const submitButton = document.querySelector('.form-submit');
-    const originalText = submitButton.innerHTML;
-    
-    // Show loading state
-    submitButton.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending...';
-    submitButton.disabled = true;
-    
-    // Fire WhatsApp and Email intents
-    try {
-        const phoneForWa = (typeof SITE_CONFIG !== 'undefined' && SITE_CONFIG.whatsapp) ? SITE_CONFIG.whatsapp.number : '918290038052';
-        const emailTo = (typeof SITE_CONFIG !== 'undefined' && SITE_CONFIG.contact) ? SITE_CONFIG.contact.email : 'sgnd1997@gmail.com';
-        const waText = encodeURIComponent(`New Contact Inquiry\nName: ${data.name}\nEmail: ${data.email}\nPhone: ${data.phone || ''}\nSubject: ${data.subject}\nMessage: ${data.message}`);
-        window.open(`https://wa.me/${phoneForWa}?text=${waText}`, '_blank');
-        const mailSubject = encodeURIComponent(`Website Contact: ${data.subject}`);
-        const mailBody = waText;
-        const mailLink = document.createElement('a');
-        mailLink.href = `mailto:${emailTo}?subject=${mailSubject}&body=${mailBody}`;
-        document.body.appendChild(mailLink);
-        mailLink.click();
-        document.body.removeChild(mailLink);
-    } catch(e) { console.error(e); }
-
-    // Simulate API call
-    setTimeout(() => {
-        // Reset button
-        submitButton.innerHTML = originalText;
-        submitButton.disabled = false;
-        
-        // Show success message
-        const formSuccess = document.getElementById('formSuccess');
-        const contactForm = document.getElementById('contactForm');
-        
-        if (formSuccess && contactForm) {
-            contactForm.style.display = 'none';
-            formSuccess.classList.add('show');
-            
-            // Reset form after 5 seconds
-            setTimeout(() => {
-                contactForm.style.display = 'block';
-                formSuccess.classList.remove('show');
-                contactForm.reset();
-                
-                // Reset form field states
-                document.querySelectorAll('.form-group').forEach(group => {
-                    group.classList.remove('focused', 'error');
-                });
-            }, 5000);
-        }
-        
-        showNotification('Message sent successfully! We\'ll get back to you soon.', 'success');
-        
-        // Log form submission (in a real app, this would be sent to a server)
-        console.log('Contact form submitted:', data);
-        
-    }, 2000); // Simulate 2-second API call
-}
-
-// Show notification
+// Small notification used by the contact form and the carbon calculator
 function showNotification(message, type = 'info') {
-    // Create notification element
-    const notification = document.createElement('div');
-    notification.className = `notification notification-${type}`;
-    notification.innerHTML = `
-        <div class="notification-content">
-            <i class="fas fa-${type === 'success' ? 'check-circle' : type === 'error' ? 'exclamation-circle' : 'info-circle'}"></i>
-            <span>${message}</span>
-        </div>
-    `;
-    
-    // Add styles
-    notification.style.cssText = `
-        position: fixed;
-        top: 100px;
-        right: 20px;
-        background: ${type === 'success' ? 'var(--secondary-green)' : type === 'error' ? '#e74c3c' : 'var(--primary-green)'};
-        color: white;
-        padding: 1rem 1.5rem;
-        border-radius: var(--border-radius);
-        box-shadow: 0 4px 15px var(--shadow-medium);
-        z-index: 10000;
-        transform: translateX(100%);
-        transition: var(--transition-smooth);
-        max-width: 300px;
-    `;
-    
-    // Add to DOM
-    document.body.appendChild(notification);
-    
-    // Animate in
-    setTimeout(() => {
-        notification.style.transform = 'translateX(0)';
-    }, 100);
-    
-    // Remove after 5 seconds
-    setTimeout(() => {
-        notification.style.transform = 'translateX(100%)';
-        setTimeout(() => {
-            document.body.removeChild(notification);
-        }, 300);
-    }, 5000);
-}
-
-// Parallax effects
-function initializeParallax() {
-    const heroBackground = document.querySelector('.hero-background');
-    
-    if (heroBackground) {
-        window.addEventListener('scroll', function() {
-            const scrolled = window.pageYOffset;
-            const parallaxSpeed = 0.5;
-            
-            heroBackground.style.transform = `translateY(${scrolled * parallaxSpeed}px)`;
-        });
+    if (window.SGCart && window.SGCart.toast) {
+        const icon = type === 'success' ? 'circle-check' : type === 'error' ? 'circle-exclamation' : 'circle-info';
+        window.SGCart.toast(`<i class="fas fa-${icon}" aria-hidden="true"></i> ${message}`);
+        return;
     }
+    alert(message);
 }
-
-// Additional scroll effects
-function initializeScrollEffects() {
-    // Add fade-in animation to elements when they come into view
-    const observerOptions = {
-        threshold: 0.1,
-        rootMargin: '0px 0px -50px 0px'
-    };
-    
-    const observer = new IntersectionObserver(function(entries) {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                entry.target.classList.add('animate-in');
-            }
-        });
-    }, observerOptions);
-    
-    // Observe elements for animation
-    const animateElements = document.querySelectorAll('.preview-card, .gallery-card, .contact-detail');
-    animateElements.forEach(el => {
-        observer.observe(el);
-    });
-}
-
-// Download brochure functionality
-function downloadBrochure() {
-    // Direct download of brochure PDF
-    const link = document.createElement('a');
-    link.href = 'assets/brochure.pdf';
-    link.download = 'Govindam_Nursery_Brochure.pdf';
-    link.target = '_blank'; // Open in new tab as fallback
-
-    // Append to body, click, and remove
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
-
-    // Show success notification
-    showNotification('Brochure PDF downloaded successfully!', 'success');
-}
-
-
-
-
-
-
-
-// Utility functions
-function debounce(func, wait) {
-    let timeout;
-    return function executedFunction(...args) {
-        const later = () => {
-            clearTimeout(timeout);
-            func(...args);
-        };
-        clearTimeout(timeout);
-        timeout = setTimeout(later, wait);
-    };
-}
-
-// Performance optimization
-window.addEventListener('scroll', debounce(function() {
-    // Debounced scroll events
-    updateActiveNavLink();
-}, 10));
-
-// Error handling
-window.addEventListener('error', function(e) {
-    console.error('JavaScript Error:', e.error);
-});
-
-// Page visibility API for performance
-document.addEventListener('visibilitychange', function() {
-    if (document.hidden) {
-        // Pause animations when page is not visible
-        document.body.classList.add('page-hidden');
-    } else {
-        // Resume animations when page becomes visible
-        document.body.classList.remove('page-hidden');
-    }
-});

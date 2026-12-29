@@ -106,20 +106,20 @@ function buildCertificate({ eligible, customerName, plant, count, yearly }) {
     const today = new Date();
     const dateStr = today.toLocaleDateString('en-IN', { year: 'numeric', month: 'long', day: 'numeric' });
     const certId = 'GN-' + today.getFullYear() + '-' + Math.random().toString(36).slice(2, 8).toUpperCase();
-    const line2 = eligible ? 'This certificate acknowledges your contribution to carbon sequestration.' : 'Verification pending: complete an inquiry/purchase to validate.';
+    const line2 = 'CO₂ figures are approximate estimates for mature trees and are not certified carbon credits.';
 
     body.innerHTML = `
         <p class="cert-line">This is to certify that</p>
         <h3 class="cert-name">${customerName || 'Customer'}</h3>
         <p class="cert-line">has planted/pledged</p>
         <h4 class="cert-count">${count} ${plant} plant(s)</h4>
-        <p class="cert-line">Estimated yearly carbon offset:</p>
+        <p class="cert-line">Estimated yearly CO₂ absorption (approximate):</p>
         <div class="cert-offset">~ ${yearly} kg CO₂ / year</div>
         <p class="cert-small">${line2}</p>
         <div class="cert-meta">
             <span>Certificate ID: ${certId}</span>
             <span>Date: ${dateStr}</span>
-            <span>Status: ${eligible ? 'Verified' : 'Pending'}</span>
+            <span>Status: ${eligible ? 'Plantation recorded' : 'Estimate only'}</span>
         </div>
     `;
 

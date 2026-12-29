@@ -1,0 +1,49 @@
+{
+  "id": "medicinal-herbs-collection",
+  "slug": "medicinal-herbs-collection",
+  "name": "Medicinal Herbs Collection",
+  "localName": "",
+  "category": "combo-packages",
+  "alsoIn": [],
+  "variety": "",
+  "description": "Traditional native trees that support biodiversity and home wellness.",
+  "price": 4299,
+  "priceUnit": "per package",
+  "originalPrice": null,
+  "images": [],
+  "availability": null,
+  "featured": false,
+  "published": true,
+  "specifications": {
+    "plantHeight": null,
+    "plantAge": null,
+    "potSize": null,
+    "sunlight": "",
+    "watering": "",
+    "growingConditions": ""
+  },
+  "includes": [
+    "Arjun",
+    "Parijat",
+    "Kachnar",
+    "Amaltas",
+    "Anjeer",
+    "Bel Patra",
+    "Aonla",
+    "Phalsa",
+    "Jamun"
+  ],
+  "plantCount": 15,
+  "co2EstimateKgPerYear": 280,
+  "note": "",
+  "deliveryOptions": [
+    "jaipur",
+    "pickup",
+    "other"
+  ],
+  "keywords": [
+    "medicinal trees",
+    "native trees pack"
+  ],
+  "seller": "sgnf"
+}

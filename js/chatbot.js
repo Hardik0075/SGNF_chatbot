@@ -3,7 +3,7 @@
  * Shri Govindam Nursery and Farms
  *
  * Connects to the Cloudflare Worker Gemini proxy backend when available,
- * and gracefully falls back to the embedded verified knowledge base when offline or rate-limited.
+ * and gracefully falls back to the embedded knowledge base when offline or rate-limited.
  * Never invents prices or stock availability. Always provides WhatsApp click-to-chat handoff.
  */
 
@@ -29,7 +29,7 @@ class GovindamChatbot {
             BelPatra: { category: 'Sacred & Medicinal', carbon: 18, sunlight: 'Full sun', care: 'Very low water, drought resilient', benefits: 'Sacred to Lord Shiva, cooling digestive properties' },
             Moringa: { category: 'Medicinal', carbon: 18, sunlight: 'Full sun', care: 'Well-draining soil, minimal water, fast growing', benefits: 'Superfood drumstick tree rich in iron and protein' },
             AloeVera: { category: 'Medicinal', carbon: 6, sunlight: 'Bright indirect light', care: 'Water once every 2 weeks, cactus potting mix', benefits: 'Skin soothing, digestive benefits, minimal care' },
-            MoneyPlant: { category: 'Decorative & Indoor', carbon: 12, sunlight: 'Bright indirect light', care: 'Moderate watering once a week, easy water propagation', benefits: 'NASA air purifier, aesthetic indoor creeper' },
+            MoneyPlant: { category: 'Decorative & Indoor', carbon: 12, sunlight: 'Bright indirect light', care: 'Moderate watering once a week, easy water propagation', benefits: 'Easy trailing indoor creeper, grows in soil or water' },
             Ficus: { category: 'Decorative & Indoor', carbon: 23, sunlight: 'Bright indirect light', care: 'Let top inch dry between watering', benefits: 'Statement indoor foliage, strong air purification' },
             SnakePlant: { category: 'Decorative & Indoor', carbon: 8, sunlight: 'Any light condition', care: 'Water once every 2-3 weeks, hates overwatering', benefits: 'Releases oxygen at night, virtually indestructible' },
             Sagwan: { category: 'Timber', carbon: 30, sunlight: 'Full sun', care: 'Deep well-drained fertile soil', benefits: 'Highest value commercial timber, champion carbon absorber (~30 kg/yr)' },
@@ -213,8 +213,8 @@ class GovindamChatbot {
             I am your virtual assistant. Ask me anything about:
             <br>• Fruit trees, care & watering
             <br>• Medicinal & indoor air-purifying plants
-            <br>• Carbon absorption & certified packages
-            <br>• Nursery location (Dhodhsar, Jaipur - Open 24/7)
+            <br>• Tree plantation & combo packages
+            <br>• Nursery location (Dhodhsar, Jaipur – 8 AM–8 PM daily; calls & WhatsApp 24×7)
             <br><br>How can I help you green your space today?
         `;
         this.addMessage(welcome, false, false);
@@ -355,9 +355,9 @@ class GovindamChatbot {
                 html: `👋 <strong>Hello! Welcome to Shri Govindam Nursery and Farms!</strong><br><br>
                 I am your virtual gardening & plant assistant 🌱. I can help you with:
                 <br>• <strong>Fruit Trees & Plant Care:</strong> Sunlight, soil, watering guides
-                <br>• <strong>Carbon Offsetting:</strong> High-absorption trees & certified combos
+                <br>• <strong>Carbon Offsetting:</strong> High-absorption trees & plantation combos
                 <br>• <strong>Medicinal & Indoor Plants:</strong> Neem, Tulsi, Snake Plant
-                <br>• <strong>Nursery Timings & Location:</strong> Dhodhsar, Jaipur (Open 24/7)
+                <br>• <strong>Nursery Timings & Location:</strong> Dhodhsar, Jaipur (8 AM–8 PM daily; calls & WhatsApp 24×7)
                 <br><br>What would you like to explore today?`,
                 text: "Hello! Welcome to Shri Govindam Nursery. How can I help you green your space today?",
                 showWhatsApp: false,
@@ -370,7 +370,7 @@ class GovindamChatbot {
             return {
                 html: `💰 <strong>Plant Pricing at Govindam Nursery:</strong><br><br>
                 Individual plant prices depend on sapling age, height, and bag size.<br>
-                For verified current rates, stock availability, and bulk wholesale discounts, please chat directly with our nursery team on WhatsApp (${phone}).`,
+                For confirmed current rates, stock availability, and bulk wholesale discounts, please chat directly with our nursery team on WhatsApp (${phone}).`,
                 text: `Individual plant prices depend on age and bag size. Please check via WhatsApp at ${phone}.`,
                 showWhatsApp: true,
                 isSpecific: true
@@ -382,7 +382,7 @@ class GovindamChatbot {
             return {
                 html: `🌿 <strong>Plant Availability & Orders:</strong><br><br>
                 We have over 500+ plant varieties ready at our nursery in Dhodhsar, Jaipur!<br>
-                To confirm today's live nursery stock or arrange delivery, please message us on WhatsApp with your required plants.`,
+                To confirm today's live nursery stock, delivery or pickup, please message us on WhatsApp with your required plants.`,
                 text: "To confirm stock or order, message us on WhatsApp.",
                 showWhatsApp: true,
                 isSpecific: true
@@ -392,16 +392,16 @@ class GovindamChatbot {
         // 4. Carbon Offset & CO2 Sequestration queries
         if (q.includes('carbon') || q.includes('co2') || q.includes('offset') || q.includes('absorption') || q.includes('footprint') || q.includes('global warming')) {
             return {
-                html: `🌍 <strong>Verified Carbon Offsetting at Govindam:</strong><br><br>
-                Plants absorb atmospheric carbon dioxide through natural sequestration. Top carbon absorbers:<br>
+                html: `🌍 <strong>Tree Plantation & Estimated CO₂ Absorption:</strong><br><br>
+                Plants absorb atmospheric carbon dioxide through natural sequestration. Approximate yearly absorption for mature trees:<br>
                 • <strong>Sagwan / Teak:</strong> ~30 kg CO₂ / year (Top timber sink)<br>
                 • <strong>Neem:</strong> ~26 kg CO₂ / year (Native Rajasthan champion)<br>
                 • <strong>Poplar:</strong> ~25 kg CO₂ / year (Rapid agroforestry)<br>
                 • <strong>Jamun:</strong> ~24 kg CO₂ / year (Dense foliage)<br>
                 • <strong>Mango:</strong> ~22 kg CO₂ / year (Fruit + High canopy)<br>
                 • <strong>Guava:</strong> ~20 kg CO₂ / year (Hardy drought resilient)<br><br>
-                <em>Every curated package includes an official Carbon Offset Certificate!</em>`,
-                text: "Top carbon absorbers: Sagwan (30 kg/yr), Neem (26 kg/yr), Jamun (24 kg/yr), Mango (22 kg/yr). Check our Packages for certified carbon combos.",
+                <em>Figures are estimates. A Plantation Certificate is available on request for plantation orders.</em>`,
+                text: "Top carbon absorbers: Sagwan (30 kg/yr), Neem (26 kg/yr), Jamun (24 kg/yr), Mango (22 kg/yr). Estimates only. Ask us about plantation drives and a Plantation Certificate.",
                 showWhatsApp: true,
                 isSpecific: true
             };
@@ -410,13 +410,13 @@ class GovindamChatbot {
         // 5. Package / Combo deals check
         if (q.includes('package') || q.includes('combo') || q.includes('deal') || q.includes('offer')) {
             return {
-                html: `🎁 <strong>Curated Plant Packages & Carbon Offsets:</strong><br><br>
+                html: `🎁 <strong>Curated Plant Packages:</strong><br><br>
                 • <strong>Fruit Lovers Combo:</strong> 10 fruit trees (Mango, Guava, Sitafal, Pomegranate) - ₹3,499 (Offsets ~210 kg CO₂/yr)<br>
                 • <strong>Mini Orchard Starter:</strong> 15 fruit trees with 9 species - ₹4,699 (Offsets ~300 kg CO₂/yr)<br>
-                • <strong>Air Purifier Pack:</strong> 12 NASA-proven plants - ₹3,999 (Offsets ~120 kg CO₂/yr)<br>
+                • <strong>Air Purifier Pack:</strong> 12 indoor plants from NASA Clean Air Study species - ₹3,999 (Offsets ~120 kg CO₂/yr)<br>
                 • <strong>Fast-Growing Green Wall:</strong> 20 rapid trees - ₹3,999 (Offsets ~460 kg CO₂/yr)<br>
                 • <strong>Sacred & Medicinal Garden:</strong> 10 Ayurvedic plants - ₹3,799 (Offsets ~190 kg CO₂/yr)<br><br>
-                <em>Visit our Packages page for all 9 curated combos with certificates!</em>`,
+                <em>Visit our Packages page for all 9 combos. CO₂ figures are estimates.</em>`,
                 text: "Our packages include Fruit Lovers (₹3,499), Mini Orchard (₹4,699), Air Purifier (₹3,999), and Fast-Growing Green Wall (₹3,999).",
                 showWhatsApp: true,
                 isSpecific: true
@@ -558,11 +558,11 @@ class GovindamChatbot {
             return {
                 html: `📍 <strong>Shri Govindam Nursery and Farms:</strong><br><br>
                 • <strong>Address:</strong> Dhodhsar, Jaipur, Rajasthan 303712<br>
-                • <strong>Timings:</strong> Open Daily 24 x 7<br>
+                • <strong>Timings:</strong> Sales 8 AM–8 PM daily; calls & WhatsApp 24×7<br>
                 • <strong>Phone & WhatsApp:</strong> ${phone}<br>
                 • <strong>Email:</strong> sgnd1997@gmail.com<br><br>
-                <em>Visit us anytime or tap below to message directly on WhatsApp!</em>`,
-                text: `We are located at Dhodhsar, Jaipur, Rajasthan 303712. Open 24/7. Phone & WhatsApp: ${phone}.`,
+                <em>Visit us between 8 AM and 8 PM, or tap below to message directly on WhatsApp!</em>`,
+                text: `We are located at Dhodhsar, Jaipur, Rajasthan 303712. Open for sales 8 AM–8 PM daily; calls & WhatsApp 24×7. Phone & WhatsApp: ${phone}.`,
                 showWhatsApp: true,
                 isSpecific: true
             };

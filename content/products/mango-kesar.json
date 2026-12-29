@@ -1,0 +1,45 @@
+{
+  "id": "mango-kesar",
+  "slug": "mango-kesar",
+  "name": "Mango Plant",
+  "localName": "Aam",
+  "category": "fruit-plants",
+  "alsoIn": [
+    "outdoor-plants"
+  ],
+  "variety": "Kesar",
+  "description": "Kesar mango plant for home gardens, farms and orchards. Stake the sapling when young and protect it from winter frost in the early years.",
+  "price": null,
+  "priceUnit": "per plant",
+  "originalPrice": null,
+  "images": [],
+  "availability": null,
+  "featured": false,
+  "published": true,
+  "specifications": {
+    "plantHeight": null,
+    "plantAge": null,
+    "potSize": null,
+    "sunlight": "Full sun (6-8 hours daily)",
+    "watering": "Regular watering when young, drought tolerant when mature",
+    "growingConditions": "Deep, well-draining rich loam soil"
+  },
+  "includes": [],
+  "plantCount": null,
+  "co2EstimateKgPerYear": null,
+  "note": "",
+  "deliveryOptions": [
+    "jaipur",
+    "pickup",
+    "other"
+  ],
+  "keywords": [
+    "mango",
+    "aam",
+    "aam ka paudha",
+    "fruit plant",
+    "grafted mango",
+    "kesar"
+  ],
+  "seller": "sgnf"
+}

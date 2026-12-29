@@ -4,7 +4,7 @@
     "location": "Dhodhsar, Jaipur, Rajasthan 303712, India",
     "coordinates": "26.9124, 75.7873",
     "establishedYear": 1997,
-    "experience": "Over 25+ years of horticultural experience",
+    "experience": "Growing plants at Dhodhsar, Jaipur since 1997",
     "tagline": "Bringing Green to Life - One Tree at a Time!",
     "website": "https://shrigovindamnurseryandfarms.netlify.app/",
     "contact": {
@@ -12,16 +12,16 @@
       "whatsapp": "+91 82900 38052",
       "whatsappUrl": "https://wa.me/918290038052",
       "email": "sgnd1997@gmail.com",
-      "hours": "Daily 24 x 7"
+      "hours": "Sales 8:00 AM - 8:00 PM daily; calls and WhatsApp support 24x7"
     },
     "services": [
       "Premium Fruit Trees and Orchard Setup",
       "Medicinal & Ayurvedic Plant Consultation",
       "Decorative & Landscape Plants",
-      "Carbon Offset Certification",
+      "Plantation Certificate (estimated CO2)",
       "Soil Quality Testing & Pre-Planting Assessment",
       "Bulk Commercial Orchard Plantations",
-      "Home Delivery in Jaipur Region (selected plants)"
+      "Delivery to nearby areas and easy pickup from the nursery on NH-52, Dhodhsar"
     ]
   },
   "categories": {
@@ -157,7 +157,7 @@
       ]
     },
     "Decorative & Indoor Plants": {
-      "description": "Aesthetic ornamental plants, foliage, and NASA-recognized air-purifying plants for homes, patios, and offices.",
+      "description": "Aesthetic ornamental plants, foliage, and air-purifying plants (several featured in NASA's 1989 Clean Air Study) for homes, patios, and offices.",
       "plants": [
         {
           "name": "Money Plant (Epipremnum aureum)",
@@ -189,7 +189,7 @@
           "watering": "Low watering every 2-3 weeks",
           "soil": "Gritty, fast-draining soil",
           "carbonAbsorptionKgPerYear": 8,
-          "benefits": "Releases oxygen at night, virtually indestructible, NASA air purifier."
+          "benefits": "Releases oxygen at night, very hardy, featured in NASA's 1989 Clean Air Study."
         }
       ]
     },
@@ -244,7 +244,7 @@
       "priceINR": 3999,
       "totalPlants": 12,
       "plants": ["Spider Plant", "Bamboo Palm", "English Ivy", "Dracaena", "Philodendron", "Boston Fern", "Peace Lily", "Snake Plant"],
-      "description": "Scientifically proven NASA air-purifying indoor plants removing toxins and improving oxygen."
+      "description": "Indoor plants from the species featured in NASA's 1989 Clean Air Study."
     },
     {
       "id": "holy_garden_combo",
@@ -266,19 +266,19 @@
   "frequentlyAskedQuestions": [
     {
       "question": "Where is Shri Govindam Nursery located?",
-      "answer": "We are located at Dhodhsar, Jaipur, Rajasthan 303712, India. Visitors are welcome anytime as we are open 24x7."
+      "answer": "We are located at Dhodhsar, Jaipur, Rajasthan 303712, India. The nursery is open for sales 8 AM to 8 PM daily; calls and WhatsApp are answered 24x7."
     },
     {
       "question": "Do you provide plant home delivery in Jaipur?",
-      "answer": "Yes, we provide home delivery for selected plants across Jaipur. For bulk or large tree transportation, please contact us on WhatsApp (+91 82900 38052) for arrangements."
+      "answer": "Yes, we deliver to nearby areas. Delivery charges depend on distance and order size and are confirmed on WhatsApp (+91 82900 38052). Pickup is easy too: the nursery is right on NH-52 at Dhodhsar, Jaipur (8 AM to 8 PM). For farther locations, message us and we will suggest the best option."
     },
     {
       "question": "How do I check exact plant prices and current stock?",
-      "answer": "Individual plant prices depend on sapling age, height, and bag size. Please message our nursery team on WhatsApp (+91 82900 38052) with your plant list for verified current prices and availability."
+      "answer": "Individual plant prices depend on sapling age, height, and bag size. Please message our nursery team on WhatsApp (+91 82900 38052) with your plant list for confirmed current prices and availability."
     },
     {
       "question": "What is the Carbon Offset Certificate?",
-      "answer": "Our Carbon Offset program scientifically calculates the annual CO2 absorbed by the trees you plant. You can calculate your offset on our Carbon page and generate a branded certificate upon verified order confirmation."
+      "answer": "Our Tree Plantation page estimates the approximate annual CO2 absorbed by the trees you plant. For plantation orders we can issue a Plantation Certificate showing the estimated figure; it is not a certified carbon credit."
     },
     {
       "question": "Do you test soil before planting?",
@@ -288,7 +288,7 @@
   "botRules": {
     "pricingPolicy": "Never guess or invent prices for individual plants. Direct the customer to WhatsApp (+91 82900 38052) for real-time rates and bulk discounts.",
     "availabilityPolicy": "Never guarantee real-time stock without WhatsApp confirmation.",
-    "deliveryPolicy": "Home delivery is available in Jaipur for selected plants; commercial delivery is coordinated via WhatsApp."
+    "deliveryPolicy": "Delivery to nearby areas (charges confirmed on WhatsApp) and easy pickup from the nursery on NH-52 at Dhodhsar. Never promise free delivery or a delivery date; for farther locations ask the customer to message on WhatsApp."
   }
 }
 

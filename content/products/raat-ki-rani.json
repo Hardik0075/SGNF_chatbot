@@ -1,0 +1,42 @@
+{
+  "id": "raat-ki-rani",
+  "slug": "raat-ki-rani",
+  "name": "Raat Ki Rani Plant",
+  "localName": "Night Blooming Jasmine",
+  "category": "flowering-plants",
+  "alsoIn": [],
+  "variety": "",
+  "description": "Raat ki rani (ratrani), known for its strongly fragrant night flowers.",
+  "price": null,
+  "priceUnit": "per plant",
+  "originalPrice": null,
+  "images": [],
+  "availability": null,
+  "featured": false,
+  "published": true,
+  "specifications": {
+    "plantHeight": null,
+    "plantAge": null,
+    "potSize": null,
+    "sunlight": "Partial shade to full sun",
+    "watering": "Moderate watering, well-draining soil",
+    "growingConditions": ""
+  },
+  "includes": [],
+  "plantCount": null,
+  "co2EstimateKgPerYear": null,
+  "note": "",
+  "deliveryOptions": [
+    "jaipur",
+    "pickup",
+    "other"
+  ],
+  "keywords": [
+    "raat ki rani",
+    "ratrani",
+    "night jasmine",
+    "flowering plant",
+    "fragrant"
+  ],
+  "seller": "sgnf"
+}

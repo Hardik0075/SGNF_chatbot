@@ -1,0 +1,47 @@
+{
+  "id": "commercial-agro-orchard",
+  "slug": "commercial-agro-orchard",
+  "name": "Commercial Agro-Carbon Orchard",
+  "localName": "",
+  "category": "combo-packages",
+  "alsoIn": [],
+  "variety": "",
+  "description": "Large-scale high-density commercial orchard package with planting guidance.",
+  "price": 1125000,
+  "priceUnit": "per package",
+  "originalPrice": null,
+  "images": [],
+  "availability": null,
+  "featured": false,
+  "published": true,
+  "specifications": {
+    "plantHeight": null,
+    "plantAge": null,
+    "potSize": null,
+    "sunlight": "",
+    "watering": "",
+    "growingConditions": ""
+  },
+  "includes": [
+    "Aonla Chakaiya",
+    "Mango Amrapali",
+    "Chikoo Kalipatti",
+    "Lemon Kagzi",
+    "Mosambi New Seller"
+  ],
+  "plantCount": 500,
+  "co2EstimateKgPerYear": 10500,
+  "note": "Minimum 500 plants. Includes 3-year guidance, agronomy setup and soil assessment.",
+  "deliveryOptions": [
+    "jaipur",
+    "pickup",
+    "other"
+  ],
+  "keywords": [
+    "commercial orchard",
+    "bulk plants",
+    "orchard plantation",
+    "farm plantation"
+  ],
+  "seller": "sgnf"
+}

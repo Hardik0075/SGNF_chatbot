@@ -1,0 +1,116 @@
+{
+  "categories": [
+    {
+      "slug": "fruit-plants",
+      "name": "Fruit Plants",
+      "icon": "fa-apple-whole",
+      "image": "/assets/img/1000028576-800.jpg",
+      "description": "Grafted and desi fruit plants for home gardens, farms and orchards.",
+      "intro": "Buy fruit plants in Jaipur from our nursery at Dhodhsar: mango (aam), guava (amrood), lemon (nimbu), pomegranate (anaar), amla, chikoo, sitafal and jamun varieties suited to Rajasthan's climate. Send your list on WhatsApp for current prices and availability."
+    },
+    {
+      "slug": "flowering-plants",
+      "name": "Flowering Plants",
+      "icon": "fa-fan",
+      "image": "",
+      "description": "Fragrant and colourful flowering plants for gardens, balconies and worship.",
+      "intro": "Flowering plants in Jaipur: rose (gulab), mogra, raat ki rani, bougainvillea, champa and more for gardens, terraces and temples."
+    },
+    {
+      "slug": "indoor-plants",
+      "name": "Indoor Plants",
+      "icon": "fa-couch",
+      "image": "/assets/img/1000028079-800.jpg",
+      "description": "Easy-care indoor plants for homes and offices.",
+      "intro": "Indoor plants in Jaipur for homes and offices: snake plant, money plant, areca palm and ficus. Several of these were featured in NASA's 1989 Clean Air Study on indoor plants."
+    },
+    {
+      "slug": "outdoor-plants",
+      "name": "Outdoor Plants",
+      "icon": "fa-sun",
+      "image": "/assets/img/1000028077-800.jpg",
+      "description": "Hardy outdoor plants and trees for lawns, boundaries and farms.",
+      "intro": "Outdoor plants and trees in Jaipur for lawns, boundaries, farmhouses and open spaces."
+    },
+    {
+      "slug": "medicinal-plants",
+      "name": "Medicinal Plants",
+      "icon": "fa-spa",
+      "image": "/assets/img/1000028564-800.jpg",
+      "description": "Traditional Ayurvedic and sacred plants: tulsi, neem, aloe vera and more.",
+      "intro": "Medicinal plants in Jaipur: tulsi, neem, arjun, bel patra, moringa (sahjan) and aloe vera, traditional plants for home gardens and temples."
+    },
+    {
+      "slug": "decorative-plants",
+      "name": "Decorative Plants",
+      "icon": "fa-seedling",
+      "image": "/assets/img/1000028073-800.jpg",
+      "description": "Ornamental plants for landscaping, villas and gardens.",
+      "intro": "Decorative and ornamental plants in Jaipur for villas, gardens, offices and landscaping projects."
+    },
+    {
+      "slug": "vegetable-plants",
+      "name": "Vegetable Plants",
+      "icon": "fa-carrot",
+      "image": "",
+      "description": "Vegetable seedlings for kitchen and terrace gardens.",
+      "intro": "Vegetable plants and seedlings for kitchen gardens and terrace gardens in Jaipur."
+    },
+    {
+      "slug": "timber-shade-trees",
+      "name": "Timber & Shade Trees",
+      "icon": "fa-tree",
+      "image": "/assets/img/1000028072-800.jpg",
+      "description": "Teak, poplar, silver oak and other fast-growing trees for farms and boundaries.",
+      "intro": "Timber and shade trees in Jaipur: sagwan (teak), poplar, eucalyptus and silver oak for farms, boundaries, agroforestry and plantation drives."
+    },
+    {
+      "slug": "seeds",
+      "name": "Seeds",
+      "icon": "fa-wheat-awn",
+      "image": "",
+      "description": "Seeds for flowers, vegetables and herbs.",
+      "intro": "Seeds for flowers, vegetables and herbs."
+    },
+    {
+      "slug": "pots-planters",
+      "name": "Pots & Planters",
+      "icon": "fa-jar",
+      "image": "",
+      "description": "Pots and planters for indoor and outdoor plants.",
+      "intro": "Pots and planters for indoor and outdoor plants."
+    },
+    {
+      "slug": "soil-fertilisers",
+      "name": "Soil, Compost & Fertilisers",
+      "icon": "fa-mound",
+      "image": "",
+      "description": "Potting mix, compost and plant nutrition.",
+      "intro": "Potting soil, compost, vermicompost and fertilisers for healthy plants."
+    },
+    {
+      "slug": "gardening-accessories",
+      "name": "Gardening Tools & Accessories",
+      "icon": "fa-trowel",
+      "image": "",
+      "description": "Tools and accessories for everyday gardening.",
+      "intro": "Gardening tools and accessories for home gardeners and farms."
+    },
+    {
+      "slug": "combo-packages",
+      "name": "Combo Packages",
+      "icon": "fa-boxes-stacked",
+      "image": "",
+      "description": "Ready-made plant combos for orchards, gardens, gifting and plantation drives.",
+      "intro": "Plant combo packs and gift plants in Jaipur: fruit orchards, medicinal gardens, flowering gardens, indoor plant packs and large plantation packages."
+    },
+    {
+      "slug": "garden-services",
+      "name": "Garden Services",
+      "icon": "fa-person-digging",
+      "image": "/assets/img/1000028570-800.jpg",
+      "description": "Orchard setup, garden setup, plantation drives and soil assessment.",
+      "intro": "Garden and plantation services from Shri Govindam Nursery: orchard setup, garden setup, tree and CSR plantation drives, soil assessment and plant consultation in and around Jaipur."
+    }
+  ]
+}

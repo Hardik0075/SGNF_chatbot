@@ -1,0 +1,41 @@
+{
+  "id": "tree-csr-plantation",
+  "slug": "tree-csr-plantation",
+  "name": "Tree & CSR Plantation Drives",
+  "localName": "",
+  "category": "garden-services",
+  "alsoIn": [],
+  "variety": "",
+  "description": "Tree plantation for homes, farms, schools and corporate CSR drives, with a Plantation Certificate showing estimated CO₂ absorption.",
+  "price": null,
+  "priceUnit": "per enquiry",
+  "originalPrice": null,
+  "images": [],
+  "availability": null,
+  "featured": false,
+  "published": true,
+  "specifications": {
+    "plantHeight": null,
+    "plantAge": null,
+    "potSize": null,
+    "sunlight": "",
+    "watering": "",
+    "growingConditions": ""
+  },
+  "includes": [],
+  "plantCount": null,
+  "co2EstimateKgPerYear": null,
+  "note": "",
+  "deliveryOptions": [
+    "jaipur",
+    "other"
+  ],
+  "keywords": [
+    "csr plantation",
+    "tree plantation",
+    "plantation drive",
+    "carbon offset trees",
+    "plantation certificate"
+  ],
+  "seller": "sgnf"
+}

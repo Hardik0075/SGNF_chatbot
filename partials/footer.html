@@ -1,0 +1,102 @@
+<footer class="footer">
+    <div class="container">
+        <div class="footer-content">
+            <div class="footer-section">
+                <a class="footer-logo" href="/">
+                    <img src="/assets/logo.svg" alt="" width="40" height="40">
+                    <span>{{name}}</span>
+                </a>
+                <p>Plant nursery in Jaipur for fruit plants, flowering plants, indoor plants, medicinal plants and gardening essentials. {{sinceText}} Order on WhatsApp.</p>
+                <div class="social-links">
+                    <a href="https://wa.me/{{wa}}" class="social-link" target="_blank" rel="noopener" aria-label="WhatsApp"><i class="fab fa-whatsapp" aria-hidden="true"></i></a>
+                    <a href="{{instagram}}" class="social-link" target="_blank" rel="noopener" aria-label="Instagram"><i class="fab fa-instagram" aria-hidden="true"></i></a>
+                    <a href="{{facebook}}" class="social-link" target="_blank" rel="noopener" aria-label="Facebook"><i class="fab fa-facebook-f" aria-hidden="true"></i></a>
+                    <a href="{{twitter}}" class="social-link" target="_blank" rel="noopener" aria-label="X (Twitter)"><i class="fab fa-twitter" aria-hidden="true"></i></a>
+                </div>
+            </div>
+            <div class="footer-section">
+                <h4>Shop</h4>
+                <ul class="footer-links">
+                    <li><a href="/shop.html">All Plants &amp; Products</a></li>
+                    <li><a href="/category/fruit-plants/">Fruit Plants</a></li>
+                    <li><a href="/category/flowering-plants/">Flowering Plants</a></li>
+                    <li><a href="/category/indoor-plants/">Indoor Plants</a></li>
+                    <li><a href="/category/medicinal-plants/">Medicinal Plants</a></li>
+                    <li><a href="/packages.html">Combo Packages</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>More</h4>
+                <ul class="footer-links">
+                    <li><a href="/cart.html">Your Enquiry Cart</a></li>
+                    <li><a href="/category/garden-services/">Garden &amp; Plantation Services</a></li>
+                    <li><a href="/carbon.html">Tree Plantation &amp; CO₂ Estimate</a></li>
+                    <li><a href="/gallery.html">Gallery</a></li>
+                    <li><a href="/contact.html">Contact &amp; Location</a></li>
+                    <li><a href="/#faq">FAQ</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Visit or Call</h4>
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <i class="fas fa-map-marker-alt" aria-hidden="true"></i>
+                        <span><a href="{{mapsUrl}}" target="_blank" rel="noopener">{{addressFooter}}</a></span>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-phone" aria-hidden="true"></i>
+                        <span><a href="tel:{{phoneRaw}}">{{phone}}</a></span>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-clock" aria-hidden="true"></i>
+                        <span>{{hoursSales}}<br>{{hoursSupport}}</span>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-envelope" aria-hidden="true"></i>
+                        <span><a href="mailto:{{email}}">{{email}}</a></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>Prices and availability are subject to confirmation by {{name}}. {{deliveryNote}}</p>
+            <p>&copy; {{year}} {{name}}. All rights reserved.</p>
+        </div>
+    </div>
+</footer>
+
+<div class="mobile-action-bar" aria-label="Quick actions">
+    <button type="button" class="mab-btn mab-cart" data-cart-open>
+        <i class="fas fa-basket-shopping" aria-hidden="true"></i> Enquiry <span class="mab-count" data-cart-count hidden>0</span>
+    </button>
+    <a class="mab-btn mab-wa" href="https://wa.me/{{wa}}" data-wa-general target="_blank" rel="noopener">
+        <i class="fab fa-whatsapp" aria-hidden="true"></i> WhatsApp
+    </a>
+</div>
+
+<div class="cart-drawer" id="cartDrawer" hidden>
+    <div class="cart-drawer-backdrop" data-cart-close></div>
+    <aside class="cart-drawer-panel" role="dialog" aria-modal="true" aria-labelledby="cartDrawerTitle">
+        <header class="cart-drawer-head">
+            <h2 id="cartDrawerTitle">Your Enquiry</h2>
+            <button type="button" class="cart-drawer-close" data-cart-close aria-label="Close enquiry cart"><i class="fas fa-xmark" aria-hidden="true"></i></button>
+        </header>
+        <div class="cart-drawer-body" data-cart-mini></div>
+        <footer class="cart-drawer-foot">
+            <p class="cart-disclaimer">Prices and availability are subject to confirmation by {{name}}.</p>
+            <a href="/cart.html" class="btn btn-primary btn-block">Review &amp; Send on WhatsApp</a>
+            <button type="button" class="btn btn-secondary btn-block" data-cart-close>Continue Shopping</button>
+        </footer>
+    </aside>
+</div>
+
+<div class="toast" id="siteToast" role="status" aria-live="polite" hidden></div>
+
+<script src="/js/generated/catalog.js"></script>
+<script src="/js/config.js"></script>
+<script src="/js/catalog-utils.js"></script>
+<script src="/js/whatsapp.js"></script>
+<script src="/js/cart.js"></script>
+<script src="/js/analytics.js"></script>
+<script src="/js/main.js"></script>
+<script src="/js/chatbot.js" defer></script>

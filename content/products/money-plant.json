@@ -1,0 +1,42 @@
+{
+  "id": "money-plant",
+  "slug": "money-plant",
+  "name": "Money Plant",
+  "localName": "Pothos",
+  "category": "indoor-plants",
+  "alsoIn": [
+    "decorative-plants"
+  ],
+  "variety": "",
+  "description": "Money plant (Epipremnum aureum), an easy trailing plant for shelves, walls and water bottles.",
+  "price": null,
+  "priceUnit": "per plant",
+  "originalPrice": null,
+  "images": [],
+  "availability": null,
+  "featured": false,
+  "published": true,
+  "specifications": {
+    "plantHeight": null,
+    "plantAge": null,
+    "potSize": null,
+    "sunlight": "Indirect bright light, tolerates low light",
+    "watering": "Moderate watering once a week",
+    "growingConditions": "Rich, well-aerated potting soil or a water container"
+  },
+  "includes": [],
+  "plantCount": null,
+  "co2EstimateKgPerYear": null,
+  "note": "",
+  "deliveryOptions": [
+    "jaipur",
+    "pickup",
+    "other"
+  ],
+  "keywords": [
+    "money plant",
+    "pothos",
+    "indoor plant"
+  ],
+  "seller": "sgnf"
+}

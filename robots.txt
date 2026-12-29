@@ -1,44 +1,16 @@
-# ==============================================================================
-# Shri Govindam Nursery and Farms - robots.txt
-# Domain: https://shrigovindamnurseryandfarms.netlify.app/
-# ==============================================================================
+# Shri Govindam Nursery and Farms – robots.txt
+# Search engines and AI assistants may index the public site so customers can find the nursery.
 
-# ------------------------------------------------------------------------------
-# 1. Search Engines & AI Discovery (Brings Real Traffic & Local Customers)
-# Allows Google, Bing, ChatGPT, Perplexity & WhatsApp to index and cite the nursery
-# ------------------------------------------------------------------------------
-User-agent: Googlebot
-User-agent: Bingbot
-User-agent: PerplexityBot
-User-agent: ChatGPT-User
-User-agent: GPTBot
-User-agent: Claude-Web
-User-agent: FacebookBot
-User-agent: Meta-ExternalAgent
+User-agent: *
 Allow: /
-Allow: /index.html
-Allow: /packages.html
-Allow: /gallery.html
-Allow: /carbon.html
-Allow: /contact.html
-Allow: /sample_certificate.html
-Allow: /css/
-Allow: /js/
-Allow: /assets/
-Disallow: /data/
+Disallow: /admin/
+Disallow: /cart.html
 Disallow: /worker/
-Disallow: /test*.html
-Disallow: /*.json$
+Disallow: /scripts/
+Disallow: /partials/
+Disallow: /content/
 
-# ------------------------------------------------------------------------------
-# 2. Block Aggressive Web Scrapers & Bulk Content Harvesters
-# ------------------------------------------------------------------------------
-User-agent: Scrapy
-Disallow: /
-
-User-agent: Diffbot
-Disallow: /
-
+# Bulk scrapers that bring no customers
 User-agent: Bytespider
 Disallow: /
 
@@ -51,28 +23,4 @@ Disallow: /
 User-agent: MJ12bot
 Disallow: /
 
-# ------------------------------------------------------------------------------
-# 3. General Web Crawlers
-# Allows public landing pages; protects raw plant catalog data and worker code
-# ------------------------------------------------------------------------------
-User-agent: *
-Allow: /
-Allow: /index.html
-Allow: /packages.html
-Allow: /gallery.html
-Allow: /carbon.html
-Allow: /contact.html
-Allow: /sample_certificate.html
-Disallow: /data/
-Disallow: /worker/
-Disallow: /*.json$
-Disallow: /*.toml$
-Disallow: /node_modules/
-Disallow: /.git/
-Disallow: /test*.html
-
-# ------------------------------------------------------------------------------
-# Sitemap & Host
-# ------------------------------------------------------------------------------
 Sitemap: https://shrigovindamnurseryandfarms.netlify.app/sitemap.xml
-Host: shrigovindamnurseryandfarms.netlify.app

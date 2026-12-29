@@ -1,0 +1,39 @@
+{
+  "id": "orchard-setup",
+  "slug": "orchard-setup",
+  "name": "Orchard Setup & Bulk Plantation",
+  "localName": "",
+  "category": "garden-services",
+  "alsoIn": [],
+  "variety": "",
+  "description": "Planning and plantation of fruit orchards for farms, from small farmhouse orchards to bulk commercial plantations.",
+  "price": null,
+  "priceUnit": "per enquiry",
+  "originalPrice": null,
+  "images": [],
+  "availability": null,
+  "featured": false,
+  "published": true,
+  "specifications": {
+    "plantHeight": null,
+    "plantAge": null,
+    "potSize": null,
+    "sunlight": "",
+    "watering": "",
+    "growingConditions": ""
+  },
+  "includes": [],
+  "plantCount": null,
+  "co2EstimateKgPerYear": null,
+  "note": "",
+  "deliveryOptions": [
+    "jaipur",
+    "other"
+  ],
+  "keywords": [
+    "orchard setup",
+    "bulk plantation",
+    "farm plantation"
+  ],
+  "seller": "sgnf"
+}

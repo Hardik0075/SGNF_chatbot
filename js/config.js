@@ -1,102 +1,56 @@
 /**
- * Shri Govindam Nursery and Farms
- * Global Site Configuration & Dynamic Hydration Helper
+ * Shri Govindam Nursery and Farms – site configuration.
  *
- * Single Source of Truth for business contact info, social links,
- * and API endpoints. Edit this file to update contact details across the entire site.
+ * Business details (phone, WhatsApp, address, hours, delivery) are edited in
+ * content/settings/business.json (or at /admin) and reach the browser through
+ * window.CATALOG.business (js/generated/catalog.js). The values below are only a
+ * fallback if the catalogue file is missing.
  */
+(function () {
+    const biz = (window.CATALOG && window.CATALOG.business) || {};
+    const number = biz.whatsappNumber || '918290038052';
 
-const SITE_CONFIG = {
-    businessName: "Shri Govindam Nursery and Farms",
-    tagline: "Bringing Green to Life - One Tree at a Time!",
-
-    // WhatsApp Configuration (Change number here to update everywhere)
-    whatsapp: {
-        number: "918290038052", // Format: Country code + number without '+' or spaces
-        displayNumber: "+91 82900 38052",
-        defaultMessage: "Hello! I am interested in plants from Shri Govindam Nursery.",
-        getChatUrl: function (customMessage) {
-            const msg = encodeURIComponent(customMessage || this.defaultMessage);
-            return `https://wa.me/${this.number}?text=${msg}`;
+    window.SITE_CONFIG = {
+        businessName: biz.name || 'Shri Govindam Nursery and Farms',
+        tagline: biz.tagline || 'Bringing Green to Life - One Tree at a Time!',
+        whatsapp: {
+            number,
+            displayNumber: biz.phone || '+91 82900 38052',
+            defaultMessage: `Hello ${biz.name || 'Shri Govindam Nursery and Farms'}, I am interested in your plants.`,
+            getChatUrl(customMessage) {
+                return `https://wa.me/${this.number}?text=${encodeURIComponent(customMessage || this.defaultMessage)}`;
+            }
+        },
+        contact: {
+            phone: biz.phone || '+91 82900 38052',
+            phoneRaw: biz.phoneRaw || '+918290038052',
+            email: biz.email || 'sgnd1997@gmail.com',
+            address: (biz.address && biz.address.display) || 'Dhodhsar, Jaipur, Rajasthan 303712, India',
+            hours: biz.hours || {}
+        },
+        social: Object.assign({ whatsapp: `https://wa.me/${number}` }, biz.social || {}),
+        api: {
+            // AI chatbot backend (Cloudflare Worker, see worker/)
+            chatbotEndpoint: 'https://shri-govindam-chatbot.hardiksharma96633.workers.dev/api/chat'
         }
-    },
+    };
 
-    // Direct Contact Details
-    contact: {
-        phone: "+91 82900 38052",
-        phoneRaw: "+918290038052",
-        email: "sgnd1997@gmail.com",
-        address: "Dhodhsar, Jaipur, Rajasthan 303712, India",
-        timings: {
-            monSat: "Monday - Saturday: 7:00 AM - 7:00 PM",
-            sun: "Sunday: 8:00 AM - 6:00 PM",
-            nurseryOpen: "Open daily 24 x 7"
-        }
-    },
-
-    // Social Media Links
-    social: {
-        whatsapp: "https://wa.me/918290038052",
-        instagram: "https://www.instagram.com/shrigovindamnursery?igsh=Mzg2dTV4amVjdTMx",
-        twitter: "https://x.com/DhodhsarSh75198?t=9Ieh8o9FsUQofdTCNlZCNA&s=09",
-        facebook: "https://www.facebook.com/share/1BEGhCb4tR/"
-    },
-
-    // AI Chatbot Backend Configuration (Cloudflare Worker endpoint)
-    api: {
-        // Replace with your deployed Cloudflare Worker URL once created:
-        chatbotEndpoint: "https://shri-govindam-chatbot.hardiksharma96633.workers.dev/api/chat"
+    /** Keeps hand-written wa.me / tel: links pointing at the configured number. */
+    function hydrateSiteConfig() {
+        document.querySelectorAll('a[href*="wa.me/"]').forEach(link => {
+            const href = link.getAttribute('href');
+            // Share links (wa.me/?text=…) go to the customer's own contacts – leave them alone.
+            if (link.hasAttribute('data-share-product') || /wa\.me\/\?/.test(href)) return;
+            const m = href.match(/[?&]text=([^&]+)/);
+            link.href = m ? `https://wa.me/${number}?text=${m[1]}` : SITE_CONFIG.whatsapp.getChatUrl();
+        });
+        document.querySelectorAll('a[href^="tel:"]').forEach(link => { link.href = `tel:${SITE_CONFIG.contact.phoneRaw}`; });
+        document.querySelectorAll('[data-config="phone"]').forEach(el => { el.textContent = SITE_CONFIG.contact.phone; });
+        document.querySelectorAll('[data-config="whatsapp"]').forEach(el => { el.textContent = SITE_CONFIG.whatsapp.displayNumber; });
+        document.querySelectorAll('[data-config="email"]').forEach(el => { el.textContent = SITE_CONFIG.contact.email; });
+        document.querySelectorAll('[data-config="address"]').forEach(el => { el.textContent = SITE_CONFIG.contact.address; });
     }
-};
 
-/**
- * Auto-hydrates contact details, WhatsApp links, and phone numbers across the DOM.
- * Runs automatically when the document is ready.
- */
-function hydrateSiteConfig() {
-    // 1. Update all WhatsApp links
-    document.querySelectorAll('a[href*="wa.me"]').forEach(link => {
-        const currentHref = link.getAttribute('href');
-        // If link already has custom text, preserve it; otherwise use default
-        const match = currentHref.match(/[?&]text=([^&]+)/);
-        if (match && match[1]) {
-            link.href = `https://wa.me/${SITE_CONFIG.whatsapp.number}?text=${match[1]}`;
-        } else {
-            link.href = SITE_CONFIG.whatsapp.getChatUrl();
-        }
-    });
-
-    // 2. Update all tel: links
-    document.querySelectorAll('a[href^="tel:"]').forEach(link => {
-        link.href = `tel:${SITE_CONFIG.contact.phoneRaw}`;
-    });
-
-    // 3. Update all mailto: links
-    document.querySelectorAll('a[href^="mailto:"]').forEach(link => {
-        const currentHref = link.getAttribute('href');
-        const queryParams = currentHref.includes('?') ? currentHref.substring(currentHref.indexOf('?')) : '';
-        link.href = `mailto:${SITE_CONFIG.contact.email}${queryParams}`;
-    });
-
-    // 4. Update elements marked with data-config attributes if any
-    document.querySelectorAll('[data-config="phone"]').forEach(el => {
-        el.textContent = SITE_CONFIG.contact.phone;
-    });
-    document.querySelectorAll('[data-config="whatsapp"]').forEach(el => {
-        el.textContent = SITE_CONFIG.whatsapp.displayNumber;
-    });
-    document.querySelectorAll('[data-config="email"]').forEach(el => {
-        el.textContent = SITE_CONFIG.contact.email;
-    });
-    document.querySelectorAll('[data-config="address"]').forEach(el => {
-        el.textContent = SITE_CONFIG.contact.address;
-    });
-}
-
-// Run hydration when DOM is ready
-if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', hydrateSiteConfig);
-} else {
-    hydrateSiteConfig();
-}
-
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', hydrateSiteConfig);
+    else hydrateSiteConfig();
+})();

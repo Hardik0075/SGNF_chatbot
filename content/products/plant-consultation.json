@@ -1,0 +1,39 @@
+{
+  "id": "plant-consultation",
+  "slug": "plant-consultation",
+  "name": "Plant Consultation",
+  "localName": "",
+  "category": "garden-services",
+  "alsoIn": [],
+  "variety": "",
+  "description": "Advice on which plants suit your space, soil and climate, including medicinal and Ayurvedic plants.",
+  "price": null,
+  "priceUnit": "per enquiry",
+  "originalPrice": null,
+  "images": [],
+  "availability": null,
+  "featured": false,
+  "published": true,
+  "specifications": {
+    "plantHeight": null,
+    "plantAge": null,
+    "potSize": null,
+    "sunlight": "",
+    "watering": "",
+    "growingConditions": ""
+  },
+  "includes": [],
+  "plantCount": null,
+  "co2EstimateKgPerYear": null,
+  "note": "",
+  "deliveryOptions": [
+    "jaipur",
+    "other"
+  ],
+  "keywords": [
+    "plant consultation",
+    "gardening advice",
+    "plant care help"
+  ],
+  "seller": "sgnf"
+}

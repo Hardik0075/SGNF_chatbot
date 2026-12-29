@@ -1,0 +1,32 @@
+<a class="skip-link" href="#main">Skip to content</a>
+<nav class="navbar" id="navbar" aria-label="Main">
+    <div class="nav-container">
+        <a class="nav-logo" href="/" aria-label="{{name}} home">
+            <img src="/assets/logo.svg" alt="" width="40" height="40">
+            <span>{{name}}</span>
+        </a>
+        <ul class="nav-menu" id="nav-menu">
+            <li class="nav-item"><a href="/" class="nav-link" data-nav="home">Home</a></li>
+            <li class="nav-item"><a href="/shop.html" class="nav-link" data-nav="shop">Shop</a></li>
+            <li class="nav-item"><a href="/packages.html" class="nav-link" data-nav="packages">Packages</a></li>
+            <li class="nav-item"><a href="/gallery.html" class="nav-link" data-nav="gallery">Gallery</a></li>
+            <li class="nav-item"><a href="/carbon.html" class="nav-link nav-link-minor" data-nav="carbon">Tree Plantation</a></li>
+            <li class="nav-item"><a href="/contact.html" class="nav-link" data-nav="contact">Contact</a></li>
+        </ul>
+        <div class="nav-actions">
+            <form class="nav-search" action="/shop.html" method="get" role="search">
+                <label for="navSearch" class="visually-hidden">Search plants</label>
+                <input id="navSearch" type="search" name="q" placeholder="Search plants, e.g. nimbu" autocomplete="off">
+                <button type="submit" aria-label="Search"><i class="fas fa-magnifying-glass" aria-hidden="true"></i></button>
+            </form>
+            <a href="/shop.html#search" class="nav-icon-btn nav-search-mobile" aria-label="Search plants"><i class="fas fa-magnifying-glass" aria-hidden="true"></i></a>
+            <button type="button" class="nav-icon-btn cart-toggle" data-cart-open aria-label="Open enquiry cart">
+                <i class="fas fa-basket-shopping" aria-hidden="true"></i>
+                <span class="cart-count" data-cart-count hidden>0</span>
+            </button>
+            <button type="button" class="hamburger" id="hamburger" aria-label="Open menu" aria-controls="nav-menu" aria-expanded="false">
+                <span class="bar"></span><span class="bar"></span><span class="bar"></span>
+            </button>
+        </div>
+    </div>
+</nav>

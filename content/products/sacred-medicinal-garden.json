@@ -1,0 +1,51 @@
+{
+  "id": "sacred-medicinal-garden",
+  "slug": "sacred-medicinal-garden",
+  "name": "Sacred & Medicinal Garden",
+  "localName": "",
+  "category": "combo-packages",
+  "alsoIn": [],
+  "variety": "",
+  "description": "A blend of sacred and traditional Ayurvedic plants and trees for homes, temples and farms.",
+  "price": 3799,
+  "priceUnit": "per package",
+  "originalPrice": null,
+  "images": [],
+  "availability": null,
+  "featured": false,
+  "published": true,
+  "specifications": {
+    "plantHeight": null,
+    "plantAge": null,
+    "potSize": null,
+    "sunlight": "",
+    "watering": "",
+    "growingConditions": ""
+  },
+  "includes": [
+    "Tulsi",
+    "Aonla (Amla)",
+    "Bel Patra",
+    "Ashok",
+    "Chandan",
+    "Giloy",
+    "Aloe Vera",
+    "Neem",
+    "Arjun",
+    "Ashwagandha"
+  ],
+  "plantCount": 10,
+  "co2EstimateKgPerYear": 190,
+  "note": "",
+  "deliveryOptions": [
+    "jaipur",
+    "pickup",
+    "other"
+  ],
+  "keywords": [
+    "medicinal plants pack",
+    "sacred plants",
+    "ayurvedic garden"
+  ],
+  "seller": "sgnf"
+}

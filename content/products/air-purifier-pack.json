@@ -1,0 +1,50 @@
+{
+  "id": "air-purifier-pack",
+  "slug": "air-purifier-pack",
+  "name": "Air Purifier Pack",
+  "localName": "",
+  "category": "combo-packages",
+  "alsoIn": [],
+  "variety": "",
+  "description": "A pack of indoor plants from the species featured in NASA's 1989 Clean Air Study, for homes and offices.",
+  "price": 3999,
+  "priceUnit": "per package",
+  "originalPrice": null,
+  "images": [],
+  "availability": null,
+  "featured": true,
+  "published": true,
+  "specifications": {
+    "plantHeight": null,
+    "plantAge": null,
+    "potSize": null,
+    "sunlight": "",
+    "watering": "",
+    "growingConditions": ""
+  },
+  "includes": [
+    "Spider Plant",
+    "Bamboo Palm",
+    "English Ivy",
+    "Dracaena",
+    "Philodendron",
+    "Boston Fern",
+    "Peace Lily",
+    "Snake Plant"
+  ],
+  "plantCount": 12,
+  "co2EstimateKgPerYear": 120,
+  "note": "",
+  "deliveryOptions": [
+    "jaipur",
+    "pickup",
+    "other"
+  ],
+  "keywords": [
+    "air purifying plants",
+    "indoor plants pack",
+    "nasa plants",
+    "office plants"
+  ],
+  "seller": "sgnf"
+}

@@ -1,0 +1,39 @@
+{
+  "id": "soil-assessment",
+  "slug": "soil-assessment",
+  "name": "Soil & Water Assessment",
+  "localName": "",
+  "category": "garden-services",
+  "alsoIn": [],
+  "variety": "",
+  "description": "Pre-planting soil and water assessment for farms and orchards, to help choose suitable plant varieties.",
+  "price": null,
+  "priceUnit": "per enquiry",
+  "originalPrice": null,
+  "images": [],
+  "availability": null,
+  "featured": false,
+  "published": true,
+  "specifications": {
+    "plantHeight": null,
+    "plantAge": null,
+    "potSize": null,
+    "sunlight": "",
+    "watering": "",
+    "growingConditions": ""
+  },
+  "includes": [],
+  "plantCount": null,
+  "co2EstimateKgPerYear": null,
+  "note": "",
+  "deliveryOptions": [
+    "jaipur",
+    "other"
+  ],
+  "keywords": [
+    "soil testing",
+    "soil assessment",
+    "pre planting"
+  ],
+  "seller": "sgnf"
+}
