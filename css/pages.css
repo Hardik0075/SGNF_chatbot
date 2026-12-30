@@ -797,7 +797,7 @@ body.has-builder-bar .chatbot-container { bottom: calc(var(--tabbar-h) + var(--s
     .segmented-lg { width: 100%; }
     .segmented-lg button { flex: 1 1 0; padding-inline: 8px; font-size: var(--fs-xs); white-space: normal; line-height: 1.2; }
 }
-.receive-card { margin-top: var(--s-7); padding: clamp(20px, 3vw, 32px); border-radius: var(--r-xl); background: var(--green-50); border: 1px solid var(--green-100); gap: var(--s-6); }
+.receive-card { margin-top: var(--s-8); padding: clamp(20px, 3vw, 32px); border-radius: var(--r-xl); background: var(--green-50); border: 1px solid var(--green-100); gap: var(--s-6); }
 .receive-title { font-size: var(--fs-xl); margin-bottom: var(--s-3); }
 .receive-card .tick-list { margin-bottom: var(--s-4); }
 .method-more { margin-top: var(--s-6); background: var(--white); border: 1px solid var(--line-soft); border-radius: var(--r-lg); }

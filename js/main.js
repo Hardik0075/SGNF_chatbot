@@ -118,23 +118,49 @@ function initializeSearch() {
         let active = -1;
         let timer = null;
 
+        // Typed words highlighted in a (safely escaped) name.
+        function highlight(text, q) {
+            const words = q.toLowerCase().split(/\s+/).filter(w => w.length >= 2);
+            const safe = SG.esc(text);
+            if (!words.length) return safe;
+            const re = new RegExp('(' + words.map(w => SG.esc(w).replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|') + ')', 'gi');
+            return safe.replace(re, '<mark>$1</mark>');
+        }
+        const GROUPED = ['combo-packages', 'garden-services'];
+
         function render() {
             const q = input.value.trim();
             active = -1;
+            input.removeAttribute('aria-activedescendant');
             if (q.length < 2) { list.hidden = true; input.setAttribute('aria-expanded', 'false'); return; }
-            const found = SG.searchProducts(catalog.products, q, catalog.categories).slice(0, 6);
-            const items = found.map((p, i) => {
+            const all = SG.searchProducts(catalog.products, q, catalog.categories);
+            const found = all.slice(0, 6);
+            let n = 0;
+            const row = (p) => {
                 const img = SG.imageUrl(p.images && p.images[0], 120);
-                const sub = [p.variety, p.localName, SG.categoryName(p.category, catalog.categories)].filter(Boolean).join(' · ');
-                return `<a class="suggest-item" role="option" id="${input.id}-opt-${i}" href="${SG.productUrl(p)}">
-                    <img src="${SG.esc(img)}" alt="" width="44" height="44" loading="lazy">
-                    <span class="suggest-text"><strong>${SG.esc(p.name)}</strong><small>${SG.esc(sub)}</small></span>
-                    <span class="suggest-price">${SG.esc(SG.hasPrice(p) ? SG.formatINR(p.price) : '')}</span>
+                const title = p.variety ? `${p.name} · ${p.variety}` : p.name;
+                const cat = SG.categoryName(p.category, catalog.categories);
+                const price = SG.hasPrice(p)
+                    ? `<span class="suggest-price">${SG.esc(SG.formatINR(p.price))}</span>`
+                    : '<span class="suggest-price is-request">Price on request</span>';
+                return `<a class="suggest-item" role="option" id="${input.id}-opt-${n++}" href="${SG.productUrl(p)}">
+                    <img src="${SG.esc(img)}" alt="" width="48" height="48" loading="lazy">
+                    <span class="suggest-text">
+                        <strong>${highlight(title, q)}</strong>
+                        <span class="suggest-meta">${p.localName ? `<span class="suggest-local">${highlight(p.localName, q)}</span>` : ''}<span class="suggest-cat">${SG.esc(cat)}</span></span>
+                    </span>
+                    ${price}
                 </a>`;
-            });
-            const all = `<a class="suggest-item suggest-all" role="option" id="${input.id}-opt-all" href="/shop.html?q=${encodeURIComponent(q)}">See all results for “${SG.esc(q)}” <i class="fas fa-arrow-right" aria-hidden="true"></i></a>`;
-            list.innerHTML = found.length ? items.join('') + all
-                : `<p class="suggest-empty">No plants found for “${SG.esc(q)}”. We may still have it at the nursery: ask us on WhatsApp.</p>`;
+            };
+            const plants = found.filter(p => GROUPED.indexOf(p.category) === -1);
+            const others = found.filter(p => GROUPED.indexOf(p.category) !== -1);
+            const both = plants.length && others.length;
+            const head = (t) => both ? `<p class="suggest-group" role="presentation">${t}</p>` : '';
+            const html = (plants.length ? head('Plants') + plants.map(row).join('') : '')
+                + (others.length ? head('Combos &amp; services') + others.map(row).join('') : '');
+            const more = `<a class="suggest-item suggest-all" role="option" id="${input.id}-opt-all" href="/shop.html?q=${encodeURIComponent(q)}">See all ${all.length} result${all.length === 1 ? '' : 's'} for “${SG.esc(q)}” <i class="fas fa-arrow-right" aria-hidden="true"></i></a>`;
+            list.innerHTML = found.length ? html + more
+                : `<div class="suggest-empty"><p>No plants found for “${SG.esc(q)}”. We may still have it at the nursery.</p><button type="button" class="btn btn-wa btn-sm" data-wa-general><i class="fab fa-whatsapp" aria-hidden="true"></i> Ask on WhatsApp</button></div>`;
             list.hidden = false;
             input.setAttribute('aria-expanded', 'true');
         }

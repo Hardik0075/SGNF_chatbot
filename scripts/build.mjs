@@ -17,6 +17,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createRequire } from 'node:module';
 import { execFileSync } from 'node:child_process';
+import crypto from 'node:crypto';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const require = createRequire(import.meta.url);
@@ -49,7 +50,24 @@ function readJSON(file, optional) {
 
 function writeFile(file, content) {
     fs.mkdirSync(path.dirname(file), { recursive: true });
-    fs.writeFileSync(file, content);
+    fs.writeFileSync(file, file.endsWith('.html') ? versionAssets(content) : content);
+}
+
+// Cache-busting: /css/x.css and /js/x.js get ?v=<content hash>. Browsers cache these files for
+// an hour, so without a new URL a visitor could get new HTML with yesterday's CSS after a deploy.
+const assetHashes = new Map();
+function assetVersion(url) {
+    if (!assetHashes.has(url)) {
+        const file = path.join(ROOT, url.replace(/^\//, ''));
+        assetHashes.set(url, fs.existsSync(file) ? crypto.createHash('sha256').update(fs.readFileSync(file)).digest('hex').slice(0, 8) : '');
+    }
+    return assetHashes.get(url);
+}
+function versionAssets(html) {
+    return html.replace(/(\s(?:href|src)=")(\/(?:css|js)\/[\w./-]+\.(?:css|js))(?:\?v=[\w]*)?"/g, (m, attr, url) => {
+        const v = assetVersion(url);
+        return v ? `${attr}${url}?v=${v}"` : `${attr}${url}"`;
+    });
 }
 
 /** All .json files in a folder and its sub-folders (content/products/plants, /combos, /services …). */
@@ -203,7 +221,6 @@ if (errors.length) {
 const countFor = (slug) => products.filter(p => SG.inCategory(p, slug)).length;
 const categoriesOut = categories.map(c => ({ ...c, count: countFor(c.slug) }));
 const catalog = {
-    generatedAt: new Date().toISOString(),
     business,
     categories: categoriesOut,
     co2: { averageKgPerTree: co2.averageKgPerTree, factors: co2.factors, species: co2.species, suggestedMix: co2.suggestedMix },
@@ -556,7 +573,7 @@ for (const file of ROOT_PAGES) {
     if (!fs.existsSync(full)) { errors.push(`${file}: page is missing`); continue; }
     const html = fs.readFileSync(full, 'utf8');
     const page = (html.match(/<body[^>]*data-page="([\w-]+)"/) || [])[1] || '';
-    const out = applyIncludes(html, page, file);
+    const out = versionAssets(applyIncludes(html, page, file));
     if (out !== html) fs.writeFileSync(full, out);
 }
 
