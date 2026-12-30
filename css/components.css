@@ -628,13 +628,25 @@ body.has-buybar .toast { bottom: calc(84px + var(--safe-b)); }
 }
 .wa-dialog[open] { animation: sg-fade-up var(--dur-3) var(--ease-out); }
 .wa-dialog::backdrop { background: rgba(15, 32, 24, 0.5); }
-.wa-dialog-form { padding: 24px; display: grid; gap: 10px; }
-.wa-dialog-form h2 { font-size: var(--fs-xl); }
+.wa-dialog {
+    max-width: calc(100vw - 24px);
+    box-sizing: border-box;
+    max-height: calc(100dvh - 32px);
+    overflow-x: hidden;
+    overflow-y: auto;
+}
+.wa-dialog-form { padding: clamp(18px, 5vw, 24px); display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; min-width: 0; }
+.wa-dialog-form > * { min-width: 0; }
+.wa-dialog-form h2 { font-size: var(--fs-xl); overflow-wrap: anywhere; }
 .wa-dialog-form label { font-size: var(--fs-sm); font-weight: 600; margin-top: 6px; }
-.wa-dialog-form input { min-height: 48px; padding: 0 14px; border: 1.5px solid var(--line); border-radius: var(--r-sm); font-size: 16px; }
+.wa-dialog-form input { width: 100%; min-width: 0; box-sizing: border-box; min-height: 48px; padding: 0 14px; border: 1.5px solid var(--line); border-radius: var(--r-sm); font-size: 16px; }
 .wa-dialog-form input:focus { outline: none; border-color: var(--green-500); box-shadow: 0 0 0 3px var(--green-100); }
 .wa-dialog-actions { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; margin-top: 8px; }
-.wa-dialog-actions .btn { flex: 1 1 140px; }
+.wa-dialog-actions .btn { flex: 1 1 140px; min-width: 0; white-space: normal; }
+@media (max-width: 380px) {
+    .wa-dialog-actions { flex-direction: column-reverse; }
+    .wa-dialog-actions .btn { flex: 0 0 auto; width: 100%; }
+}
 
 /* ---------- Bottom sheet (mobile filters, combo summary) ---------- */
 .sheet-backdrop { position: fixed; inset: 0; background: rgba(15, 32, 24, 0.45); z-index: var(--z-sheet); opacity: 0; transition: opacity var(--dur-3); }

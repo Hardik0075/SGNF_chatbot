@@ -238,17 +238,19 @@ function initializeTabs() {
                 select(tabs[(i + (e.key === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length], true);
             });
         });
+        // Scroll the tab bar (not the section top) under the sticky header, so headings are never half hidden.
+        const bringIntoView = () => (tabs[0].closest('[role="tablist"]') || root).scrollIntoView({ block: 'start' });
         const fromHash = tabs.find(t => t.dataset.hash && ('#' + t.dataset.hash) === location.hash);
         if (fromHash) {
             select(fromHash);
             // The browser cannot scroll to a panel that was hidden at load, so do it here.
-            if (fromHash !== tabs[0]) requestAnimationFrame(() => root.scrollIntoView({ block: 'start' }));
+            if (fromHash !== tabs[0]) requestAnimationFrame(() => bringIntoView());
         }
         root.sgSelectTab = (hash) => { const t = tabs.find(x => x.dataset.hash === hash); if (t) select(t); };
         if (root.hasAttribute('data-tabs-hash')) {
             window.addEventListener('hashchange', () => {
                 const t = tabs.find(x => x.dataset.hash && ('#' + x.dataset.hash) === location.hash);
-                if (t) { select(t); root.scrollIntoView({ block: 'start' }); }
+                if (t) { select(t); bringIntoView(); }
             });
         }
     });

@@ -71,7 +71,7 @@ class GovindamChatbot {
         const waUrl = this.getWhatsAppUrl("Hello! I'm chatting via your website assistant and have a question.");
 
         const chatbotHTML = `
-            <div id="chatbot-container" class="chatbot-container">
+            <div id="chatbot-container" class="chatbot-container${this.seen() ? ' chatbot-seen' : ''}">
                 <div id="chatbot-toggle" class="chatbot-toggle" title="Chat with Govindam Assistant" aria-label="Open chat">
                     <i class="fas fa-seedling"></i>
                     <span class="chatbot-badge">Ask AI</span>
@@ -93,7 +93,7 @@ class GovindamChatbot {
                     </div>
                     <div id="chatbot-messages" class="chatbot-messages" aria-live="polite"></div>
                     <div class="chatbot-input-container">
-                        <input type="text" id="chatbot-input" placeholder="Ask about plants, care, combos (e.g. Lemon care)..." maxlength="400" autocomplete="off">
+                        <input type="text" id="chatbot-input" placeholder="Ask about plants, care, combos…" aria-label="Type your question" maxlength="400" autocomplete="off">
                         <button id="chatbot-send" class="chatbot-send" title="Send message" aria-label="Send message">
                             <i class="fas fa-paper-plane"></i>
                         </button>
@@ -139,12 +139,23 @@ class GovindamChatbot {
         });
     }
 
+    seen() {
+        try { return sessionStorage.getItem('sg-chat-seen') === '1'; } catch (e) { return false; }
+    }
+
+    markSeen() {
+        try { sessionStorage.setItem('sg-chat-seen', '1'); } catch (e) { /* storage blocked */ }
+        const box = document.getElementById('chatbot-container');
+        if (box) box.classList.add('chatbot-seen');
+    }
+
     toggleChatbot() {
         const win = document.getElementById('chatbot-window');
         const toggle = document.getElementById('chatbot-toggle');
         this.isOpen = !this.isOpen;
 
         if (this.isOpen) {
+            this.markSeen();
             win.style.display = 'flex';
             toggle.style.display = 'none';
             setTimeout(() => {

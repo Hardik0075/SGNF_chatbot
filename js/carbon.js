@@ -23,7 +23,7 @@
 
     function options(selected) {
         return groups.map(g => `<optgroup label="${esc(g)}">${species.filter(s => s.group === g)
-            .map(s => `<option value="${esc(s.name)}"${s.name === selected ? ' selected' : ''}>${esc(s.name)} (~${s.kg} kg/yr)</option>`).join('')}</optgroup>`).join('');
+            .map(s => `<option value="${esc(s.name)}"${s.name === selected ? ' selected' : ''}>${esc(s.name)}</option>`).join('')}</optgroup>`).join('');
     }
 
     function addRow(name, count) {
@@ -32,7 +32,8 @@
         li.className = 'tc-row';
         li.innerHTML = `<div class="field"><label for="${id}s">Species</label><select id="${id}s" data-tc-species>${options(name)}</select></div>
             <div class="field tc-count"><label for="${id}n">Trees</label><input id="${id}n" type="number" inputmode="numeric" min="0" max="100000" step="1" value="${count}" data-tc-count></div>
-            <button type="button" class="nav-icon-btn tc-remove" data-tc-remove aria-label="Remove this species"><i class="fas fa-xmark" aria-hidden="true"></i></button>`;
+            <button type="button" class="nav-icon-btn tc-remove" data-tc-remove aria-label="Remove this species"><i class="fas fa-xmark" aria-hidden="true"></i></button>
+            <p class="tc-kg" data-tc-kg></p>`;
         rowsEl.appendChild(li);
         update();
         return li;
@@ -55,6 +56,10 @@
         $('tc10').textContent = `${fmt(year * RAMP_10 / 1000, 1)} t`;
         $('tc20').textContent = `${fmt(year * RAMP_20 / 1000, 1)} t`;
         $('tcWhatsApp').disabled = trees === 0;
+        rowsEl.querySelectorAll('.tc-row').forEach(r => {
+            const kg = kgOf[r.querySelector('[data-tc-species]').value];
+            r.querySelector('[data-tc-kg]').textContent = kg ? `≈ ${kg} kg CO₂ / year per tree once mature` : '';
+        });
         rowsEl.querySelectorAll('[data-tc-remove]').forEach(b => { b.hidden = rowsEl.children.length < 2; });
     }
 

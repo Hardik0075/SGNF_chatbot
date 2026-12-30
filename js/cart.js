@@ -411,7 +411,8 @@
             e.preventDefault();
             const dlg = generalDialog();
             dlg.showModal();
-            dlg.querySelector('input').focus();
+            dlg.querySelector('input').focus({ preventScroll: true });
+            dlg.scrollLeft = 0; // never open shifted sideways
             return;
         }
 

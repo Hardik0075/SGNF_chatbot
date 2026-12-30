@@ -624,7 +624,16 @@ body.has-builder-bar .chatbot-container { bottom: calc(var(--tabbar-h) + var(--s
 .tc-layout { display: grid; gap: var(--s-5); align-items: start; }
 .tc-rows { list-style: none; display: grid; gap: 10px; margin-bottom: var(--s-3); }
 .tc-row { display: grid; grid-template-columns: minmax(0, 1fr) 96px 44px; gap: 10px; align-items: end; }
-.tc-row .field { margin-bottom: 0; }
+.tc-row .field { margin-bottom: 0; min-width: 0; }
+.tc-row select { width: 100%; min-width: 0; text-overflow: ellipsis; }
+.tc-row input { width: 100%; min-width: 0; }
+.tc-kg { grid-column: 1 / -1; margin: -4px 0 0; font-size: var(--fs-xs); color: var(--ink-3); }
+.tc-kg:empty { display: none; }
+/* Column labels once, on the first row; later rows keep them for screen readers only */
+.tc-row + .tc-row label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; }
+@media (max-width: 480px) {
+    .tc-row { grid-template-columns: minmax(0, 1fr) 72px 40px; gap: 8px; }
+}
 .tc-remove { margin-bottom: 4px; }
 .tc-remove[hidden] { visibility: hidden; display: inline-flex; }
 .tc-result { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
@@ -796,6 +805,15 @@ body.has-builder-bar .chatbot-container { bottom: calc(var(--tabbar-h) + var(--s
 @media (max-width: 479px) {
     .segmented-lg { width: 100%; }
     .segmented-lg button { flex: 1 1 0; padding-inline: 8px; font-size: var(--fs-xs); white-space: normal; line-height: 1.2; }
+}
+/* Combos page switch: both labels always fit, wrapping onto two lines if the text is large */
+@media (max-width: 767px) {
+    .combos-switch { overflow: visible; }
+    .combos-switch button { flex: 1 1 0; min-width: 0; padding-inline: 8px; white-space: normal; line-height: 1.2; text-align: center; gap: 6px; }
+    .combos-switch .nowrap { white-space: nowrap; }
+}
+@media (max-width: 400px) {
+    .combos-switch button > i { display: none; }
 }
 .receive-card { margin-top: var(--s-8); padding: clamp(20px, 3vw, 32px); border-radius: var(--r-xl); background: var(--green-50); border: 1px solid var(--green-100); gap: var(--s-6); }
 .receive-title { font-size: var(--fs-xl); margin-bottom: var(--s-3); }

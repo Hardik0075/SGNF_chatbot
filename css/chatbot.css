@@ -614,50 +614,6 @@
     }
 }
 
-/* Dark mode support */
-@media (prefers-color-scheme: dark) {
-    .chatbot-window {
-        background: #2d3748;
-        color: #e2e8f0;
-    }
-
-    .chatbot-messages {
-        background: #1a202c;
-    }
-
-    .message-content {
-        background: #4a5568;
-        color: #e2e8f0;
-    }
-
-    .chatbot-message.user .message-content {
-        background: linear-gradient(135deg, #007bff, #0056b3);
-        color: white;
-    }
-
-    #chatbot-input {
-        background: #4a5568;
-        color: #e2e8f0;
-        border-color: #718096;
-    }
-
-    #chatbot-input:focus {
-        border-color: #4a7c59;
-        background: #2d3748;
-    }
-
-    .quick-btn {
-        background: #4a5568;
-        color: #e2e8f0;
-        border-color: #718096;
-    }
-
-    .quick-btn:hover {
-        background: #4a7c59;
-        color: white;
-    }
-}
-
 
 /* In-Chat WhatsApp Action Buttons & Rich Formatting */
 .chat-whatsapp-btn {
@@ -727,11 +683,6 @@
 }
 
 
-@media (prefers-color-scheme: dark) {
-    .chatbot-message strong {
-        color: #81c784 !important;
-    }
-}
 
 /* ---- Redesign v2: calmer launcher, window always fits between the header and the tab bar ---- */
 .chatbot-toggle { width: 58px !important; height: 58px !important; animation: none !important; }
@@ -743,4 +694,23 @@
 }
 @media (min-width: 1024px) {
     .chatbot-window { height: min(580px, calc(100dvh - var(--nav-h, 72px) - 48px)) !important; }
+}
+
+/* ---- Mobile hardening: nothing may push past the window, even with large system fonts ---- */
+.chatbot-window { max-width: calc(100vw - 20px) !important; box-sizing: border-box; overflow: hidden; background: #fff; color: #1f2d24; }
+.chatbot-header, .chatbot-input-container, .chatbot-quick-actions, .chatbot-messages { box-sizing: border-box; width: 100%; min-width: 0; }
+.chatbot-header { gap: 8px; }
+.chatbot-title { min-width: 0; overflow: hidden; }
+.chatbot-title span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.chat-header-actions { flex: 0 0 auto; }
+.chatbot-input-container { align-items: center; }
+#chatbot-input { min-width: 0; width: 100%; box-sizing: border-box; background: #fff; color: #1f2d24; }
+.chatbot-send { flex: 0 0 auto; }
+.message-content { max-width: 85% !important; overflow-wrap: anywhere; }
+.chatbot-quick-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+.quick-btn { white-space: nowrap; }
+@media (max-width: 767px) {
+    .chatbot-toggle { width: 52px !important; height: 52px !important; }
+    .chatbot-toggle i { font-size: 21px !important; }
+    .chatbot-seen .chatbot-badge { display: none !important; }
 }
