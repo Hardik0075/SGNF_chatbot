@@ -649,8 +649,8 @@ body.has-buybar .toast { bottom: calc(84px + var(--safe-b)); }
 }
 
 /* ---------- Bottom sheet (mobile filters, combo summary) ---------- */
-.sheet-backdrop { position: fixed; inset: 0; background: rgba(15, 32, 24, 0.45); z-index: var(--z-sheet); opacity: 0; transition: opacity var(--dur-3); }
-.sheet-backdrop.show { opacity: 1; }
+.sheet-backdrop { position: fixed; inset: 0; background: rgba(15, 32, 24, 0.45); z-index: var(--z-sheet); opacity: 0; transition: opacity var(--dur-3); pointer-events: none; }
+.sheet-backdrop.show { opacity: 1; pointer-events: auto; }
 
 /* ---------- Footer ---------- */
 .footer { background: var(--green-900); color: rgba(255, 255, 255, 0.78); margin-top: auto; }

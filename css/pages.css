@@ -200,10 +200,21 @@
 .co2-band .eyebrow { color: #9fe0ea; }
 .co2-band-copy .btn { margin-top: var(--s-5); }
 .co2-mini { background: var(--white); color: var(--ink); border-radius: var(--r-xl); padding: clamp(20px, 3vw, 28px); box-shadow: var(--sh-4); display: grid; gap: var(--s-3); }
+.co2-mini > * { min-width: 0; }
 .co2-mini > label { font-weight: 600; }
-.co2-mini-input { position: relative; }
-.co2-mini-input input { font-size: var(--fs-xl); font-weight: 700; padding-right: 110px; min-height: 56px; }
-.co2-mini-input span { position: absolute; right: 16px; top: 50%; transform: translateY(-50%); color: var(--ink-3); font-size: var(--fs-sm); }
+/* The wrapper is the visible field, so the unit always sits inside it beside the number */
+.co2-mini-input {
+    display: flex; align-items: center; min-width: 0;
+    border: 1.5px solid var(--line); border-radius: var(--r-sm); background: var(--white);
+    transition: border-color var(--dur-2) var(--ease-out), box-shadow var(--dur-2) var(--ease-out);
+}
+.co2-mini-input:focus-within { border-color: var(--green-500); box-shadow: 0 0 0 3px var(--green-100); }
+.co2-mini-input input {
+    flex: 1 1 auto; width: 100%; min-width: 0; min-height: 56px; padding: 0 10px 0 14px;
+    border: 0; background: transparent; outline: none; box-shadow: none;
+    font-size: var(--fs-xl); font-weight: 700;
+}
+.co2-mini-input span { flex: 0 0 auto; padding-right: 14px; white-space: nowrap; color: var(--ink-3); font-size: var(--fs-sm); }
 .co2-mini input[type="range"] { width: 100%; accent-color: var(--co2); min-height: 32px; }
 .co2-mini-out { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 10px; padding: 14px; border-radius: var(--r); background: var(--co2-soft); text-align: center; }
 .co2-mini-out strong { display: block; font-size: var(--fs-2xl); color: var(--co2); line-height: 1.1; font-variant-numeric: tabular-nums; }

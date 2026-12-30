@@ -216,7 +216,12 @@
     function closeSheet() {
         if (!els.summary.classList.contains('open')) return;
         els.summary.classList.remove('open');
-        if (backdrop) backdrop.classList.remove('show');
+        if (backdrop) {
+            // Remove the faded backdrop so it can never sit invisibly over the page and swallow taps.
+            const b = backdrop; backdrop = null;
+            b.classList.remove('show');
+            setTimeout(() => b.remove(), 300);
+        }
         els.bar.setAttribute('aria-expanded', 'false');
         if (window.SGScrollLock) SGScrollLock.unlock();
         els.bar.focus({ preventScroll: true });

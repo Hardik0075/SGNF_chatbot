@@ -18,6 +18,7 @@ import { fileURLToPath } from 'node:url';
 import { createRequire } from 'node:module';
 import { execFileSync } from 'node:child_process';
 import crypto from 'node:crypto';
+import { qrSVG } from './qr.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const require = createRequire(import.meta.url);
@@ -379,16 +380,48 @@ function comboCardHTML(p) {
 </article>`;
 }
 
+// ---- Brochure (assets/brochure.html → assets/brochure.pdf) ----
 function brochurePackageHTML(p) {
-    return `<div class="package-card">
-    <div class="package-header">
-        <h3 class="package-name">${esc(p.name)}</h3>
-        <div class="package-price">${esc(SG.priceText(p))}</div>
-    </div>
-    ${p.includes.length ? `<div class="package-plants"><h4>Includes${p.plantCount ? ` (${p.plantCount} plants)` : ''}:</h4><div class="plant-list">${p.includes.map(i => `<span class="plant-tag">${esc(i)}</span>`).join('')}</div></div>` : ''}
-    <p class="package-description">${esc(p.description)}${p.note ? ' ' + esc(p.note) : ''}</p>
-</div>`;
+    const shown = p.includes.slice(0, 5);
+    const more = p.includes.length - shown.length;
+    return `<article class="b-combo">
+    <header><h3>${esc(p.name)}</h3><p class="b-price">${esc(SG.priceText(p))}</p></header>
+    <p class="b-meta">${p.plantCount ? `<span><i class="fas fa-seedling"></i> ${p.plantCount} plants</span>` : ''}${p.co2EstimateKgPerYear ? `<span><i class="fas fa-leaf"></i> ~${inr(p.co2EstimateKgPerYear)} kg CO₂/yr</span>` : ''}</p>
+    <p class="b-desc">${esc(p.description)}</p>
+    ${shown.length ? `<p class="b-tags">${shown.map(i => `<span>${esc(i)}</span>`).join('')}${more > 0 ? `<span class="b-more">+${more} more</span>` : ''}</p>` : ''}
+</article>`;
 }
+
+function brochureCategoriesHTML() {
+    const HI = { 'fruit-plants': 'फलदार पौधे', 'flowering-plants': 'फूलों के पौधे', 'indoor-plants': 'इनडोर पौधे', 'outdoor-plants': 'आउटडोर पौधे', 'medicinal-plants': 'औषधीय पौधे', 'decorative-plants': 'सजावटी पौधे', 'vegetable-plants': 'सब्ज़ियों के पौधे', 'timber-shade-trees': 'छायादार व इमारती पेड़', 'seeds': 'बीज', 'pots-planters': 'गमले', 'soil-fertilisers': 'मिट्टी व खाद', 'gardening-accessories': 'बागवानी औज़ार' };
+    return categoriesOut.filter(c => c.count > 0 && c.slug !== COMBO && c.slug !== SERVICE).map(c => {
+        const names = [...new Set(SG.sortProducts(shopItems.filter(p => SG.inCategory(p, c.slug)), 'featured')
+            .map(p => p.name.replace(/\s+(Plant|Tree)$/i, '')))].slice(0, 4);
+        return `<div class="b-cat"><span class="b-cat-icon"><i class="fas ${esc(c.icon || 'fa-seedling')}"></i></span><div><h4>${esc(c.name)}${HI[c.slug] ? ` <small lang="hi">${HI[c.slug]}</small>` : ''}</h4><p>${names.map(esc).join(' · ')}</p></div></div>`;
+    }).join('\n');
+}
+
+function brochureServicesHTML() {
+    const ICONS = { 'garden-setup': 'fa-house-chimney-window', 'orchard-setup': 'fa-tractor', 'plant-consultation': 'fa-comments', 'soil-assessment': 'fa-flask', 'tree-csr-plantation': 'fa-people-group' };
+    return services.map(p => `<li><i class="fas ${ICONS[p.slug] || 'fa-person-digging'}"></i><div><strong>${esc(p.name)}</strong><span>${esc(p.description.split(/(?<=\.)\s/)[0])}</span></div></li>`).join('\n');
+}
+
+function brochureContactHTML() {
+    const a = business.address || {};
+    return `<li><i class="fas fa-location-dot"></i><span><strong>${esc(business.landmark || 'Dhodhsar, Jaipur')}</strong><br>${esc(a.display || '')}</span></li>
+<li><i class="fas fa-clock"></i><span>${esc(tokens.hoursSales)}<br>${esc(tokens.hoursSupport)}</span></li>
+<li><i class="fas fa-phone"></i><span><strong>${esc(tokens.phone)}</strong> (call &amp; WhatsApp)</span></li>
+${tokens.email ? `<li><i class="fas fa-envelope"></i><span>${esc(tokens.email)}</span></li>` : ''}
+<li><i class="fas fa-globe"></i><span>${esc(business.siteUrl.replace(/^https?:\/\//, ''))}</span></li>`;
+}
+
+const QR_WA_TEXT = `https://wa.me/${business.whatsappNumber}?text=${encodeURIComponent(`Hello ${business.name}, I saw your brochure and would like to know more.`)}`;
+const QR_SITE_TEXT = business.siteUrl + '/';
+const qrWa = qrSVG(QR_WA_TEXT, { title: 'Scan to chat on WhatsApp' });
+const qrSite = qrSVG(QR_SITE_TEXT, { title: 'Scan to see all plants' });
+// Also saved as files, for printing on banners, visiting cards or the nursery board.
+writeFile(path.join(ROOT, 'assets/qr-whatsapp.svg'), qrWa);
+writeFile(path.join(ROOT, 'assets/qr-website.svg'), qrSite);
 
 const combosSorted = () => SG.sortProducts(combos, 'featured');
 
@@ -536,6 +569,12 @@ const blocks = (page) => ({
     'combos-grid': combosSorted().map(comboCardHTML).join('\n'),
     'combo-count': String(combos.length),
     'brochure-packages': combosSorted().map(brochurePackageHTML).join('\n'),
+    'brochure-categories': brochureCategoriesHTML(),
+    'brochure-services': brochureServicesHTML(),
+    'brochure-contact': brochureContactHTML(),
+    'brochure-qr-wa': qrWa.trim(),
+    'brochure-qr-site': qrSite.trim(),
+    'brochure-year': String(new Date().getFullYear()),
     'delivery-info': deliveryHTML(),
     'enquiry-fields': enquiryFieldsHTML(),
     'delivery-fact': delivery.homeDelivery

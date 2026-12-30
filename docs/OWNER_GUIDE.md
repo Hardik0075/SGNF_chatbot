@@ -235,12 +235,23 @@ How `/admin` is protected, and what you must do:
 **Upgrading Decap later:** change `3.20.0` in `admin/index.html` to the new version and replace the `integrity` value with the new file's hash (generate it at https://www.srihash.org). After upgrading, open the admin in हिंदी once: any new Decap buttons that aren't in `admin/locale-hi.js` simply show in English until you add them.
 
 ## 7. Brochure PDF
-The packages in `assets/brochure.html` are filled in automatically from your combos (`content/products/combos/`). After changing combo prices, regenerate the PDF:
+The brochure is a 4-page A4 PDF in English with Hindi lines: a cover, about us and what we grow, combo packages with prices, and tree plantation, services and contact details.
+
+The build fills in these parts automatically from your content:
+- combos, with prices (`content/products/combos/`);
+- the "What we grow" list (your plant categories);
+- services;
+- contact details (`content/settings/business.json`).
+
+It also makes two QR codes: one opens a WhatsApp chat with the nursery, the other opens the website. They are saved as `assets/qr-whatsapp.svg` and `assets/qr-website.svg`, so you can also print them on a banner, a visiting card or the nursery board.
+
+The PDF itself does not update by itself. After changing combo prices or contact details, regenerate it:
 ```bash
 node scripts/build.mjs
 python -m http.server 8765
-"C:/Program Files/Google/Chrome/Application/chrome.exe" --headless=new --no-pdf-header-footer --print-to-pdf="<full path>/assets/brochure.pdf" http://127.0.0.1:8765/assets/brochure.html
+"C:/Program Files/Google/Chrome/Application/chrome.exe" --headless=new --no-pdf-header-footer --virtual-time-budget=8000 --print-to-pdf="<full path>/assets/brochure.pdf" http://127.0.0.1:8765/assets/brochure.html
 ```
+To preview the brochure in a browser, open http://127.0.0.1:8765/assets/brochure.html while the server runs.
 
 ## 8. Chatbot
 The chatbot's knowledge is in `data/nursery-knowledge.json` and `worker/chatbot-worker.js`. The worker runs on Cloudflare. It knows about the Combos page with the build-your-own combo and the CO₂ footprint calculator. **After editing the worker, redeploy it** (`npx wrangler deploy` in `worker/`) for the changes to reach the live chatbot.
