@@ -113,6 +113,9 @@
     background: rgba(15, 32, 24, 0.45); opacity: 0; transition: opacity var(--dur-3) var(--ease-out);
 }
 .nav-backdrop.show { opacity: 1; }
+/* The menu lives inside the sticky header, whose z-index (--z-nav) caps everything in it. While the
+   menu is open, lift the header above the backdrop and the tab bar so the menu is on top and tappable. */
+body.menu-open .site-header { z-index: var(--z-sheet); }
 
 /* Search */
 .nav-search {

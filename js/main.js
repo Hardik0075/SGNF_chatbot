@@ -46,6 +46,7 @@ function initializeMenu() {
         if (next === open) return;
         open = next;
         menu.classList.toggle('active', open);
+        document.body.classList.toggle('menu-open', open); // lifts the header (and the menu inside it) above the backdrop and tab bar
         hamburger.classList.toggle('active', open);
         hamburger.setAttribute('aria-expanded', open ? 'true' : 'false');
         hamburger.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
