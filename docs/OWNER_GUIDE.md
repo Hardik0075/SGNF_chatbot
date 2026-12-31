@@ -49,7 +49,7 @@ The same strip has **View website** and **Help / सहायता**.
 | 🌍 **CO₂ & plantation page** | Calculator numbers, tree species, plantation cards, sources, CO₂ FAQ. |
 | ⚙️ **Business settings** / व्यापार की सेटिंग | Phone, WhatsApp, address, hours, delivery, Google rating, categories, FAQ. |
 
-**Finding things fast:** each list shows "Name · Variety · ₹ price" (₹ — means no price yet). Use the **search box**, **Sort by** (name, price, category), **Group by** category, and the quick **filters**: ⭐ Our picks · No price yet · Out of stock · Hidden from website. "No price yet" is a handy to-do list.
+**Finding things fast:** each list shows "Name Variety · ₹price", or "No price yet". On a wide screen the list shows in columns. Use the **search box**, **Sort by** (name, price, category), **Group by** category, and the quick **filters**: ⭐ Our picks · No price yet · Out of stock · Hidden from website. "No price yet" is a handy to-do list.
 
 **Live preview:** while you edit, the right side shows the product card and product page exactly as on the website, with warnings (no photo, no price, hidden, out of stock). Check it, then Publish.
 
@@ -68,7 +68,7 @@ Editors don't need a GitHub account.
 
 ### Add a new product
 1. `/admin` → **🌱 Plants & supplies** → **New Plant** (for a combo use **🎁 Combos**, for a service **🛠 Services**).
-2. Fill in:
+2. The form is split into numbered sections: ① Basic details, ② Photos, ③ Price & stock, ④ Show on website, ⑤ Plant details & care, ⑥ Search & extra details. Fill in:
    - **Name**: e.g. `Lemon Plant`
    - **Web address (slug)**: lowercase words joined by hyphens, e.g. `lemon-kagzi`. This becomes the page address, so don't change it later. (The ID is filled automatically.)
    - **Main category**: pick from the list. *Also show in categories* is optional.

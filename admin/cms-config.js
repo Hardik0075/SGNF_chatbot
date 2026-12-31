@@ -42,6 +42,12 @@
         .filter(([slug]) => SPECIAL.indexOf(slug) === -1)
         .map(([value, name]) => ({ value, label: lang === 'hi' && HI_CATEGORY[value] ? `${HI_CATEGORY[value]} (${name})` : name }));
 
+    // ------------------------------------------------------------------ form sections
+    // A section heading inside a form (numbered automatically by admin.css). It is a
+    // display-only widget (admin/admin-ui.js): it has no default and never sets a value,
+    // so nothing is ever saved for it and the content files keep exactly the same shape.
+    const sec = (key, title, hint) => ({ label: title, name: `sec_${key}`, widget: 'sg-section', required: false, hint });
+
     // ------------------------------------------------------------------ reusable fields
     // Built on every buildConfig() call, so they follow the current language.
     function defs() {
@@ -74,7 +80,7 @@
             hint: t('Only for a real, current discount. Shown struck through.', 'सिर्फ़ असली छूट के लिए भरें। यह कटी हुई दिखेगी।')
         },
         images: {
-            label: t('Photos', 'फ़ोटो'), name: 'images', widget: 'list', required: false, collapsed: false,
+            label: t('Photos', 'फ़ोटो'), name: 'images', widget: 'list', label_singular: t('photo', 'फ़ोटो'), required: false, collapsed: false,
             hint: t('The first photo is the main one. Use real photos (JPG, under 2 MB).', 'पहली फ़ोटो मुख्य फ़ोटो होगी। असली फ़ोटो लगाएँ (JPG, 2 MB से कम)।'),
             field: { label: t('Photo', 'फ़ोटो'), name: 'image', widget: 'image', choose_url: false }
         },
@@ -114,8 +120,7 @@
     };
 
     const specs = {
-        label: t('Plant details & care', 'पौधे की जानकारी व देखभाल'), name: 'specifications', widget: 'object', required: false, collapsed: false,
-        hint: t('Fill only what you know. Empty fields are hidden on the website.', 'जो पता हो वही भरें। ख़ाली खाने वेबसाइट पर नहीं दिखेंगे।'),
+        label: t('Size, sunlight & water', 'साइज़, धूप व पानी'), name: 'specifications', widget: 'object', required: false, collapsed: false,
         fields: [
             { label: t('Plant height', 'पौधे की ऊँचाई'), name: 'plantHeight', widget: 'string', required: false, hint: t('e.g. 2–3 ft', 'जैसे: 2–3 फ़ुट') },
             { label: t('Plant age', 'पौधे की उम्र'), name: 'plantAge', widget: 'string', required: false, hint: t('e.g. 1 year', 'जैसे: 1 साल') },
@@ -132,7 +137,8 @@
     };
 
     // ------------------------------------------------------------------ list helpers
-    const summary = "{{name}} {{variety}}  ·  ₹ {{price | default('—')}}";
+    // e.g. "Lemon Plant Kagzi  ·  ₹250" or "Areca Palm  ·  No price yet"
+    const summary = `{{name}} {{variety}}  ·  {{price | ternary('₹', '')}}{{price | default('${t('No price yet', 'कीमत नहीं डाली')}')}}`;
     const filters = [
         { label: t('⭐ Our picks', '⭐ हमारी पसंद'), field: 'featured', pattern: 'true' },
         { label: t('No price yet', 'कीमत नहीं डाली'), field: 'price', pattern: '^(null|)$' },
@@ -145,12 +151,21 @@
         slug: '{{fields.slug}}', identifier_field: 'name', summary, sortable_fields: sortable, view_filters: filters
     }, o);
 
-    return { F, specs, co2Plant, filters, productCollection };
+    // Section headings shared by plants, combos and services
+    const S = {
+        basics: sec('basics', t('Basic details', 'मुख्य जानकारी'), t('Name and a short description customers will read.', 'नाम और छोटा विवरण, जो ग्राहक पढ़ेंगे।')),
+        photos: sec('photos', t('Photos', 'फ़ोटो'), t('Clear, real photos help customers decide.', 'साफ़, असली फ़ोटो से ग्राहक जल्दी तय करते हैं।')),
+        price: sec('price', t('Price & stock', 'कीमत व स्टॉक'), t('Everything is optional: empty price shows "Price on request".', 'सब ज़रूरी नहीं: कीमत ख़ाली हो तो "कीमत पूछें" दिखेगा।')),
+        website: sec('website', t('Show on website', 'वेबसाइट पर दिखाना'), t('Hide an item, or feature it on the home page.', 'आइटम छिपाएँ, या होम पेज पर दिखाएँ।')),
+        extras: sec('extras', t('Search & extra details', 'खोज व अतिरिक्त जानकारी'), t('Optional. Helps customers find the item.', 'ज़रूरी नहीं। ग्राहक को आइटम ढूँढने में मदद करता है।'))
+    };
+
+    return { F, S, specs, co2Plant, filters, productCollection };
     }
 
     // ------------------------------------------------------------------ collections
     function collections() {
-        const { F, specs, co2Plant, filters, productCollection } = defs();
+        const { F, S, specs, co2Plant, filters, productCollection } = defs();
         const plants = productCollection({
             name: 'plants',
             label: t('🌱 Plants & supplies', '🌱 पौधे व सामान'),
@@ -160,28 +175,34 @@
             folder: 'content/products/plants',
             view_groups: [{ label: t('Category', 'श्रेणी'), field: 'category' }],
             fields: [
+                S.basics,
                 F.name('Lemon Plant'),
                 F.variety,
                 F.localName,
-                F.images,
-                F.price, F.priceUnit('per plant'),
-                F.availability,
-                F.featured, F.published,
-                F.description,
-                specs,
-                co2Plant,
                 {
                     label: t('Main category', 'मुख्य श्रेणी'), name: 'category', widget: 'select', options: categoryOptions(),
-                    hint: t('Combos and services have their own sections in the menu.', 'कॉम्बो और सेवाओं के लिए बाईं ओर अलग सेक्शन हैं।')
+                    hint: t('Combos and services have their own sections in the menu.', 'कॉम्बो और सेवाओं के लिए मेन्यू में अलग सेक्शन हैं।')
                 },
+                F.description,
+                F.slug('lemon-kagzi'),
+                S.photos,
+                F.images,
+                S.price,
+                F.price, F.priceUnit('per plant'),
+                F.originalPrice,
+                F.availability,
+                S.website,
+                F.published, F.featured,
                 {
                     label: t('Also show in categories', 'इन श्रेणियों में भी दिखाएँ'), name: 'alsoIn', widget: 'select', multiple: true, required: false, options: categoryOptions()
                 },
+                sec('care', t('Plant details & care', 'पौधे की जानकारी व देखभाल'), t('Fill only what you know. Empty boxes are not shown on the website.', 'जो पता हो वही भरें। ख़ाली खाने वेबसाइट पर नहीं दिखते।')),
+                specs,
+                co2Plant,
+                S.extras,
                 F.keywords,
-                F.originalPrice,
                 F.note('Grafted plant', 'कलमी पौधा'),
                 F.delivery,
-                F.slug('lemon-kagzi'),
                 F.id, F.seller
             ]
         });
@@ -194,11 +215,13 @@
                 '"Combos" पेज के तैयार पैक। ग्राहक "Customise" दबाकर पौधे बदल सकते हैं।'),
             folder: 'content/products/combos',
             fields: [
+                S.basics,
                 F.name('Fruit Lovers Combo'),
-                F.price, F.priceUnit('per package'),
                 F.description,
+                F.slug('fruit-lovers-combo'),
+                sec('plants', t('Plants in the combo', 'कॉम्बो के पौधे'), t('What the customer gets.', 'ग्राहक को क्या-क्या मिलेगा।')),
                 {
-                    label: t('Plants in this combo', 'कॉम्बो में कौन-से पौधे'), name: 'includes', widget: 'list', required: false, collapsed: false, summary: '{{fields.plant}}',
+                    label: t('Plants in this combo', 'कॉम्बो में कौन-से पौधे'), name: 'includes', widget: 'list', label_singular: t('plant', 'पौधा'), required: false, collapsed: false, summary: '{{fields.plant}}',
                     hint: t('One plant name per line, e.g. Mango. Names matching our plants let customers customise the combo.',
                         'हर लाइन में एक पौधे का नाम, जैसे Mango। हमारे पौधों जैसे नाम लिखेंगे तो ग्राहक कॉम्बो बदल सकेगा।'),
                     field: { label: t('Plant', 'पौधा'), name: 'plant', widget: 'string' }
@@ -208,15 +231,19 @@
                     label: t('Estimated CO₂ per year (kg)', 'हर साल अनुमानित CO₂ (किलो)'), name: 'co2EstimateKgPerYear', widget: 'number', value_type: 'int', min: 0, required: false,
                     hint: t('Total for the whole combo once grown. Leave empty if unsure.', 'पूरे कॉम्बो का कुल अनुमान। पक्का न हो तो ख़ाली छोड़ें।')
                 },
+                S.photos,
                 F.images,
-                F.availability,
-                F.featured, F.published,
+                S.price,
+                F.price, F.priceUnit('per package'),
                 F.originalPrice,
+                F.availability,
+                S.website,
+                F.published, F.featured,
+                S.extras,
                 F.note('Free plant care guide included', 'देखभाल की जानकारी साथ में'),
                 F.keywords,
                 F.delivery,
                 { label: 'Category', name: 'category', widget: 'hidden', default: 'combo-packages' },
-                F.slug('fruit-lovers-combo'),
                 F.id, F.seller
             ]
         });
@@ -229,16 +256,21 @@
                 'बागवानी व पौधारोपण सेवाएँ (CSR ड्राइव, लैंडस्केपिंग…)। CO₂ पेज और शॉप पर दिखती हैं।'),
             folder: 'content/products/services',
             fields: [
+                S.basics,
                 F.name('Corporate CSR Plantation Drive'),
-                F.price, F.priceUnit('per service'),
                 F.description,
                 F.note('Minimum 500 plants', 'कम से कम 500 पौधे'),
+                F.slug('csr-plantation'),
+                S.photos,
                 F.images,
-                F.featured, F.published,
+                sec('price', t('Price', 'कीमत'), t('Optional: empty price shows "Price on request".', 'ज़रूरी नहीं: कीमत ख़ाली हो तो "कीमत पूछें" दिखेगा।')),
+                F.price, F.priceUnit('per service'),
+                S.website,
+                F.published, F.featured,
+                S.extras,
                 F.keywords,
                 F.delivery,
                 { label: 'Category', name: 'category', widget: 'hidden', default: 'garden-services' },
-                F.slug('csr-plantation'),
                 F.id, F.seller
             ]
         });
@@ -270,7 +302,7 @@
                         ]
                     },
                     {
-                        label: t('"Plants for every purpose" tiles', '"हर ज़रूरत के पौधे" टाइल'), name: 'needTiles', widget: 'list',
+                        label: t('"Plants for every purpose" tiles', '"हर ज़रूरत के पौधे" टाइल'), name: 'needTiles', widget: 'list', label_singular: t('tile', 'टाइल'),
                         summary: '{{fields.title}}',
                         hint: t('The first tile is shown large. Drag to reorder.', 'पहली टाइल बड़ी दिखती है। खींचकर क्रम बदलें।'),
                         fields: [
@@ -298,8 +330,10 @@
             files: [{
                 name: 'co2', label: t('Calculator numbers, trees & FAQ', 'कैलकुलेटर के आँकड़े, पेड़ व सवाल-जवाब'), file: 'content/settings/co2.json',
                 fields: [
+                    sec('co2home', t('Home page number', 'होम पेज का आँकड़ा')),
                     num(t('CO₂ per mature tree per year (kg)', 'एक बड़ा पेड़ हर साल कितना CO₂ सोखता है (किलो)'), 'averageKgPerTree', t('Used on the home page teaser. Commonly 22.', 'होम पेज पर इस्तेमाल होता है। आम तौर पर 22।')),
                     { label: t('Note about trees', 'पेड़ों के बारे में नोट'), name: 'treeNote', widget: 'text', required: false },
+                    sec('calc', t('Calculators', 'कैलकुलेटर'), t('Numbers used by the carbon and tree calculators.', 'कार्बन व पेड़ कैलकुलेटर के आँकड़े।')),
                     {
                         label: t('Emission factors (change only with a source)', 'उत्सर्जन आँकड़े (सिर्फ़ स्रोत के साथ बदलें)'), name: 'factors', widget: 'object', collapsed: true,
                         hint: t('These drive the carbon footprint calculator. Wrong values give wrong results.', 'इन्हीं से कार्बन कैलकुलेटर चलता है। ग़लत आँकड़े = ग़लत नतीजा।'),
@@ -317,7 +351,7 @@
                         ]
                     },
                     {
-                        label: t('Tree species (tree calculator)', 'पेड़ों की किस्में (पेड़ कैलकुलेटर)'), name: 'species', widget: 'list', summary: '{{fields.name}} · {{fields.kg}} kg',
+                        label: t('Tree species (tree calculator)', 'पेड़ों की किस्में (पेड़ कैलकुलेटर)'), name: 'species', widget: 'list', label_singular: t('tree', 'पेड़'), summary: '{{fields.name}} · {{fields.kg}} kg',
                         fields: [
                             { label: t('Tree name', 'पेड़ का नाम'), name: 'name', widget: 'string' },
                             { label: t('kg CO₂ per year', 'किलो CO₂ हर साल'), name: 'kg', widget: 'number', value_type: 'float', min: 0 },
@@ -331,6 +365,7 @@
                         label: t('Suggested mix (names from the list above)', 'सुझाया मिश्रण (ऊपर की सूची के नाम)'), name: 'suggestedMix', widget: 'list',
                         hint: t('Shown with the calculator result. Use names exactly as in the species list.', 'कैलकुलेटर के नतीजे के साथ दिखता है। नाम बिल्कुल ऊपर की सूची जैसे लिखें।')
                     },
+                    sec('page', t('Page content', 'पेज की सामग्री'), t('Cards, sources and questions shown on the CO₂ page.', 'CO₂ पेज पर दिखने वाले कार्ड, स्रोत व सवाल-जवाब।')),
                     {
                         label: t('Plantation options (cards)', 'पौधारोपण के विकल्प (कार्ड)'), name: 'plantationOptions', widget: 'list', summary: '{{fields.title}}',
                         fields: [
@@ -348,7 +383,7 @@
                         ]
                     },
                     {
-                        label: t('Questions & answers', 'सवाल-जवाब'), name: 'faqs', widget: 'list', summary: '{{fields.question}}',
+                        label: t('Questions & answers', 'सवाल-जवाब'), name: 'faqs', widget: 'list', label_singular: t('question', 'सवाल'), summary: '{{fields.question}}',
                         fields: [
                             { label: t('Question', 'सवाल'), name: 'question', widget: 'string' },
                             { label: t('Answer', 'जवाब'), name: 'answer', widget: 'text' }
@@ -367,6 +402,7 @@
                 {
                     name: 'business', label: t('Business details, hours & delivery', 'व्यापार की जानकारी, समय व डिलीवरी'), file: 'content/settings/business.json',
                     fields: [
+                        sec('contact', t('Name & contact', 'नाम व संपर्क'), t('Shown in the header, footer and WhatsApp buttons.', 'हेडर, फ़ुटर और WhatsApp बटन में दिखता है।')),
                         str(t('Business name', 'व्यापार का नाम'), 'name'),
                         str(t('Tagline', 'टैगलाइन'), 'tagline'),
                         str(t('Website address', 'वेबसाइट का पता'), 'siteUrl'),
@@ -374,6 +410,7 @@
                         str(t('Phone for call links, e.g. +918290038052', 'कॉल लिंक के लिए फ़ोन, जैसे +918290038052'), 'phoneRaw'),
                         str(t('WhatsApp number (country code, no + or spaces)', 'WhatsApp नंबर (91 के साथ, + या स्पेस नहीं)'), 'whatsappNumber', { pattern: ['^[0-9]{10,15}$', t('Digits only, e.g. 918290038052', 'सिर्फ़ अंक, जैसे 918290038052')] }),
                         str(t('Email', 'ईमेल'), 'email'),
+                        sec('location', t('Address & map', 'पता व नक्शा')),
                         {
                             label: t('Address', 'पता'), name: 'address', widget: 'object', collapsed: true,
                             fields: [
@@ -392,22 +429,13 @@
                         str(t('Short landmark', 'छोटी पहचान'), 'landmarkShort', { required: false, hint: t('e.g. On NH-52', 'जैसे: On NH-52') }),
                         str(t('Google Maps link', 'Google Maps लिंक'), 'mapsUrl'),
                         str(t('Google Maps embed URL', 'Google Maps embed लिंक'), 'mapEmbedUrl'),
+                        sec('hours', t('Hours & delivery', 'समय व डिलीवरी')),
                         {
                             label: t('Hours', 'समय'), name: 'hours', widget: 'object',
                             fields: [
                                 str(t('Sales hours text', 'बिक्री का समय'), 'sales'),
                                 str(t('Support text', 'सहायता का समय'), 'support'),
                                 str(t('Hours for Google (e.g. Mo-Su 08:00-20:00)', 'Google के लिए समय (जैसे Mo-Su 08:00-20:00)'), 'schemaOpeningHours')
-                            ]
-                        },
-                        { label: t('Year established', 'स्थापना वर्ष'), name: 'establishedYear', widget: 'number', value_type: 'int', required: false, hint: t('Shown as "Since …". Leave empty to hide.', '"Since …" के रूप में दिखता है। छिपाने के लिए ख़ाली छोड़ें।') },
-                        {
-                            label: t('Google reviews', 'Google रिव्यू'), name: 'googleReviews', widget: 'object', collapsed: true,
-                            hint: t('Copy the rating and number of reviews from your Google Business Profile. Leave empty to hide.', 'Google Business Profile से रेटिंग और रिव्यू की संख्या लिखें। छिपाने के लिए ख़ाली छोड़ें।'),
-                            fields: [
-                                { label: t('Rating (e.g. 4.8)', 'रेटिंग (जैसे 4.8)'), name: 'rating', widget: 'number', value_type: 'float', required: false },
-                                { label: t('Number of reviews', 'रिव्यू की संख्या'), name: 'count', widget: 'number', value_type: 'int', required: false },
-                                str(t('Reviews link', 'रिव्यू का लिंक'), 'url')
                             ]
                         },
                         {
@@ -430,6 +458,17 @@
                                 }
                             ]
                         },
+                        sec('online', t('Reviews, social & more', 'रिव्यू, सोशल मीडिया व अन्य')),
+                        { label: t('Year established', 'स्थापना वर्ष'), name: 'establishedYear', widget: 'number', value_type: 'int', required: false, hint: t('Shown as "Since …". Leave empty to hide.', '"Since …" के रूप में दिखता है। छिपाने के लिए ख़ाली छोड़ें।') },
+                        {
+                            label: t('Google reviews', 'Google रिव्यू'), name: 'googleReviews', widget: 'object', collapsed: true,
+                            hint: t('Copy the rating and number of reviews from your Google Business Profile. Leave empty to hide.', 'Google Business Profile से रेटिंग और रिव्यू की संख्या लिखें। छिपाने के लिए ख़ाली छोड़ें।'),
+                            fields: [
+                                { label: t('Rating (e.g. 4.8)', 'रेटिंग (जैसे 4.8)'), name: 'rating', widget: 'number', value_type: 'float', required: false },
+                                { label: t('Number of reviews', 'रिव्यू की संख्या'), name: 'count', widget: 'number', value_type: 'int', required: false },
+                                str(t('Reviews link', 'रिव्यू का लिंक'), 'url')
+                            ]
+                        },
                         {
                             label: t('Social links', 'सोशल मीडिया लिंक'), name: 'social', widget: 'object', collapsed: true,
                             fields: [str('Instagram', 'instagram'), str('Facebook', 'facebook'), str('X (Twitter)', 'twitter')]
@@ -443,7 +482,7 @@
                 {
                     name: 'categories', label: t('Categories', 'श्रेणियाँ'), file: 'content/settings/categories.json',
                     fields: [{
-                        label: t('Categories', 'श्रेणियाँ'), name: 'categories', widget: 'list', summary: '{{fields.name}}',
+                        label: t('Categories', 'श्रेणियाँ'), name: 'categories', widget: 'list', label_singular: t('category', 'श्रेणी'), summary: '{{fields.name}}',
                         fields: [
                             str(t('Name', 'नाम'), 'name'),
                             str(t('Slug', 'Slug'), 'slug', { hint: t('Do not change for existing categories.', 'पुरानी श्रेणियों का slug न बदलें।') }),
@@ -457,7 +496,7 @@
                 {
                     name: 'faq', label: t('FAQ (questions & answers)', 'सवाल-जवाब (FAQ)'), file: 'content/settings/faq.json',
                     fields: [{
-                        label: t('Questions', 'सवाल'), name: 'faqs', widget: 'list', summary: '{{fields.question}}',
+                        label: t('Questions', 'सवाल'), name: 'faqs', widget: 'list', label_singular: t('question', 'सवाल'), summary: '{{fields.question}}',
                         hint: t('The first ones also appear on the home page.', 'शुरू के सवाल होम पेज पर भी दिखते हैं।'),
                         fields: [str(t('Question', 'सवाल'), 'question'), { label: t('Answer', 'जवाब'), name: 'answer', widget: 'text' }]
                     }]

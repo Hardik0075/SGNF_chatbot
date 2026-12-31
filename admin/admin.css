@@ -12,6 +12,23 @@ html[lang="hi"] label, html[lang="hi"] p { line-height: 1.6; }
 [class*="StyledAuthenticationPage"] img, [class*="CustomLogoIcon"] img { max-height: 110px; }
 [class*="LoginButton"] { background-color: var(--sg-green) !important; color: #fff !important; border-radius: 999px !important; padding: 12px 26px !important; font-weight: 600 !important; box-shadow: 0 8px 20px rgba(47,107,63,.25) !important; }
 [class*="LoginButton"]:hover { background-color: var(--sg-green-dark) !important; }
+/* Welcome text on the login screen: logo, name, what this page is for, button */
+[class*="StyledAuthenticationPage"] { padding: 24px !important; text-align: center; }
+[class*="StyledAuthenticationPage"] > * { order: 4; }
+[class*="StyledAuthenticationPage"] > [class*="CustomIconWrapper"] { order: 0; width: 96px !important; height: 96px !important; margin: 0 !important; }
+[class*="StyledAuthenticationPage"] > [class*="CustomIconWrapper"] img { width: 100% !important; height: 100% !important; max-height: none !important; object-fit: contain; }
+[class*="StyledAuthenticationPage"]::before {
+    order: 1; content: "Shri Govindam Nursery and Farms"; display: block; margin: 16px 0 4px;
+    font: 700 22px/1.35 'Poppins', 'Noto Sans Devanagari', system-ui, sans-serif; color: var(--sg-green-dark);
+}
+[class*="StyledAuthenticationPage"]::after {
+    order: 2; content: "Admin: update plants, prices, photos and offers"; display: block; max-width: 300px; margin: 0 0 24px;
+    font: 400 14.5px/1.55 'Poppins', 'Noto Sans Devanagari', system-ui, sans-serif; color: var(--sg-muted);
+}
+html[lang="hi"] [class*="StyledAuthenticationPage"]::before { content: "श्री गोविंदम नर्सरी एंड फ़ार्म्स"; }
+html[lang="hi"] [class*="StyledAuthenticationPage"]::after { content: "एडमिन: पौधे, कीमतें, फ़ोटो और ऑफ़र बदलें"; }
+[class*="StyledAuthenticationPage"] > [class*="LoginButton"] { order: 3; min-width: 200px; min-height: 48px; font-size: 16px !important; justify-content: center; text-align: center; }
+[class*="StyledAuthenticationPage"] > a { order: 5; margin-top: 18px !important; }
 
 
 /* Our toolbar (EN | हिंदी, View website, Help).
@@ -35,6 +52,127 @@ html[lang="hi"] label, html[lang="hi"] p { line-height: 1.6; }
 [class*="AppHeaderSiteLink"] { display: none !important; }
 [class*="SettingsWrapper"] { display: flex !important; align-items: center; }
 @media print { .sg-bar { display: none; } }
+
+/* ---------------------------------------------------------------- look & feel
+   Brand colours, rounder cards, clearer labels and bigger touch targets for every
+   Decap screen. Selectors rely on the readable labels in Decap's class names. */
+:root { --sg-ink: #1f2d24; --sg-muted: #66756b; --sg-line: #e4dfd2; --sg-soft: #eef5ef; --sg-ring: 0 0 0 3px rgba(47,107,63,.18); }
+body { background: var(--sg-cream) !important; color: var(--sg-ink); }
+#nc-root, #nc-root input, #nc-root textarea, #nc-root button, #nc-root select { font-family: 'Poppins', 'Noto Sans Devanagari', system-ui, sans-serif; }
+#nc-root :focus-visible { outline: 2px solid var(--sg-green); outline-offset: 2px; }
+
+/* Header */
+header[class*="AppHeader"] { box-shadow: 0 1px 0 var(--sg-line), 0 4px 14px rgba(20,40,30,.05) !important; }
+[class*="AppHeaderNavLink"], [class*="AppHeaderButton"] { color: #5a6a60 !important; }
+[class*="AppHeaderNavLink"].header-link-active, [class*="AppHeaderNavLink"]:hover, [class*="AppHeaderButton"]:hover { color: var(--sg-green) !important; }
+[class*="AppHeaderNavLink"].header-link-active [class*="IconWrapper"] svg, [class*="AppHeaderNavLink"]:hover svg { color: var(--sg-green) !important; }
+[class*="AppHeaderQuickNewButton"] { background-color: var(--sg-green) !important; color: #fff !important; border-radius: 999px !important; padding-left: 16px !important; font-weight: 600 !important; }
+[class*="AppHeaderQuickNewButton"]:hover { background-color: var(--sg-green-dark) !important; }
+
+/* Collections menu */
+[class*="SidebarContainer"] { border-radius: 16px !important; border: 1px solid var(--sg-line); box-shadow: 0 6px 20px rgba(20,40,30,.05) !important; }
+[class*="SidebarHeading"] { font-size: 13px !important; font-weight: 600 !important; letter-spacing: .06em; text-transform: uppercase; color: var(--sg-muted) !important; }
+[class*="SidebarNavLink"] { color: #34473b !important; font-weight: 500; border-radius: 10px; margin: 2px 10px; padding: 11px 14px !important; border-left: 0 !important; }
+[class*="SidebarNavLink"]:hover { background: #f3f1ea !important; color: var(--sg-green-dark) !important; }
+[class*="SidebarNavLink"].sidebar-active { background: var(--sg-soft) !important; color: var(--sg-green-dark) !important; font-weight: 600; box-shadow: inset 3px 0 0 var(--sg-green); }
+[class*="SidebarNavLink"] > svg, [class*="SidebarNavLink"] > [class*="Icon"] { display: none !important; } /* our labels carry their own emoji */
+[class*="SearchContainer"] input { border-radius: 10px !important; }
+
+/* Collection page */
+[class*="CollectionTopContainer"] { border-radius: 16px !important; border: 1px solid var(--sg-line); box-shadow: none !important; }
+[class*="CollectionTopHeading"] { color: var(--sg-ink) !important; font-weight: 600 !important; }
+[class*="CollectionTopDescription"] { color: var(--sg-muted) !important; line-height: 1.55; }
+[class*="CollectionTopNewButton"] { background-color: var(--sg-green) !important; color: #fff !important; border-radius: 999px !important; padding: 0 20px !important; height: 42px !important; line-height: 42px !important; font-weight: 600 !important; box-shadow: 0 6px 16px rgba(47,107,63,.22) !important; }
+[class*="CollectionTopNewButton"]:hover { background-color: var(--sg-green-dark) !important; }
+[class*="ControlButton"], [class*="CollectionControlsContainer"] [class*="DropdownButton"] { color: #3f5146 !important; font-weight: 500; }
+[class*="ListCard"][class*="card"] { border-radius: 12px !important; border: 1px solid var(--sg-line); box-shadow: none !important; margin-bottom: 8px !important; transition: border-color .15s, box-shadow .15s, transform .15s; }
+[class*="ListCard"][class*="card"]:hover { border-color: #bcd3c1; box-shadow: 0 6px 16px rgba(20,40,30,.08) !important; transform: translateY(-1px); }
+[class*="ListCardLink"] { padding: 16px 18px !important; }
+/* List view: rows use the whole width; on wide screens they flow into columns */
+[class*="CollectionTopContainer"], [class*="CollectionControlsContainer"] { width: auto !important; max-width: none !important; }
+[class*="CardsGrid"]:has(> [class*="ListCard"]) { display: grid !important; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 8px 12px; margin: 14px 0 !important; }
+[class*="CardsGrid"] > [class*="ListCard"][class*="card"] { width: auto !important; margin: 0 !important; }
+[class*="ListCardTitle"] { font-size: 15px !important; font-weight: 500 !important; color: var(--sg-ink) !important; }
+[class*="GroupHeading"] { font-size: 15px !important; color: var(--sg-green-dark) !important; margin: 18px 4px 8px !important; }
+
+/* Editor toolbar */
+[class*="ToolbarContainer"] { box-shadow: 0 1px 0 var(--sg-line), 0 4px 14px rgba(20,40,30,.05) !important; }
+[class*="BackCollection"] { color: var(--sg-ink) !important; font-weight: 500; }
+[class*="ToolbarButton"], [class*="ToolbarDropdown"] [class*="DropdownButton"], [class*="PublishedToolbarButton"], [class*="PublishedButton"] { border-radius: 999px !important; font-weight: 600 !important; }
+[class*="PublishButton"]:not([class*="Published"]), [class*="SaveButton"] { background-color: var(--sg-green) !important; color: #fff !important; }
+[class*="PublishedToolbarButton"], [class*="PublishedButton"] { background-color: var(--sg-soft) !important; color: var(--sg-green-dark) !important; }
+[class*="DeleteButton"] { background-color: #fdeeee !important; color: #b3261e !important; }
+
+/* Editor form: each field is a white card, section headings are numbered */
+[class*="ControlPaneContainer"] { counter-reset: sgsec; background: var(--sg-cream) !important; }
+[class*="PreviewPaneContainer-ControlPaneContainer"] { background: var(--sg-cream) !important; }
+[class*="ControlPaneContainer"] > [class*="ControlContainer"] {
+    background: #fff; border: 1px solid var(--sg-line); border-radius: 14px; padding: 14px 16px 14px !important; margin: 0 0 10px !important;
+    transition: border-color .15s, box-shadow .15s;
+}
+[class*="ControlPaneContainer"] > [class*="ControlContainer"]:focus-within { border-color: #a9c9b0; box-shadow: 0 4px 14px rgba(20,60,35,.07); }
+[class*="FieldLabel"] {
+    background: none !important; border: 0 !important; color: #24382b !important; text-transform: none !important; letter-spacing: 0 !important;
+    font-size: 14.5px !important; font-weight: 600 !important; padding: 0 0 7px !important; margin: 0 !important; line-height: 1.4 !important; display: block;
+}
+[class*="FieldLabel"]::before, [class*="FieldLabel"]::after { display: none !important; } /* Decap's tab corner, not needed */
+[class*="FieldLabel"] > span { color: #8a958d; font-weight: 400; font-size: 12.5px; }
+[class*="ControlHint"] { color: var(--sg-muted) !important; font-size: 12.5px !important; line-height: 1.5 !important; padding-top: 7px !important; }
+[class*="ControlContainer"] input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([role="combobox"]),
+[class*="ControlContainer"] textarea {
+    border: 1.5px solid #d8d3c4 !important; border-radius: 10px !important; background: #fff !important; color: var(--sg-ink) !important;
+    padding: 11px 14px !important; min-height: 46px; font-size: 15px !important; box-shadow: none !important; transition: border-color .15s, box-shadow .15s;
+}
+[class*="ControlContainer"] textarea { line-height: 1.55 !important; }
+[class*="ControlContainer"] input:not([type="checkbox"]):not([role="combobox"]):focus, [class*="ControlContainer"] textarea:focus { border-color: var(--sg-green) !important; box-shadow: var(--sg-ring) !important; outline: none; }
+[class*="ControlContainer"] [class*="-container"]:has(> [class*="-control"]) { border: 0 !important; padding: 0 !important; background: none !important; box-shadow: none !important; }
+[class*="ControlContainer"] [class*="-control"] { border: 1.5px solid #d8d3c4 !important; border-radius: 10px !important; min-height: 46px !important; box-shadow: none !important; }
+[class*="ControlContainer"] [class*="-control"]:focus-within { border-color: var(--sg-green) !important; box-shadow: var(--sg-ring) !important; }
+[class*="ControlContainer"] [class*="-multiValue"] { background: var(--sg-soft) !important; border-radius: 999px !important; padding-left: 4px; }
+[class*="ControlContainer"] [class*="-option"][class*="-selected"], [class*="ControlContainer"] [class*="-option"][aria-selected="true"] { background: var(--sg-green) !important; }
+/* Errors stay clearly red */
+[class*="ControlPaneContainer"] > [class*="ControlContainer"]:has([class*="ControlErrorsList"] li) { border-color: #e3a6a1; background: #fffafa; }
+/* Toggles and add/expand buttons in brand colours */
+[class*="ToggleBackground"][class*="Boolean"] { border-radius: 999px !important; }
+[class*="StyledToggle"][aria-checked="true"] [class*="ToggleBackground"] { background-color: var(--sg-green) !important; }
+[class*="AddButton"] { border-radius: 999px !important; background: var(--sg-soft) !important; color: var(--sg-green-dark) !important; font-weight: 600 !important; padding: 6px 14px !important; }
+/* Groups (objects) and lists: a light outlined box; their help text sits under the label, before the box */
+[class*="ControlContainer"]:has(> div > [class*="TopBarContainer"]) { display: flex; flex-direction: column; }
+[class*="ControlContainer"]:has(> div > [class*="TopBarContainer"]) > [class*="ControlTopbar"] { order: -2; }
+[class*="ControlContainer"]:has(> div > [class*="TopBarContainer"]) > [class*="ControlHint"] { order: -1; padding: 0 0 8px !important; }
+[class*="ControlContainer"] > div:has(> [class*="TopBarContainer"]) { border: 1px solid var(--sg-line) !important; border-radius: 12px !important; background: #fcfbf8; overflow: hidden; }
+[class*="TopBarContainer"] { background: #f3f1ea !important; border-radius: 0 !important; min-height: 44px; padding: 0 10px !important; }
+[class*="ControlContainer"] > div:has(> [class*="TopBarContainer"]) > div:not([class*="TopBarContainer"]) { padding: 2px 12px 12px; }
+[class*="ControlContainer"] [class*="ControlContainer"] { padding-left: 0 !important; padding-right: 0 !important; }
+/* Items inside a list (e.g. the plants of a combo): white rounded cards with a light top bar */
+[class*="ListItem"][class*="SortableListItem"] { background: #fff !important; border: 1px solid var(--sg-line) !important; border-radius: 12px !important; overflow: hidden; margin-top: 10px !important; box-shadow: none !important; }
+[class*="StyledListItemTopBar"] { background: #f3f1ea !important; border-radius: 0 !important; min-height: 36px; }
+[class*="ListItem"][class*="SortableListItem"] > div:last-child { padding: 0 12px 10px !important; }
+/* A list of single values (combo plants, photos): no repeated label in every item */
+[class*="SortableListItem"]:not(:has([class*="ControlContainer"] ~ [class*="ControlContainer"])) [class*="ControlContainer"] > [class*="ControlTopbar"] { display: none; }
+[class*="SortableListItem"]:not(:has([class*="ControlContainer"] ~ [class*="ControlContainer"])) [class*="ControlContainer"] { margin-top: 10px !important; }
+[class*="NestedObjectLabel"]:empty { display: none; }
+[class*="SortableListItem"] > div:last-child, [class*="SortableListItem"] > div:last-child > div { border: 0 !important; }
+[class*="TopBarContainer"] [class*="AddButton"] { white-space: nowrap; }
+/* Yes / no switch: no box around it */
+[class*="ControlContainer"] > div:has(> [class*="StyledToggle"]) { border: 0 !important; padding: 2px 0 !important; background: none !important; box-shadow: none !important; }
+[class*="StyledToggle"] { transform: scale(1.15); transform-origin: left center; }
+
+/* Section headings (widget "sg-section", see admin/admin-ui.js) */
+.sg-section-mark { display: none; }
+[class*="ControlPaneContainer"] > [class*="ControlContainer"]:has(.sg-section-mark) {
+    counter-increment: sgsec; background: transparent; border: 0; box-shadow: none !important; padding: 22px 2px 4px !important; margin: 4px 0 6px !important;
+}
+[class*="ControlPaneContainer"] > [class*="ControlContainer"]:has(.sg-section-mark):first-child { padding-top: 4px !important; }
+[class*="ControlContainer"]:has(.sg-section-mark) [class*="FieldLabel"] {
+    display: flex !important; align-items: center; gap: 10px; font-size: 18px !important; font-weight: 700 !important; color: var(--sg-green-dark) !important; padding: 0 !important; cursor: default;
+}
+[class*="ControlContainer"]:has(.sg-section-mark) [class*="FieldLabel"]::before {
+    content: counter(sgsec) !important; display: grid !important; position: static !important; flex: 0 0 28px; width: 28px !important; height: 28px; border-radius: 50%; background: var(--sg-green); color: #fff;
+    display: grid; place-items: center; font-size: 14px; font-weight: 600;
+}
+[class*="ControlContainer"]:has(.sg-section-mark) [class*="FieldLabel"] > span { display: none; }
+[class*="ControlContainer"]:has(.sg-section-mark) [class*="ControlHint"] { padding: 4px 0 0 38px !important; font-size: 13px !important; }
 
 /* ---------------------------------------------------------------- responsive admin */
 /* Decap's editor has a fixed 800px minimum width; let it fit the screen. */
@@ -107,6 +245,16 @@ html[lang="hi"] label, html[lang="hi"] p { line-height: 1.6; }
     [class*="EditorContainer"]:has([class*="SplitPane"]) [class*="ViewControls"] button:first-child::after { content: "Back to form"; }
     html[lang="hi"] [class*="EditorContainer"]:has([class*="SplitPane"]) [class*="ViewControls"] button:first-child::after { content: "फ़ॉर्म पर लौटें"; }
 
+    /* --- List page: a little air at the screen edges --- */
+    [class*="CollectionContainer"] { padding: 0 10px !important; }
+    [class*="PreviewLink"] { white-space: nowrap; }
+
+    /* --- Form cards: a little tighter --- */
+    [class*="ControlPaneContainer"] { padding-left: 12px !important; padding-right: 12px !important; }
+    [class*="ControlPaneContainer"] > [class*="ControlContainer"] { padding: 12px 14px !important; border-radius: 12px; }
+    [class*="ControlContainer"]:has(.sg-section-mark) [class*="FieldLabel"] { font-size: 17px !important; }
+    [class*="ListCardLink"] { padding: 14px 16px !important; }
+
     /* Our toolbar, compact */
     .sg-bar.in-header { margin-right: 4px; padding: 3px; }
     .sg-lang button { padding: 6px 9px; min-width: 36px; }
@@ -114,4 +262,13 @@ html[lang="hi"] label, html[lang="hi"] p { line-height: 1.6; }
 }
 @media (max-width: 379px) {
     .sg-bar .sg-site { display: none; }
+    [class*="ToolbarSectionMain"] button { padding-left: 12px !important; padding-right: 12px !important; font-size: 13px !important; }
+    [class*="ToolbarSectionMain"] [class*="DropdownButton"] { font-size: 13px !important; padding-left: 12px !important; }
+    [class*="PreviewLink"] { font-size: 13px !important; padding: 0 2px !important; }
+    [class*="PreviewLink"] svg, [class*="PreviewLink"] [class*="Icon"] { display: none !important; }
+    [class*="ToolbarSectionMain"] { min-width: 0 !important; }
+}
+@media (max-width: 359px) {
+    /* Very small phones: no room for "View Live"; the Preview button shows the item instead. */
+    [class*="ToolbarSectionMain"] [class*="PreviewLink"] { display: none !important; }
 }
