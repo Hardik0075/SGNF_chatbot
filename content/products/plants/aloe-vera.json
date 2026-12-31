@@ -1,21 +1,14 @@
 {
   "name": "Aloe Vera Plant",
-  "slug": "aloe-vera",
-  "id": "aloe-vera",
-  "category": "medicinal-plants",
-  "alsoIn": [
-    "indoor-plants"
-  ],
   "variety": "",
   "localName": "Gwarpatha",
-  "description": "Aloe vera, an easy-care succulent for pots and balconies.",
-  "price": 200,
-  "priceUnit": "per plant",
-  "originalPrice": null,
   "images": [],
+  "price": "",
+  "priceUnit": "per plant",
   "availability": null,
   "featured": false,
   "published": true,
+  "description": "Aloe vera, an easy-care succulent for pots and balconies.",
   "specifications": {
     "plantHeight": null,
     "plantAge": null,
@@ -25,14 +18,9 @@
     "growingConditions": "Cactus or succulent gritty potting mix"
   },
   "co2KgPerYear": null,
-  "includes": [],
-  "plantCount": null,
-  "co2EstimateKgPerYear": null,
-  "note": "",
-  "deliveryOptions": [
-    "jaipur",
-    "pickup",
-    "other"
+  "category": "medicinal-plants",
+  "alsoIn": [
+    "indoor-plants"
   ],
   "keywords": [
     "aloe vera",
@@ -41,5 +29,17 @@
     "medicinal",
     "succulent"
   ],
-  "seller": "sgnf"
+  "originalPrice": null,
+  "note": "",
+  "deliveryOptions": [
+    "jaipur",
+    "pickup",
+    "other"
+  ],
+  "slug": "aloe-vera",
+  "id": "aloe-vera",
+  "seller": "sgnf",
+  "plantCount": null,
+  "includes": [],
+  "co2EstimateKgPerYear": null
 }
